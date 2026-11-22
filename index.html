@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E5A47">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icons/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-title" content="Sunu Jàng"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="vendor/katex/katex.min.css"><script defer src="vendor/katex/katex.min.js"></script><script defer src="vendor/katex/auto-render.min.js"></script><link rel="icon" type="image/svg+xml" href="icons/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-title" content="Sunu Jàng"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Sunu Jàng 2.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,11 +139,20 @@ textarea.input{padding:12px 14px;min-height:96px;resize:vertical}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);width:max-content;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;z-index:60;max-width:90%;animation:up .2s;display:flex;gap:8px;align-items:center}
 
 /* lesson */
-.lesson h4{font-family:var(--display);font-size:1.15rem;margin:18px 0 6px}
-.lesson p,.lesson li{margin-top:6px}
-.lesson ul,.lesson ol{padding-left:22px}
-.lesson .box{background:var(--mango-soft);border-radius:var(--r-md);padding:12px 14px;margin-top:12px}
-.lesson .ex{background:var(--ocean-soft);border-radius:var(--r-md);padding:12px 14px;margin-top:12px}
+.lesson{font-size:1.03rem;line-height:1.7;padding:20px 18px}
+.lesson>p:first-child{font-size:1.08rem;color:var(--ink)}
+.lesson h4{font-family:var(--display);font-size:1.14rem;margin:24px 0 8px;padding-left:12px;border-left:4px solid var(--baobab);line-height:1.3}
+.lesson p,.lesson li{margin-top:8px}
+.lesson ul,.lesson ol{padding-left:22px}.lesson li::marker{color:var(--baobab);font-weight:800}
+.lesson .box,.lesson .ex{position:relative;border-radius:14px;padding:30px 16px 14px;margin-top:16px;line-height:1.75}
+.lesson .box{background:var(--mango-soft);border-left:5px solid var(--mango)}
+.lesson .ex{background:var(--ocean-soft);border-left:5px solid var(--ocean)}
+.lesson .box::before,.lesson .ex::before{position:absolute;top:9px;left:16px;font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.lesson .box::before{content:'À retenir';color:#9a5d00}.lesson .ex::before{content:'Exemple';color:var(--ocean)}
+.lesson.arl .box::before{content:'تذكَّر';left:auto;right:16px;letter-spacing:0;font-size:.85rem}.lesson.arl .ex::before{content:'مثال';left:auto;right:16px;letter-spacing:0;font-size:.85rem}
+.lesson.arl .box,.lesson.arl .ex{border-left:0;border-right:5px solid var(--mango)}.lesson.arl .ex{border-right-color:var(--ocean)}
+.lesson .katex{font-size:1.08em}.lesson .katex-display{font-size:.96em;margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.lesson table{border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}.lesson th{background:var(--baobab-soft);color:var(--baobab);font-size:.85rem;padding:9px 8px;text-align:left}.lesson tr:nth-child(even) td{background:rgba(0,0,0,.02)}
 .speak{display:inline-flex;align-items:center;gap:6px;background:var(--baobab-soft);color:var(--baobab);font-weight:700;padding:8px 14px;border-radius:99px;font-size:.9rem;min-height:40px}
 .speak svg{width:18px;height:18px}
 
@@ -256,7 +265,7 @@ textarea.input{padding:12px 14px;min-height:96px;resize:vertical}
 <body>
 <div id="root"></div>
 <script src="contenu/cm2-maths.js"></script>
-<script src="contenu/cm2-francais.js"></script><script src="contenu/3e-maths.js"></script><script src="contenu/3e-francais.js"></script><script src="contenu/cm2-eveil.js"></script><script src="contenu/3e-sciences.js"></script><script src="contenu/3e-societe.js"></script><script src="contenu/tle-sciences.js"></script><script src="contenu/tle-lettres.js"></script><script src="contenu/elem-base.js"></script><script src="contenu/moyen-base.js"></script><script src="contenu/lycee-base.js"></script><script src="contenu/elem-eveil.js"></script><script src="contenu/moyen-autres.js"></script><script src="contenu/lycee-autres.js"></script><script src="contenu/lycee-serie-L.js"></script><script src="contenu/quiz-plus-1.js"></script><script src="contenu/quiz-plus-2.js"></script><script src="contenu/arabe.js"></script>
+<script src="contenu/cm2-francais.js"></script><script src="contenu/3e-maths.js"></script><script src="contenu/3e-francais.js"></script><script src="contenu/cm2-eveil.js"></script><script src="contenu/3e-sciences.js"></script><script src="contenu/3e-societe.js"></script><script src="contenu/tle-sciences.js"></script><script src="contenu/tle-maths-formules.js"></script><script src="contenu/tle-pc-formules.js"></script><script src="contenu/tle-lettres.js"></script><script src="contenu/elem-base.js"></script><script src="contenu/moyen-base.js"></script><script src="contenu/lycee-base.js"></script><script src="contenu/elem-eveil.js"></script><script src="contenu/moyen-autres.js"></script><script src="contenu/lycee-autres.js"></script><script src="contenu/lycee-serie-L.js"></script><script src="contenu/quiz-plus-1.js"></script><script src="contenu/quiz-plus-2.js"></script><script src="contenu/arabe.js"></script>
 <script>
 /* ============================================================
    Sunu Jàng 2.0 — app connectée (Supabase) + mode démo
@@ -838,8 +847,11 @@ function render(){
  const r=ROLES[S.role];
  const body=S.view?S.view.fn(S.view):r.tabs.find(x=>x.id===S.tab).fn();
  root.innerHTML=`<div class="app">${S.view?'':topbar()}<main id="main">${body}</main>${S.view&&S.view.hideNav?'':nav()}</div>`;
- setNet(); fitBull();
+ setNet(); fitBull();mathify();
 }
+function lessonText(){const c=document.querySelector('.lesson').cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.innerText}
+function mathify(){if(!window.renderMathInElement)return;document.querySelectorAll('.lesson,.q,.opt,.explain').forEach(el=>{if(el.dataset.mx)return;el.dataset.mx=1;try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}})}
+addEventListener('load',()=>mathify());
 function fitBull(){document.querySelectorAll('.bull-wrap').forEach(w=>{const W=w.clientWidth;w.querySelectorAll('.bull-a4').forEach(b=>{b.style.zoom='';const z=Math.min(1,W/760);if(z<1)b.style.zoom=z})})}
 addEventListener('resize',()=>fitBull());
 function go(tab){S.tab=tab;S.view=null;save();render();scrollTo(0,0)}
@@ -1036,7 +1048,7 @@ VIEWS.subject=v=>{
 VIEWS.lesson=v=>{
  const k=chKey(v.cy,v.s)+'|'+v.i;const L=LESSONS[k];const title=(CHAPTERS[chKey(v.cy,v.s)]||[])[v.i];if(!title)return backbar(v.s,'')+`<div class="card"><p>Ce chapitre n'existe pas pour ta classe ou ta série.</p></div>`;
  const body=L?L.html:`<p>Le contenu complet de ce chapitre est en cours de rédaction par l'équipe pédagogique.</p><div class="box">En attendant, entraîne-toi avec le quiz de ${esc(v.s)} : il couvre les notions principales de ton niveau.</div>`;
- return backbar(title.includes(' · ')?title.split(' · ')[1]:title,title.includes(' · ')?title.split(' · ')[0]:(isAr(v.s)?AR_SUBJ[v.s][1]:v.s==='Arabe'?'اللغة العربية':v.s))+`<div class="row" style="margin:4px 0 6px"><button class="speak" onclick="speak(document.querySelector('.lesson').innerText)">${I('volume')}${isArL(v.s)?'<span lang="ar">استمع</span>':t('listen')}</button><span class="muted">${L?(isArL(v.s)?L.dur+' دقائق':L.dur+' min'):''}</span></div>
+ return backbar(title.includes(' · ')?title.split(' · ')[1]:title,title.includes(' · ')?title.split(' · ')[0]:(isAr(v.s)?AR_SUBJ[v.s][1]:v.s==='Arabe'?'اللغة العربية':v.s))+`<div class="row" style="margin:4px 0 6px"><button class="speak" onclick="speak(lessonText())">${I('volume')}${isArL(v.s)?'<span lang="ar">استمع</span>':t('listen')}</button><span class="muted">${L?(isArL(v.s)?L.dur+' دقائق':L.dur+' min'):''}</span></div>
  <article class="card lesson${isArL(v.s)&&L?' ar arl':''}"${isArL(v.s)&&L?' lang="ar" dir="rtl"':''}>${body}</article><div class="spacer"></div>
  <div class="btns"><button class="btn" onclick="S.student.done['${k}']=1;S.student.points+=10;actDone();save();toast('${isArL(v.s)?'أحسنت! +10 نقاط':'Leçon terminée : +10 points'}');back()">${I('check',20)}${isArL(v.s)?'<span lang="ar">فهمتُ الدرس</span>':"J'ai compris"}</button><button class="btn ghost" onclick="startQuiz('${v.cy}','${esc(v.s)}',5)">${isArL(v.s)?'<span lang="ar">اختبر نفسك</span>':'Faire le quiz'}</button></div>`;
 };

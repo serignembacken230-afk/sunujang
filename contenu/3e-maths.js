@@ -17,171 +17,182 @@ chapters:{'3e|Mathématiques':[
  'Géométrie dans l\'espace',
  'Réussir l\'épreuve du BFEM'
 ]},
-lessons:{
-'3e|Mathématiques|0':{dur:9,html:`<p>La <b>racine carrée</b> d'un nombre positif <i>a</i> est le nombre positif dont le carré vaut <i>a</i>. On la note √a.</p>
-<div class="box">√a existe seulement si a ≥ 0, et (√a)² = a.<br>√(a²) = |a| (valeur absolue).</div>
-<h4>Les règles de calcul (a ≥ 0, b ≥ 0)</h4>
-<ul><li>√(a × b) = √a × √b</li>
-<li>√(a ÷ b) = √a ÷ √b (avec b ≠ 0)</li>
-<li><b>Attention :</b> √(a + b) ≠ √a + √b. Exemple : √(9 + 16) = √25 = 5, mais √9 + √16 = 7.</li></ul>
+lessons:(()=>{const R=String.raw;return {
+'3e|Mathématiques|0':{dur:9,html:R`<p>La <b>racine carrée</b> d'un nombre positif \(a\) est le nombre positif dont le carré vaut \(a\). On la note \(\sqrt{a}\).</p>
+<div class="box">\(\sqrt{a}\) existe seulement si \(a \ge 0\), et \(\left(\sqrt{a}\right)^2 = a\).<br>Pour tout réel \(a\) : \(\sqrt{a^2} = |a|\).</div>
+<h4>Les règles de calcul</h4>
+<p>Pour \(a \ge 0\) et \(b > 0\) :</p>
+\[\sqrt{a \times b} = \sqrt{a} \times \sqrt{b} \qquad \sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}\]
+<p><b>Attention :</b> \(\sqrt{a + b} \ne \sqrt{a} + \sqrt{b}\). Par exemple \(\sqrt{9+16} = \sqrt{25} = 5\), alors que \(\sqrt{9} + \sqrt{16} = 7\).</p>
 <h4>Simplifier une racine</h4>
-<p>On fait apparaître un <b>carré parfait</b> (4, 9, 16, 25, 36, 49…).</p>
-<div class="ex">√72 = √(36 × 2) = 6√2<br>3√50 − √8 = 3 × 5√2 − 2√2 = 15√2 − 2√2 = <b>13√2</b></div>
+<p>On fait apparaître un <b>carré parfait</b> : 4, 9, 16, 25, 36, 49…</p>
+<div class="ex">\[\sqrt{72} = \sqrt{36 \times 2} = 6\sqrt{2}\]
+\[3\sqrt{50} - \sqrt{8} = 15\sqrt{2} - 2\sqrt{2} = 13\sqrt{2}\]</div>
 <h4>Rendre rationnel un dénominateur</h4>
 <p>On ne laisse pas de racine au dénominateur.</p>
-<div class="ex">5/√3 = 5√3/3<br>2/(√5 − 1) : on multiplie par la <b>quantité conjuguée</b> (√5 + 1) :<br>2(√5 + 1)/((√5)² − 1²) = 2(√5 + 1)/4 = (√5 + 1)/2</div>
+<div class="ex">\[\frac{5}{\sqrt{3}} = \frac{5\sqrt{3}}{3}\]
+On multiplie par la <b>quantité conjuguée</b> :
+\[\frac{2}{\sqrt{5}-1} = \frac{2\left(\sqrt{5}+1\right)}{\left(\sqrt{5}\right)^2 - 1^2} = \frac{2\left(\sqrt{5}+1\right)}{4} = \frac{\sqrt{5}+1}{2}\]</div>
 <h4>Comparer et encadrer</h4>
-<p>Pour comparer 3√2 et 2√3, on compare leurs carrés : 18 et 12. Donc 3√2 > 2√3.<br>Encadrement : 1,41 < √2 < 1,42 (à 10⁻² près).</p>`},
-'3e|Mathématiques|1':{dur:10,html:`<p>Le calcul littéral sert à <b>développer</b> (transformer un produit en somme) et à <b>factoriser</b> (transformer une somme en produit).</p>
+<p>Pour comparer \(3\sqrt{2}\) et \(2\sqrt{3}\), on compare leurs carrés : \(18\) et \(12\). Donc \(3\sqrt{2} > 2\sqrt{3}\).</p>
+<p>Encadrement à \(10^{-2}\) près : \(1{,}41 < \sqrt{2} < 1{,}42\).</p>`},
+'3e|Mathématiques|1':{dur:10,html:R`<p>Le calcul littéral sert à <b>développer</b> (transformer un produit en somme) et à <b>factoriser</b> (transformer une somme en produit).</p>
 <h4>Les trois identités remarquables</h4>
-<div class="box">(a + b)² = a² + 2ab + b²<br>(a − b)² = a² − 2ab + b²<br>(a + b)(a − b) = a² − b²</div>
-<div class="ex">Développer : (2x + 3)² = 4x² + 12x + 9<br>(x − 5)² = x² − 10x + 25<br>(3x + 1)(3x − 1) = 9x² − 1</div>
+<div class="box">\[(a+b)^2 = a^2 + 2ab + b^2\]\[(a-b)^2 = a^2 - 2ab + b^2\]\[(a+b)(a-b) = a^2 - b^2\]</div>
+<div class="ex">\[(2x+3)^2 = 4x^2 + 12x + 9\]\[(x-5)^2 = x^2 - 10x + 25\]\[(3x+1)(3x-1) = 9x^2 - 1\]</div>
 <h4>Factoriser</h4>
-<ul><li><b>Facteur commun</b> : 6x² − 9x = 3x(2x − 3).</li>
-<li><b>Facteur commun entre parenthèses</b> : (x + 1)(2x − 3) + (x + 1)(x + 4) = (x + 1)[(2x − 3) + (x + 4)] = (x + 1)(3x + 1).</li>
-<li><b>Identité remarquable</b> : x² − 49 = (x − 7)(x + 7) ; 4x² + 4x + 1 = (2x + 1)².</li>
-<li>Différence de deux carrés : (2x + 1)² − 9 = (2x + 1 − 3)(2x + 1 + 3) = (2x − 2)(2x + 4).</li></ul>
+<ul><li><b>Facteur commun</b> : \(6x^2 - 9x = 3x(2x - 3)\).</li>
+<li><b>Facteur commun entre parenthèses</b> :
+\[(x+1)(2x-3) + (x+1)(x+4) = (x+1)\big[(2x-3)+(x+4)\big] = (x+1)(3x+1)\]</li>
+<li><b>Identité remarquable</b> : \(x^2 - 49 = (x-7)(x+7)\) et \(4x^2 + 4x + 1 = (2x+1)^2\).</li>
+<li><b>Différence de deux carrés</b> :
+\[(2x+1)^2 - 9 = (2x+1-3)(2x+1+3) = (2x-2)(2x+4)\]</li></ul>
 <h4>Fraction rationnelle</h4>
-<p>Une expression comme F = (x² − 4)/((x − 2)(x + 5)) n'existe que si le dénominateur est non nul : x ≠ 2 et x ≠ −5. Pour ces valeurs, on simplifie : F = (x − 2)(x + 2)/((x − 2)(x + 5)) = (x + 2)/(x + 5).</p>
-<div class="box">Au BFEM, une question classique : « Développer, réduire et ordonner E », puis « Factoriser E », puis « Résoudre E = 0 ». La forme factorisée sert à résoudre !</div>`},
-'3e|Mathématiques|2':{dur:9,html:`<h4>Équation du 1er degré</h4>
+<p>L'expression \(F = \dfrac{x^2-4}{(x-2)(x+5)}\) existe seulement si le dénominateur n'est pas nul : \(x \ne 2\) et \(x \ne -5\). Pour ces valeurs :</p>
+\[F = \frac{(x-2)(x+2)}{(x-2)(x+5)} = \frac{x+2}{x+5}\]
+<div class="box">Au BFEM, l'enchaînement classique : « Développer, réduire et ordonner \(E\) », puis « Factoriser \(E\) », puis « Résoudre \(E = 0\) ». La forme factorisée sert à résoudre !</div>`},
+'3e|Mathématiques|2':{dur:9,html:R`<h4>Équation du premier degré</h4>
 <p>On isole l'inconnue en faisant la même opération des deux côtés.</p>
-<div class="ex">3x − 7 = x + 5 ⇔ 3x − x = 5 + 7 ⇔ 2x = 12 ⇔ x = 6. S = {6}</div>
+<div class="ex">\[3x - 7 = x + 5 \iff 2x = 12 \iff x = 6 \qquad S = \{6\}\]</div>
 <h4>Équation produit nul</h4>
 <div class="box">Un produit est nul si et seulement si l'un au moins de ses facteurs est nul.</div>
-<div class="ex">(2x − 3)(x + 4) = 0 ⇔ 2x − 3 = 0 ou x + 4 = 0 ⇔ x = 3/2 ou x = −4.<br>S = {−4 ; 3/2}</div>
-<p>Pour x² = 25 : x² − 25 = 0 ⇔ (x − 5)(x + 5) = 0 ⇔ x = 5 ou x = −5.</p>
+<div class="ex">\[(2x-3)(x+4) = 0 \iff 2x - 3 = 0 \ \text{ou}\ x + 4 = 0 \iff x = \tfrac{3}{2}\ \text{ou}\ x = -4\]
+\(S = \left\{-4\,;\,\tfrac{3}{2}\right\}\)</div>
+<p>De même : \(x^2 = 25 \iff (x-5)(x+5) = 0 \iff x = 5\) ou \(x = -5\).</p>
 <h4>Équation avec valeur absolue</h4>
-<p>|x − 2| = 3 ⇔ x − 2 = 3 ou x − 2 = −3 ⇔ x = 5 ou x = −1.</p>
-<h4>Inéquation du 1er degré</h4>
+\[|x - 2| = 3 \iff x - 2 = 3 \ \text{ou}\ x - 2 = -3 \iff x = 5 \ \text{ou}\ x = -1\]
+<h4>Inéquation du premier degré</h4>
 <div class="box">Quand on multiplie ou divise les deux membres par un nombre <b>négatif</b>, on <b>change le sens</b> de l'inégalité.</div>
-<div class="ex">−2x + 1 ≤ 7 ⇔ −2x ≤ 6 ⇔ x ≥ −3. S = [−3 ; +∞[</div>
-<p>On représente la solution sur une droite graduée en hachurant la partie qui <b>ne convient pas</b> (convention fréquente en classe).</p>
+<div class="ex">\[-2x + 1 \le 7 \iff -2x \le 6 \iff x \ge -3 \qquad S = [-3\,;+\infty[\]</div>
 <h4>Mettre un problème en équation</h4>
-<ol><li>Choisir l'inconnue (ex. : x = prix d'un cahier).</li><li>Traduire l'énoncé en équation.</li><li>Résoudre.</li><li>Vérifier et rédiger une phrase-réponse.</li></ol>`},
-'3e|Mathématiques|3':{dur:9,html:`<p>Un système de deux équations à deux inconnues se résout par <b>substitution</b>, par <b>combinaison</b> (addition) ou <b>graphiquement</b>.</p>
+<ol><li>Choisir l'inconnue (par exemple \(x\) = prix d'un cahier).</li><li>Traduire l'énoncé par une équation.</li><li>Résoudre.</li><li>Vérifier et rédiger une phrase-réponse.</li></ol>`},
+'3e|Mathématiques|3':{dur:9,html:R`<p>Un système de deux équations à deux inconnues se résout par <b>substitution</b>, par <b>combinaison</b> ou <b>graphiquement</b>.</p>
 <h4>Par substitution</h4>
-<div class="ex">{ x + y = 10 ; 2x − y = 5 }<br>De la 1re : y = 10 − x. On remplace : 2x − (10 − x) = 5 ⇔ 3x = 15 ⇔ x = 5, puis y = 5.<br>S = {(5 ; 5)}</div>
+<div class="ex">\[\begin{cases} x + y = 10 \\ 2x - y = 5 \end{cases}\]
+De la première : \(y = 10 - x\). On remplace : \(2x - (10 - x) = 5 \iff 3x = 15 \iff x = 5\), puis \(y = 5\).<br>\(S = \{(5\,;5)\}\)</div>
 <h4>Par combinaison</h4>
-<div class="ex">{ 3x + 2y = 16 ; x − 2y = 0 }<br>On additionne : 4x = 16 ⇔ x = 4. Puis 4 − 2y = 0 ⇔ y = 2. S = {(4 ; 2)}</div>
+<div class="ex">\[\begin{cases} 3x + 2y = 16 \\ x - 2y = 0 \end{cases}\]
+On additionne membre à membre : \(4x = 16 \iff x = 4\), puis \(4 - 2y = 0 \iff y = 2\).<br>\(S = \{(4\,;2)\}\)</div>
 <h4>Graphiquement</h4>
 <p>Chaque équation est une droite. La solution est le <b>point d'intersection</b>. Si les droites sont parallèles, il n'y a pas de solution.</p>
 <h4>Problème type</h4>
-<div class="ex">Au marché, 2 kg de mangues et 3 kg d'oranges coûtent 2 300 F ; 1 kg de mangues et 2 kg d'oranges coûtent 1 400 F.<br>x = prix du kg de mangues, y = prix du kg d'oranges :<br>{ 2x + 3y = 2 300 ; x + 2y = 1 400 }<br>On multiplie la 2e par 2 : 2x + 4y = 2 800. On soustrait : y = 500, puis x = 400.<br>Réponse : mangues 400 F/kg, oranges 500 F/kg.</div>
+<div class="ex">Au marché, 2 kg de mangues et 3 kg d'oranges coûtent 2 300 F ; 1 kg de mangues et 2 kg d'oranges coûtent 1 400 F. Avec \(x\) = prix du kg de mangues et \(y\) = prix du kg d'oranges :
+\[\begin{cases} 2x + 3y = 2300 \\ x + 2y = 1400 \end{cases}\]
+On multiplie la deuxième par 2 : \(2x + 4y = 2800\). On soustrait : \(y = 500\), puis \(x = 400\).<br><b>Réponse :</b> mangues 400 F/kg, oranges 500 F/kg.</div>
 <div class="box">Vérifie toujours ta solution dans les <b>deux</b> équations.</div>`},
-'3e|Mathématiques|4':{dur:9,html:`<h4>Application linéaire</h4>
-<p>f(x) = ax. Sa représentation est une <b>droite qui passe par l'origine</b>. Elle traduit une situation de <b>proportionnalité</b>.</p>
-<div class="ex">Si f(4) = 10 alors a = 10/4 = 2,5 et f(x) = 2,5x.</div>
+'3e|Mathématiques|4':{dur:9,html:R`<h4>Application linéaire</h4>
+<p>\(f(x) = ax\). Sa représentation est une <b>droite qui passe par l'origine</b>. Elle traduit une situation de <b>proportionnalité</b>.</p>
+<div class="ex">Si \(f(4) = 10\), alors \(a = \dfrac{10}{4} = 2{,}5\) et \(f(x) = 2{,}5x\).</div>
 <h4>Application affine</h4>
-<p>f(x) = ax + b. Sa représentation est une <b>droite</b> ; a est le <b>coefficient directeur</b>, b l'<b>ordonnée à l'origine</b>.</p>
-<div class="box">a = (f(x₂) − f(x₁)) / (x₂ − x₁)<br>Si a > 0, f est croissante ; si a < 0, f est décroissante ; si a = 0, f est constante.</div>
-<div class="ex">f(1) = 5 et f(3) = 9 : a = (9 − 5)/(3 − 1) = 2. Puis 5 = 2 × 1 + b ⇔ b = 3. Donc f(x) = 2x + 3.</div>
+<p>\(f(x) = ax + b\). Sa représentation est une <b>droite</b> ; \(a\) est le <b>coefficient directeur</b>, \(b\) l'<b>ordonnée à l'origine</b>.</p>
+<div class="box">\[a = \frac{f(x_2) - f(x_1)}{x_2 - x_1}\]Si \(a > 0\), \(f\) est croissante ; si \(a < 0\), \(f\) est décroissante ; si \(a = 0\), \(f\) est constante.</div>
+<div class="ex">\(f(1) = 5\) et \(f(3) = 9\) : \(a = \dfrac{9-5}{3-1} = 2\). Puis \(5 = 2 \times 1 + b\), donc \(b = 3\) et \(f(x) = 2x + 3\).</div>
 <h4>Tracer la droite</h4>
-<p>Deux points suffisent. Pour f(x) = 2x + 3 : x = 0 → 3 ; x = 2 → 7. On place (0 ; 3) et (2 ; 7).</p>
+<p>Deux points suffisent. Pour \(f(x) = 2x + 3\) : \(f(0) = 3\) et \(f(2) = 7\). On place \((0\,;3)\) et \((2\,;7)\).</p>
 <h4>Situation de la vie courante</h4>
-<div class="ex">Un taxi demande 500 F de prise en charge et 200 F par km : f(x) = 200x + 500 (affine).<br>Une autre course à 300 F/km sans prise en charge : g(x) = 300x (linéaire).<br>f(x) = g(x) ⇔ 100x = 500 ⇔ x = 5 km : au-delà de 5 km, le premier taxi est moins cher.</div>`},
-'3e|Mathématiques|5':{dur:8,html:`<p>On étudie une <b>série statistique</b> : une population, un caractère (quantitatif ou qualitatif), des effectifs.</p>
-<table class="table"><tr><th>Note</th><th>8</th><th>10</th><th>12</th><th>15</th></tr><tr><td>Effectif</td><td class="n">3</td><td class="n">5</td><td class="n">8</td><td class="n">4</td></tr><tr><td>ECC</td><td class="n">3</td><td class="n">8</td><td class="n">16</td><td class="n">20</td></tr></table>
+<div class="ex">Un taxi demande 500 F de prise en charge et 200 F par km : \(f(x) = 200x + 500\) (affine).<br>Un autre taxi demande 300 F par km sans prise en charge : \(g(x) = 300x\) (linéaire).<br>\(f(x) = g(x) \iff 100x = 500 \iff x = 5\) : au-delà de 5 km, le premier taxi est moins cher.</div>`},
+'3e|Mathématiques|5':{dur:8,html:R`<p>On étudie une <b>série statistique</b> : une population, un caractère, des effectifs.</p>
+<table class="table"><tr><th>Note</th><th>8</th><th>10</th><th>12</th><th>15</th></tr><tr><td>Effectif</td><td>3</td><td>5</td><td>8</td><td>4</td></tr><tr><td>ECC</td><td>3</td><td>8</td><td>16</td><td>20</td></tr></table>
 <h4>Les notions à connaître</h4>
-<ul><li><b>Effectif total</b> N = 20.</li>
-<li><b>Fréquence</b> = effectif ÷ N (souvent en %) : note 12 → 8/20 = 40 %.</li>
+<ul><li><b>Effectif total</b> : \(N = 20\).</li>
+<li><b>Fréquence</b> d'une valeur \(= \dfrac{\text{effectif}}{N}\). Pour la note 12 : \(\dfrac{8}{20} = 40\,\%\).</li>
 <li><b>Effectifs cumulés croissants (ECC)</b> : on additionne au fur et à mesure.</li>
-<li><b>Mode</b> : valeur de plus grand effectif → 12.</li>
-<li><b>Moyenne</b> = (8×3 + 10×5 + 12×8 + 15×4) ÷ 20 = 230 ÷ 20 = <b>11,5</b>.</li>
-<li><b>Médiane</b> : valeur qui partage la série en deux moitiés. N/2 = 10 → la 10e valeur est 12 (ECC passe de 8 à 16).</li></ul>
+<li><b>Mode</b> : la valeur de plus grand effectif, ici 12.</li>
+<li><b>Moyenne</b> : \[\bar{x} = \frac{8 \times 3 + 10 \times 5 + 12 \times 8 + 15 \times 4}{20} = \frac{230}{20} = 11{,}5\]</li>
+<li><b>Médiane</b> : la valeur qui partage la série en deux moitiés. \(\dfrac{N}{2} = 10\) : la 10ᵉ valeur est 12.</li></ul>
 <h4>Séries regroupées en classes</h4>
-<p>Pour une classe [10 ; 14[, on utilise le <b>centre</b> (10 + 14)/2 = 12 pour calculer la moyenne. La <b>classe modale</b> est celle de plus grand effectif.</p>
+<p>Pour une classe \([10\,;14[\), on utilise son <b>centre</b> \(\dfrac{10+14}{2} = 12\) pour calculer la moyenne. La <b>classe modale</b> est celle de plus grand effectif.</p>
 <h4>Les diagrammes</h4>
-<p>Diagramme en bâtons, histogramme (classes), diagramme circulaire : angle = fréquence × 360°. Polygone des ECC pour lire graphiquement la médiane.</p>`},
-'3e|Mathématiques|6':{dur:9,html:`<h4>Le théorème de Thalès</h4>
-<p>Soit deux droites (BM) et (CN) sécantes en A, avec M ∈ (AB) et N ∈ (AC).</p>
-<div class="box">Si (MN) ∥ (BC), alors AM/AB = AN/AC = MN/BC.</div>
-<div class="ex">AM = 3, AB = 5, AC = 7,5. (MN) ∥ (BC). Calcule AN.<br>AM/AB = AN/AC ⇔ 3/5 = AN/7,5 ⇔ AN = 3 × 7,5 ÷ 5 = <b>4,5</b>.</div>
+<p>Diagramme en bâtons, histogramme, diagramme circulaire (angle \(=\) fréquence \(\times 360^\circ\)), polygone des ECC pour lire la médiane.</p>`},
+'3e|Mathématiques|6':{dur:9,html:R`<h4>Le théorème de Thalès</h4>
+<p>Les droites \((BM)\) et \((CN)\) sont sécantes en \(A\), avec \(M \in (AB)\) et \(N \in (AC)\).</p>
+<div class="box">Si \((MN) \parallel (BC)\), alors \[\frac{AM}{AB} = \frac{AN}{AC} = \frac{MN}{BC}\]</div>
+<div class="ex">\(AM = 3\), \(AB = 5\), \(AC = 7{,}5\) et \((MN) \parallel (BC)\). Calcule \(AN\).
+\[\frac{3}{5} = \frac{AN}{7{,}5} \iff AN = \frac{3 \times 7{,}5}{5} = 4{,}5\]</div>
 <h4>La réciproque : montrer que deux droites sont parallèles</h4>
-<div class="box">Si AM/AB = AN/AC et si les points A, M, B et A, N, C sont <b>dans le même ordre</b>, alors (MN) ∥ (BC).</div>
-<div class="ex">AM = 2, AB = 5, AN = 3, AC = 7,5. AM/AB = 0,4 et AN/AC = 0,4 : égaux, même ordre → (MN) ∥ (BC).</div>
-<h4>La contraposée : montrer que deux droites ne sont pas parallèles</h4>
-<p>Si AM/AB ≠ AN/AC, alors (MN) et (BC) ne sont pas parallèles.</p>
+<div class="box">Si \(\dfrac{AM}{AB} = \dfrac{AN}{AC}\) et si les points \(A, M, B\) et \(A, N, C\) sont <b>dans le même ordre</b>, alors \((MN) \parallel (BC)\).</div>
+<div class="ex">\(AM = 2\), \(AB = 5\), \(AN = 3\), \(AC = 7{,}5\) : \(\dfrac{2}{5} = 0{,}4\) et \(\dfrac{3}{7{,}5} = 0{,}4\). Les rapports sont égaux et les points dans le même ordre, donc \((MN) \parallel (BC)\).</div>
+<h4>La contraposée</h4>
+<p>Si \(\dfrac{AM}{AB} \ne \dfrac{AN}{AC}\), alors \((MN)\) et \((BC)\) ne sont pas parallèles.</p>
 <h4>Configuration « papillon »</h4>
-<p>Le théorème marche aussi quand M et N sont de l'autre côté de A (les droites se croisent en A). Les rapports restent les mêmes.</p>
-<h4>Application : partager un segment</h4>
-<p>Pour partager [AB] en 5 parts égales à la règle non graduée : on trace une demi-droite d'origine A, on reporte 5 longueurs égales au compas, on joint le dernier point à B puis on trace des parallèles.</p>`},
-'3e|Mathématiques|7':{dur:9,html:`<p>Dans un triangle <b>rectangle</b> ABC rectangle en A, pour l'angle aigu B̂ :</p>
-<div class="box">cos B̂ = côté adjacent / hypoténuse = AB/BC<br>sin B̂ = côté opposé / hypoténuse = AC/BC<br>tan B̂ = côté opposé / côté adjacent = AC/AB</div>
-<p>Moyen mnémotechnique : <b>CAH SOH TOA</b>.</p>
+<p>Le théorème s'applique aussi quand \(M\) et \(N\) sont de l'autre côté de \(A\). Les rapports restent les mêmes.</p>`},
+'3e|Mathématiques|7':{dur:9,html:R`<p>Dans un triangle \(ABC\) <b>rectangle en \(A\)</b>, pour l'angle aigu \(\widehat{B}\) :</p>
+<div class="box">\[\cos \widehat{B} = \frac{\text{côté adjacent}}{\text{hypoténuse}} = \frac{AB}{BC}\]\[\sin \widehat{B} = \frac{\text{côté opposé}}{\text{hypoténuse}} = \frac{AC}{BC}\]\[\tan \widehat{B} = \frac{\text{côté opposé}}{\text{côté adjacent}} = \frac{AC}{AB}\]Moyen mnémotechnique : <b>CAH SOH TOA</b>.</div>
 <h4>Propriétés</h4>
-<ul><li>0 < cos x < 1 et 0 < sin x < 1 pour un angle aigu.</li>
-<li><b>cos² x + sin² x = 1</b></li>
-<li>tan x = sin x / cos x</li>
-<li>Si deux angles sont complémentaires (somme 90°) : sin x = cos(90° − x).</li></ul>
+<ul><li>Pour un angle aigu : \(0 < \cos x < 1\) et \(0 < \sin x < 1\).</li>
+<li>\(\cos^2 x + \sin^2 x = 1\)</li>
+<li>\(\tan x = \dfrac{\sin x}{\cos x}\)</li>
+<li>Si deux angles sont complémentaires : \(\sin x = \cos(90^\circ - x)\).</li></ul>
 <h4>Valeurs remarquables</h4>
-<table class="table"><tr><th></th><th>30°</th><th>45°</th><th>60°</th></tr><tr><td>cos</td><td>√3/2</td><td>√2/2</td><td>1/2</td></tr><tr><td>sin</td><td>1/2</td><td>√2/2</td><td>√3/2</td></tr><tr><td>tan</td><td>√3/3</td><td>1</td><td>√3</td></tr></table>
+<table class="table"><tr><th></th><th>\(30^\circ\)</th><th>\(45^\circ\)</th><th>\(60^\circ\)</th></tr><tr><td>\(\cos\)</td><td>\(\frac{\sqrt{3}}{2}\)</td><td>\(\frac{\sqrt{2}}{2}\)</td><td>\(\frac{1}{2}\)</td></tr><tr><td>\(\sin\)</td><td>\(\frac{1}{2}\)</td><td>\(\frac{\sqrt{2}}{2}\)</td><td>\(\frac{\sqrt{3}}{2}\)</td></tr><tr><td>\(\tan\)</td><td>\(\frac{\sqrt{3}}{3}\)</td><td>\(1\)</td><td>\(\sqrt{3}\)</td></tr></table>
 <h4>Exemples</h4>
-<div class="ex">BC = 10 cm et B̂ = 30°. AC = BC × sin 30° = 10 × 1/2 = <b>5 cm</b>.<br>Si cos x = 3/5 : sin² x = 1 − 9/25 = 16/25, donc sin x = 4/5 et tan x = 4/3.</div>
+<div class="ex">\(BC = 10\) cm et \(\widehat{B} = 30^\circ\) : \(AC = BC \times \sin 30^\circ = 10 \times \dfrac{1}{2} = 5\) cm.<br>Si \(\cos x = \dfrac{3}{5}\) : \(\sin^2 x = 1 - \dfrac{9}{25} = \dfrac{16}{25}\), donc \(\sin x = \dfrac{4}{5}\) et \(\tan x = \dfrac{4}{3}\).</div>
 <h4>Avec la calculatrice</h4>
-<p>Vérifie qu'elle est en mode <b>degrés</b> (DEG). Pour trouver l'angle : touches cos⁻¹, sin⁻¹, tan⁻¹.</p>`},
-'3e|Mathématiques|8':{dur:8,html:`<h4>Vocabulaire</h4>
-<ul><li><b>Angle au centre</b> : son sommet est le centre O du cercle.</li>
+<p>Vérifie qu'elle est en mode <b>degrés</b> (DEG). Pour trouver l'angle : touches \(\cos^{-1}\), \(\sin^{-1}\), \(\tan^{-1}\).</p>`},
+'3e|Mathématiques|8':{dur:8,html:R`<h4>Vocabulaire</h4>
+<ul><li><b>Angle au centre</b> : son sommet est le centre \(O\) du cercle.</li>
 <li><b>Angle inscrit</b> : son sommet est sur le cercle et ses côtés coupent le cercle.</li></ul>
 <div class="box">Un angle inscrit mesure la <b>moitié</b> de l'angle au centre qui intercepte le même arc.<br>Deux angles inscrits qui interceptent le même arc sont <b>égaux</b>.</div>
-<div class="ex">A, B, M sur un cercle de centre O, avec AÔB = 110°. Alors AM̂B = 55°.</div>
+<div class="ex">\(A\), \(B\), \(M\) sont sur un cercle de centre \(O\) et \(\widehat{AOB} = 110^\circ\). Alors \(\widehat{AMB} = 55^\circ\).</div>
 <h4>Cas particulier : le demi-cercle</h4>
-<p>Si [AB] est un diamètre et M un point du cercle (M ≠ A, B), alors AM̂B = 90° : le triangle AMB est rectangle en M.</p>
+<p>Si \([AB]\) est un diamètre et \(M\) un point du cercle, alors \(\widehat{AMB} = 90^\circ\) : le triangle \(AMB\) est rectangle en \(M\).</p>
 <h4>Polygones réguliers</h4>
-<p>Un polygone régulier à n côtés est inscrit dans un cercle. Son angle au centre vaut 360°/n.</p>
-<div class="ex">Hexagone régulier : 360°/6 = 60°. Chaque triangle OAB est équilatéral, donc le côté est égal au rayon.<br>Pentagone régulier : 360°/5 = 72°.</div>
+<p>Un polygone régulier à \(n\) côtés est inscrit dans un cercle ; son angle au centre vaut \(\dfrac{360^\circ}{n}\).</p>
+<div class="ex">Hexagone régulier : \(\dfrac{360^\circ}{6} = 60^\circ\). Chaque triangle \(OAB\) est équilatéral : le côté est égal au rayon.<br>Pentagone régulier : \(\dfrac{360^\circ}{5} = 72^\circ\).</div>
 <h4>Quadrilatère inscriptible</h4>
-<p>Si ABCD est inscrit dans un cercle, ses angles opposés sont <b>supplémentaires</b> (somme 180°).</p>`},
-'3e|Mathématiques|9':{dur:9,html:`<p>Dans un repère orthonormé (O, I, J), on travaille avec les coordonnées.</p>
-<div class="box">A(xA ; yA), B(xB ; yB)<br>Vecteur AB : (xB − xA ; yB − yA)<br>Milieu I de [AB] : ((xA + xB)/2 ; (yA + yB)/2)<br>Distance AB = √((xB − xA)² + (yB − yA)²)</div>
-<div class="ex">A(1 ; 2), B(5 ; −1). Vecteur AB (4 ; −3). AB = √(16 + 9) = 5. Milieu I(3 ; 0,5).</div>
+<p>Si \(ABCD\) est inscrit dans un cercle, ses angles opposés sont <b>supplémentaires</b> : leur somme vaut \(180^\circ\).</p>`},
+'3e|Mathématiques|9':{dur:9,html:R`<p>Dans un repère orthonormé \((O, I, J)\), avec \(A(x_A\,;y_A)\) et \(B(x_B\,;y_B)\) :</p>
+<div class="box">\[\overrightarrow{AB}\begin{pmatrix} x_B - x_A \\ y_B - y_A \end{pmatrix}\]Milieu \(I\) de \([AB]\) : \[I\left(\frac{x_A+x_B}{2}\,;\,\frac{y_A+y_B}{2}\right)\]\[AB = \sqrt{(x_B-x_A)^2 + (y_B-y_A)^2}\]</div>
+<div class="ex">\(A(1\,;2)\) et \(B(5\,;-1)\) : \(\overrightarrow{AB}\begin{pmatrix} 4 \\ -3 \end{pmatrix}\), \(AB = \sqrt{16+9} = 5\), milieu \(I(3\,;0{,}5)\).</div>
 <h4>Égalité et somme de vecteurs</h4>
 <ul><li>Deux vecteurs sont égaux s'ils ont les mêmes coordonnées.</li>
-<li>Relation de Chasles : AB + BC = AC.</li>
-<li>ABCD est un <b>parallélogramme</b> ⇔ vecteur AB = vecteur DC.</li></ul>
+<li>Relation de Chasles : \(\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}\).</li>
+<li>\(ABCD\) est un <b>parallélogramme</b> \(\iff \overrightarrow{AB} = \overrightarrow{DC}\).</li></ul>
 <h4>Colinéarité</h4>
-<p>u(x ; y) et v(x' ; y') sont colinéaires ⇔ <b>xy' − x'y = 0</b>. Cela sert à prouver un alignement ou un parallélisme.</p>
-<div class="ex">u(2 ; 3) et v(4 ; 6) : 2×6 − 4×3 = 0 → colinéaires.</div>
-<h4>Orthogonalité (repère orthonormé)</h4>
-<p>u(x ; y) ⊥ v(x' ; y') ⇔ <b>xx' + yy' = 0</b>.</p>
-<div class="ex">u(3 ; −2) et v(4 ; 6) : 12 − 12 = 0 → orthogonaux.</div>`},
-'3e|Mathématiques|10':{dur:9,html:`<p>Une droite non parallèle à l'axe des ordonnées a une équation de la forme <b>y = ax + b</b> (a : coefficient directeur, b : ordonnée à l'origine). Une droite parallèle à l'axe des ordonnées a pour équation x = k.</p>
-<h4>Équation d'une droite passant par deux points</h4>
-<div class="ex">A(1 ; 3) et B(3 ; 7). a = (7 − 3)/(3 − 1) = 2. Avec A : 3 = 2 × 1 + b, donc b = 1. (AB) : y = 2x + 1.</div>
+<p>\(\vec{u}\begin{pmatrix} x \\ y \end{pmatrix}\) et \(\vec{v}\begin{pmatrix} x' \\ y' \end{pmatrix}\) sont colinéaires \(\iff xy' - x'y = 0\).</p>
+<div class="ex">\(\vec{u}\begin{pmatrix} 2 \\ 3 \end{pmatrix}\) et \(\vec{v}\begin{pmatrix} 4 \\ 6 \end{pmatrix}\) : \(2 \times 6 - 4 \times 3 = 0\), ils sont colinéaires.</div>
+<h4>Orthogonalité</h4>
+<p>\(\vec{u} \perp \vec{v} \iff xx' + yy' = 0\).</p>
+<div class="ex">\(\vec{u}\begin{pmatrix} 3 \\ -2 \end{pmatrix}\) et \(\vec{v}\begin{pmatrix} 4 \\ 6 \end{pmatrix}\) : \(12 - 12 = 0\), ils sont orthogonaux.</div>`},
+'3e|Mathématiques|10':{dur:9,html:R`<p>Une droite non parallèle à l'axe des ordonnées a une équation de la forme \(y = ax + b\) (\(a\) : coefficient directeur, \(b\) : ordonnée à l'origine). Une droite parallèle à l'axe des ordonnées a pour équation \(x = k\).</p>
+<h4>Droite passant par deux points</h4>
+<div class="ex">\(A(1\,;3)\) et \(B(3\,;7)\) : \(a = \dfrac{7-3}{3-1} = 2\). Avec \(A\) : \(3 = 2 \times 1 + b\), donc \(b = 1\).<br>\((AB) : y = 2x + 1\)</div>
 <h4>Avec un point et un vecteur directeur</h4>
-<p>M(x ; y) ∈ (D) ⇔ vecteur AM et u sont colinéaires.</p>
-<div class="ex">A(2 ; 1), u(1 ; 3) : AM(x − 2 ; y − 1). 3(x − 2) − 1(y − 1) = 0 ⇔ 3x − y − 5 = 0 ⇔ y = 3x − 5.</div>
+<p>\(M(x\,;y) \in (D) \iff \overrightarrow{AM}\) et \(\vec{u}\) sont colinéaires.</p>
+<div class="ex">\(A(2\,;1)\), \(\vec{u}\begin{pmatrix} 1 \\ 3 \end{pmatrix}\) : \(\overrightarrow{AM}\begin{pmatrix} x-2 \\ y-1 \end{pmatrix}\).
+\[3(x-2) - 1(y-1) = 0 \iff y = 3x - 5\]</div>
 <h4>Parallèles et perpendiculaires</h4>
-<div class="box">(D) ∥ (D') ⇔ a = a'<br>(D) ⊥ (D') ⇔ a × a' = −1 (repère orthonormé)</div>
-<div class="ex">Parallèle à y = 2x + 1 passant par C(0 ; −4) : y = 2x − 4.<br>Perpendiculaire à y = 2x + 1 : coefficient −1/2.</div>
+<div class="box">\((D) \parallel (D') \iff a = a'\)<br>\((D) \perp (D') \iff a \times a' = -1\) (repère orthonormé)</div>
+<div class="ex">La parallèle à \(y = 2x + 1\) passant par \(C(0\,;-4)\) : \(y = 2x - 4\).<br>Une perpendiculaire à \(y = 2x + 1\) a pour coefficient directeur \(-\dfrac{1}{2}\).</div>
 <h4>Vérifier qu'un point est sur une droite</h4>
-<p>On remplace x et y : E(2 ; 5) et (D) : y = 2x + 1 → 2 × 2 + 1 = 5 ✔ donc E ∈ (D).</p>`},
-'3e|Mathématiques|11':{dur:9,html:`<h4>Les solides du programme</h4>
+<p>On remplace \(x\) et \(y\) : pour \(E(2\,;5)\) et \(y = 2x + 1\), \(2 \times 2 + 1 = 5\), donc \(E\) est sur la droite.</p>`},
+'3e|Mathématiques|11':{dur:9,html:R`<h4>Les solides du programme</h4>
 <table class="table"><tr><th>Solide</th><th>Volume</th></tr>
-<tr><td>Pyramide</td><td>V = (aire de la base × hauteur) ÷ 3</td></tr>
-<tr><td>Cône de révolution</td><td>V = (π r² × h) ÷ 3</td></tr>
-<tr><td>Cylindre</td><td>V = π r² × h</td></tr>
-<tr><td>Sphère / boule</td><td>Aire = 4π r² ; V = (4/3) π r³</td></tr></table>
+<tr><td>Pyramide</td><td>\(V = \dfrac{\mathcal{B} \times h}{3}\)</td></tr>
+<tr><td>Cône de révolution</td><td>\(V = \dfrac{\pi r^2 h}{3}\)</td></tr>
+<tr><td>Cylindre</td><td>\(V = \pi r^2 h\)</td></tr>
+<tr><td>Sphère et boule</td><td>\(\mathcal{A} = 4\pi r^2\) ; \(V = \dfrac{4}{3}\pi r^3\)</td></tr></table>
+<p>\(\mathcal{B}\) est l'aire de la base et \(h\) la hauteur.</p>
 <h4>Pyramide régulière</h4>
 <p>Sa base est un polygone régulier ; la hauteur tombe au centre de la base. On utilise souvent <b>Pythagore</b> pour trouver la hauteur ou l'apothème.</p>
-<div class="ex">Pyramide à base carrée de côté 6 cm et de hauteur 4 cm : V = 36 × 4 ÷ 3 = <b>48 cm³</b>.</div>
+<div class="ex">Base carrée de côté 6 cm, hauteur 4 cm : \(V = \dfrac{36 \times 4}{3} = 48\ \text{cm}^3\).</div>
 <h4>Cône</h4>
-<div class="ex">r = 3 cm, h = 4 cm. Génératrice g = √(9 + 16) = 5 cm. V = π × 9 × 4 ÷ 3 = 12π ≈ 37,7 cm³.</div>
+<div class="ex">\(r = 3\) cm, \(h = 4\) cm. Génératrice : \(g = \sqrt{9 + 16} = 5\) cm.<br>\(V = \dfrac{\pi \times 9 \times 4}{3} = 12\pi \approx 37{,}7\ \text{cm}^3\).</div>
 <h4>Section par un plan parallèle à la base</h4>
-<p>On obtient une pyramide (ou un cône) <b>réduite</b> de coefficient k (0 < k < 1).</p>
-<div class="box">Longueurs × k ; aires × k² ; volumes × k³</div>
-<div class="ex">On coupe un cône de volume 270 cm³ à mi-hauteur (k = 1/2) : petit cône = 270 × 1/8 = 33,75 cm³.</div>
-<p>La partie restante s'appelle un <b>tronc</b> de pyramide ou de cône : son volume = grand volume − petit volume.</p>`},
-'3e|Mathématiques|12':{dur:7,html:`<p>L'épreuve de mathématiques du BFEM comporte en général des <b>exercices d'activités numériques</b> et des <b>exercices d'activités géométriques</b>, notés sur 20.</p>
+<p>On obtient une pyramide (ou un cône) <b>réduite</b> de coefficient \(k\), avec \(0 < k < 1\).</p>
+<div class="box">Longueurs \(\times k\) ; aires \(\times k^2\) ; volumes \(\times k^3\).</div>
+<div class="ex">On coupe un cône de 270 cm³ à mi-hauteur, donc \(k = \dfrac{1}{2}\) : petit cône \(= 270 \times \dfrac{1}{8} = 33{,}75\ \text{cm}^3\).</div>
+<p>La partie restante s'appelle un <b>tronc</b> : son volume est le grand volume moins le petit.</p>`},
+'3e|Mathématiques|12':{dur:7,html:R`<p>L'épreuve de mathématiques du BFEM comporte en général des <b>exercices d'activités numériques</b> et des <b>exercices d'activités géométriques</b>, notés sur 20.</p>
 <h4>Avant de commencer</h4>
 <ul><li>Lis tout le sujet (5 minutes) et commence par l'exercice où tu es le plus à l'aise.</li>
-<li>Repère les questions enchaînées : « en déduire » signifie qu'on utilise le résultat précédent.</li>
+<li>« En déduire » signifie qu'on utilise le résultat précédent.</li>
 <li>Si tu bloques sur une question, admets le résultat et continue.</li></ul>
 <h4>Rédiger proprement</h4>
 <ul><li>Cite la propriété : « D'après le théorème de Thalès… », « D'après la réciproque de Pythagore… ».</li>
 <li>Écris les calculs, pas seulement le résultat.</li>
-<li>Termine par une phrase de conclusion et l'unité (cm, cm², cm³, F…).</li>
-<li>Fais une figure <b>soignée</b> et codée, avec la règle et le compas.</li></ul>
+<li>Termine par une phrase de conclusion avec l'unité (cm, cm², cm³, F…).</li>
+<li>Fais une figure soignée et codée, avec la règle et le compas.</li></ul>
 <h4>Les questions qui reviennent souvent</h4>
 <ul><li>Simplifier des racines carrées, rendre rationnel un dénominateur.</li>
 <li>Développer, factoriser, résoudre une équation produit nul.</li>
@@ -189,8 +200,8 @@ lessons:{
 <li>Statistiques : moyenne, médiane, mode, diagramme.</li>
 <li>Thalès, trigonométrie, repère : distance, milieu, équation de droite.</li>
 <li>Pyramide ou cône : volume et réduction.</li></ul>
-<div class="box">Garde 10 minutes à la fin pour te relire : signes, unités, réponses aux questions.</div>`}
-},
+<div class="box">Garde 10 minutes à la fin pour te relire : signes, unités, réponses à toutes les questions.</div>`}
+}})(),
 bank:{'3e|Mathématiques':[
  ["√72 simplifié s'écrit :",["8√9","6√2","3√8","36√2"],1,"72 = 36 × 2, donc √72 = 6√2."],
  ["√(9 + 16) est égal à :",["7","5","25","√7"],1,"√(9 + 16) = √25 = 5 (et non 3 + 4)."],
