@@ -68,7 +68,7 @@ add(['6e','5e'],'Sciences physiques',['Les états de la matière','Masse et volu
 ["La lumière se propage :",["en zigzag","en ligne droite","en cercle","seulement la nuit"],1,"En ligne droite."]
 ]);
 add(['4e'],'Sciences physiques',['Masse volumique','Intensité et tension électriques','Circuits en série et en dérivation','Atomes et molécules','Les combustions','Lentilles et lumière'],[
-`<div class="box">ρ = m / V (en g/cm³ ou kg/m³)</div><p>Eau : 1 g/cm³. Un objet de masse volumique plus petite que celle de l'eau <b>flotte</b> (bois, huile).</p><div class="ex">m = 270 g, V = 100 cm³ → ρ = 2,7 g/cm³ (aluminium).</div>`,
+`<div class="box">\\[\\rho = \\frac{m}{V}\\]en \\(\\text{g/cm}^3\\) ou en \\(\\text{kg/m}^3\\).</div><p>Eau : 1 g/cm³. Un objet de masse volumique plus petite que celle de l'eau <b>flotte</b> (bois, huile).</p><div class="ex">\\(m = 270\\ \\text{g}\\) et \\(V = 100\\ \\text{cm}^3\\) : \\(\\rho = \\dfrac{270}{100} = 2{,}7\\ \\text{g/cm}^3\\) (aluminium).</div>`,
 `<p>L'<b>intensité</b> I se mesure en ampères (A) avec un ampèremètre branché <b>en série</b>. La <b>tension</b> U se mesure en volts (V) avec un voltmètre branché <b>en dérivation</b>.</p>`,
 `<p><b>En série</b> : un seul chemin ; I est la même partout ; U = U₁ + U₂. Si une lampe grille, tout s'éteint.<br><b>En dérivation</b> : plusieurs branches ; I = I₁ + I₂ ; même tension aux bornes de chaque branche. Installation de la maison.</p>`,
 `<p>La matière est formée d'<b>atomes</b> (H, O, C, N, Fe…). Les atomes s'assemblent en <b>molécules</b> : H₂O (eau), O₂ (dioxygène), CO₂ (dioxyde de carbone), CH₄ (méthane).</p>`,

@@ -42,9 +42,9 @@ add(['2nde'],'Sciences physiques',['Mouvement et vitesse','Forces et équilibre'
 `<p>Le mouvement est relatif à un <b>référentiel</b>. Trajectoire rectiligne, circulaire, curviligne. Vitesse moyenne v = d / t (m/s ; 1 m/s = 3,6 km/h). Mouvement uniforme : v constante.</p>`,
 `<p>Une force : point d'application, direction, sens, intensité (N). Poids P = m g. Équilibre d'un solide soumis à deux forces : même droite d'action, sens opposés, même intensité ; à trois forces : somme vectorielle nulle, droites concourantes.</p>`,
 `<p>Le courant électrique est un déplacement d'électrons (dans les métaux) ou d'ions (dans les solutions). Sens conventionnel : de + vers − à l'extérieur du générateur. Quantité d'électricité Q = I × t (coulombs).</p>`,
-`<div class="box">Loi d'Ohm : U = R I ; Puissance : P = U I = R I²</div><p>Associations : série R = R₁ + R₂ ; parallèle 1/R = 1/R₁ + 1/R₂. Caractéristique d'un dipôle : courbe U = f(I).</p>`,
+`<div class="box">\\[U = R\\,I \\qquad P = U\\,I = R\\,I^2\\]</div><p>Associations : série R = R₁ + R₂ ; parallèle 1/R = 1/R₁ + 1/R₂. Caractéristique d'un dipôle : courbe U = f(I).</p>`,
 `<p>Atome : noyau (Z protons, N neutrons ; A = Z + N) et électrons. Répartition en couches K (2), L (8), M (8 pour les premiers éléments). Classification de Mendeleïev : lignes (périodes) = nombre de couches ; colonnes (groupes) = électrons de la couche externe. Ions : Na⁺, Cl⁻.</p>`,
-`<p>1 mole = 6,02 × 10²³ entités (nombre d'Avogadro). n = m / M. Concentration molaire C = n / V (mol/L). Dilution : C₁V₁ = C₂V₂.</p><div class="ex">5,85 g de NaCl (M = 58,5 g/mol) dans 0,5 L : n = 0,1 mol ; C = 0,2 mol/L.</div>`
+`<p>1 mole = 6,02 × 10²³ entités (nombre d'Avogadro). n = m / M. Concentration molaire C = n / V (mol/L). Dilution : C₁V₁ = C₂V₂.</p><div class="ex">5,85 g de NaCl (\\(M = 58{,}5\\ \\text{g/mol}\\)) dans 0,5 L :\\[n = \\frac{m}{M} = \\frac{5{,}85}{58{,}5} = 0{,}1\\ \\text{mol} \\qquad C = \\frac{n}{V} = \\frac{0{,}1}{0{,}5} = 0{,}2\\ \\text{mol/L}\\]</div>`
 ],[
 ["72 km/h = ",["20 m/s","72 m/s","7,2 m/s","259 m/s"],0,"72 ÷ 3,6."],
 ["Poids d'une masse de 2 kg (g = 10 N/kg) :",["2 N","20 N","0,2 N","200 N"],1,"P = mg."],

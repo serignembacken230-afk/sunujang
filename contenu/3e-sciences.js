@@ -114,7 +114,7 @@ lessons:{
 <li><b>Lentille divergente</b> : bords épais ; elle disperse les rayons.</li></ul>
 <h4>Éléments d'une lentille convergente</h4>
 <p>Le centre optique <b>O</b>, l'axe optique principal, le foyer image <b>F'</b> et le foyer objet <b>F</b>, symétriques par rapport à O. La distance OF' est la <b>distance focale</b> f.</p>
-<div class="box">Vergence : C = 1/f (f en mètres, C en dioptries δ). Ex. : f = 20 cm = 0,2 m → C = 5 δ.</div>
+<div class="box">Vergence : \\[C = \\frac{1}{f}\\] avec \\(f\\) en mètres et \\(C\\) en dioptries (\\(\\delta\\)).<br>Exemple : \\(f = 20\\ \\text{cm} = 0{,}2\\ \\text{m}\\), donc \\(C = \\dfrac{1}{0{,}2} = 5\\ \\delta\\).</div>
 <h4>Les trois rayons particuliers</h4>
 <ul><li>Un rayon passant par O n'est pas dévié.</li>
 <li>Un rayon parallèle à l'axe ressort en passant par F'.</li>
@@ -130,37 +130,37 @@ lessons:{
 <h4>Les caractéristiques d'une force</h4>
 <p>Point d'application, droite d'action (direction), sens, intensité. On la représente par un <b>vecteur</b>.</p>
 <h4>Le poids</h4>
-<div class="box">P = m × g<br>P en N, m en kg, g ≈ 9,8 N/kg (souvent 10 N/kg) sur la Terre.</div>
-<div class="ex">Un sac de riz de 50 kg : P = 50 × 10 = 500 N.</div>
+<div class="box">\\[P = m \\times g\\]\\(P\\) en N, \\(m\\) en kg, \\(g \\approx 9{,}8\\ \\text{N/kg}\\) (souvent \\(10\\ \\text{N/kg}\\)) sur la Terre.</div>
+<div class="ex">Un sac de riz de 50 kg : \\(P = 50 \\times 10 = 500\\ \\text{N}\\).</div>
 <p>Le poids est vertical, dirigé vers le bas, appliqué au centre de gravité. La masse ne change pas d'un lieu à l'autre ; le poids varie (sur la Lune, g ≈ 1,6 N/kg).</p>
 <h4>Équilibre d'un corps soumis à deux forces</h4>
 <p>Les deux forces ont la même droite d'action, des sens opposés et la même intensité. Ex. : un objet posé sur une table (poids et réaction).</p>`},
 '3e|Sciences physiques|3':{dur:7,html:`<h4>Le travail d'une force</h4>
 <p>Une force travaille quand son point d'application se <b>déplace</b>.</p>
-<div class="box">W = F × d (force et déplacement dans la même direction)<br>W en joules (J), F en newtons, d en mètres.</div>
+<div class="box">\\[W = F \\times d\\]Force et déplacement dans la même direction ; \\(W\\) en joules (J), \\(F\\) en newtons, \\(d\\) en mètres.</div>
 <p>Pour le poids lors d'une montée ou d'une descente de hauteur h : W = P × h = m × g × h.</p>
-<div class="ex">Un maçon monte un seau de 20 kg à 3 m : W = 20 × 10 × 3 = 600 J.</div>
+<div class="ex">Un maçon monte un seau de 20 kg à 3 m : \\(W = m\\,g\\,h = 20 \\times 10 \\times 3 = 600\\ \\text{J}\\).</div>
 <ul><li>Travail <b>moteur</b> (positif) : la force aide le mouvement.</li>
 <li>Travail <b>résistant</b> (négatif) : la force s'y oppose (frottements, poids lors d'une montée).</li></ul>
 <h4>La puissance</h4>
-<div class="box">P = W / t<br>P en watts (W), W en joules, t en secondes.</div>
-<div class="ex">600 J en 20 s : P = 600 ÷ 20 = 30 W.</div>`},
+<div class="box">\\[P = \\frac{W}{t}\\]\\(P\\) en watts (W), \\(W\\) en joules, \\(t\\) en secondes.</div>
+<div class="ex">600 J en 20 s : \\(P = \\dfrac{600}{20} = 30\\ \\text{W}\\).</div>`},
 '3e|Sciences physiques|4':{dur:7,html:`<h4>L'électrisation</h4>
 <p>Un corps frotté (stylo en plastique sur un tissu) attire des petits morceaux de papier : il est <b>électrisé</b>. Il existe deux sortes de charges : positives et négatives.</p>
 <ul><li>Deux charges de même signe se <b>repoussent</b> ; de signes contraires, elles s'<b>attirent</b>.</li>
 <li>L'électrisation est due à un transfert d'<b>électrons</b> (charges négatives).</li></ul>
 <h4>La résistance électrique</h4>
 <p>Un <b>conducteur ohmique</b> (résistor) s'oppose plus ou moins au passage du courant. Sa résistance R se mesure en <b>ohms (Ω)</b> avec un ohmmètre.</p>
-<div class="box">Loi d'Ohm : U = R × I<br>U en volts, R en ohms, I en ampères.</div>
-<div class="ex">R = 100 Ω, I = 0,05 A → U = 5 V.</div>
+<div class="box">Loi d'Ohm : \\[U = R \\times I\\]\\(U\\) en volts, \\(R\\) en ohms (\\(\\Omega\\)), \\(I\\) en ampères.</div>
+<div class="ex">\\(R = 100\\ \\Omega\\) et \\(I = 0{,}05\\ \\text{A}\\) : \\(U = 100 \\times 0{,}05 = 5\\ \\text{V}\\).</div>
 <h4>Association de résistances</h4>
 <p>En série : R = R₁ + R₂. En parallèle : 1/R = 1/R₁ + 1/R₂.</p>`},
 '3e|Sciences physiques|5':{dur:6,html:`<h4>La puissance électrique</h4>
-<div class="box">P = U × I (en courant continu ou pour un appareil résistif)<br>P en watts, U en volts, I en ampères.</div>
+<div class="box">\\[P = U \\times I\\]En courant continu ou pour un appareil résistif ; \\(P\\) en watts, \\(U\\) en volts, \\(I\\) en ampères.</div>
 <p>Sur un appareil, on lit sa <b>puissance nominale</b> et sa tension nominale : 1 000 W – 220 V pour un fer à repasser.</p>
 <h4>L'énergie électrique consommée</h4>
-<div class="box">E = P × t<br>En joules (P en W, t en s) ou en <b>kilowattheures</b> (P en kW, t en h).</div>
-<div class="ex">Un ventilateur de 60 W fonctionne 5 h : E = 0,06 × 5 = 0,3 kWh.<br>Si le kWh coûte 100 F : 30 F.</div>
+<div class="box">\\[E = P \\times t\\]En joules (\\(P\\) en W, \\(t\\) en s) ou en <b>kilowattheures</b> (\\(P\\) en kW, \\(t\\) en h).</div>
+<div class="ex">Un ventilateur de 60 W fonctionne 5 h : \\(E = 0{,}06 \\times 5 = 0{,}3\\ \\text{kWh}\\).<br>Si le kWh coûte 100 F : \\(0{,}3 \\times 100 = 30\\) F.</div>
 <p>Le <b>compteur</b> (ou le compteur à carte Woyofal) mesure l'énergie consommée en kWh.</p>
 <h4>Effet Joule</h4>
 <p>Le passage du courant dans un conducteur produit de la chaleur : fer à repasser, chauffe-eau, fusible qui fond en cas de court-circuit.</p>`},
@@ -179,7 +179,7 @@ lessons:{
 <ul><li>à la <b>cathode</b> (borne −) se dégage du <b>dihydrogène</b> H₂ : il fait une petite détonation à la flamme ;</li>
 <li>à l'<b>anode</b> (borne +) se dégage du <b>dioxygène</b> O₂ : il rallume une bûchette incandescente.</li></ul>
 <p>On obtient <b>2 volumes</b> de dihydrogène pour <b>1 volume</b> de dioxygène.</p>
-<div class="box">2 H₂O → 2 H₂ + O₂</div>
+<div class="box">\\[2\\,\\mathrm{H_2O} \\longrightarrow 2\\,\\mathrm{H_2} + \\mathrm{O_2}\\]</div>
 <h4>La synthèse de l'eau</h4>
 <p>Le mélange de dihydrogène et de dioxygène s'enflamme et donne de l'eau : 2 H₂ + O₂ → 2 H₂O.</p>
 <p>Ces deux expériences montrent que l'eau est un <b>corps composé</b> formé d'hydrogène et d'oxygène.</p>`},
