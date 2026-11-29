@@ -889,11 +889,16 @@ function splitDisplays(h){return String(h).replace(/\\\[([\s\S]*?)\\\]/g,(m,inne
 addEventListener('load',()=>mathify());
 function fitBull(){document.querySelectorAll('.bull-wrap').forEach(w=>{const W=w.clientWidth;w.querySelectorAll('.bull-a4').forEach(b=>{b.style.zoom='';const z=Math.min(1,W/760);if(z<1)b.style.zoom=z})})}
 addEventListener('resize',()=>fitBull());
-function go(tab){S.tab=tab;S.view=null;save();render();scrollTo(0,0)}
-function openV(fn,args={}){S.view={fn:VIEWS[fn],name:fn,...args};render();scrollTo(0,0)}
+function go(tab){S.tab=tab;S.view=null;S.stack=[];save();render();scrollTo(0,0)}
+// navigation : chaque écran ouvert garde le précédent ; « retour » revient d'un cran (bouton de l'app ou du téléphone)
+function viewSnap(v){const o={};for(const k in v)if(k!=='fn')o[k]=v[k];return o}
+function pushView(){if(S.view&&S.view.name&&S.view.name!=='quiz')S.stack=(S.stack||[]).concat([viewSnap(S.view)]).slice(-12);try{history.pushState({sj:1},'')}catch(e){}}
+function openV(fn,args={}){pushView();S.view={fn:VIEWS[fn],name:fn,...args};render();scrollTo(0,0)}
 // VIEWS are stored by name so state survives reload
 function restoreView(){if(S.view&&S.view.name)S.view.fn=VIEWS[S.view.name];else S.view=null}
-function back(){S.view=null;render()}
+function doBack(){const p=(S.stack||[]).pop();if(p&&VIEWS[p.name]){p.fn=VIEWS[p.name];S.view=p}else{S.view=null;S.stack=[]}save();render();scrollTo(0,0)}
+function back(){if(history.state&&history.state.sj){history.back()}else doBack()}
+addEventListener('popstate',()=>{if(document.getElementById('scrim')){closeSheet();try{history.pushState({sj:1},'')}catch(e){}return}if(S.view)doBack()});
 function topbar(){
  const u=S.user;const online=navigator.onLine!==false;
  return `<header class="top"><div class="who"><div class="sub">${esc(u.sub)}</div><div class="hello">${t('hello')}, ${esc(u.prenom)}</div></div>
@@ -963,7 +968,7 @@ async function doLogin(){
  const r=S.role,mode=r==='student'?'new':(S.loginMode||'new');const F=k=>((S._form||{})[k]||'').trim();
  const fresh=()=>{S.live=true;S.keys=[];S.kinfo=[];S._sync={};S.espace=null;S.data=emptyData(BLANK_SCHOOL())};
  const offline=()=>navigator.onLine===false&&(toast('Connexion internet nécessaire pour créer ou ouvrir un compte','x'),true);
- const done=(msg)=>{S._form={};S.tab='home';S.view=null;buildUser();save();render();if(S.pendingDefi)setTimeout(maybeDefi,350);if(msg)setTimeout(()=>toast(msg),60);if(S._invite&&r==='parent')setTimeout(()=>sheetAddKid('inscr'),300)};
+ const done=(msg)=>{S._form={};S.tab='home';S.view=null;S.stack=[];buildUser();save();render();if(S.pendingDefi)setTimeout(maybeDefi,350);if(msg)setTimeout(()=>toast(msg),60);if(S._invite&&r==='parent')setTimeout(()=>sheetAddKid('inscr'),300)};
  wait(true);
  try{
  if(r==='student'){const p=F('pn');if(!p)return toast('Écris ton prénom pour continuer','x');const cc=F('cc').toUpperCase();
@@ -997,7 +1002,7 @@ function demoLogin(){
  if(r==='parent'){S.user={prenom:'Famille Diallo',sub:'Parent de Abdou et Fatou',kids:['c2-0','c1-0'],kid:'c2-0',pending:[]}}
  if(r==='teacher'){S.user={prenom:'M. Sarr',sub:'Enseignant · '+S.data.school.nom,classes:['c2','c1','c3'],cls:'c2'}}
  if(r==='director'){S.user={prenom:'M. Diop',sub:'Direction · '+S.data.school.nom}}
- S.tab='home';S.view=null;save();render();
+ S.tab='home';S.view=null;S.stack=[];save();render();
 }
 
 // ---------- feuilles (sheets) et toasts ----------
@@ -1100,6 +1105,7 @@ function startQuiz(cy,subj,n){
  if(subj==='__defi'||subj==='__mix'){pool=subjectsFor(cy,S.student.fil).flatMap((s,si)=>(bankFor(cy,s)||[]).map((q,i)=>[q[0],q[1],q[2],q[3],s,[si,i]]))}else pool=(bankFor(cy,subj)||[]).map((q,i)=>[q[0],q[1],q[2],q[3],subj,[i]]);
  const uniq=[...new Map(pool.map(q=>[q[0],q])).values()];
  const qs=uniq.sort(()=>Math.random()-.5).slice(0,n).map(mkQ);
+ if(!(S.view&&S.view.name==='quiz'))pushView();
  S.view={name:'quiz',fn:VIEWS.quiz,hideNav:true,qs,i:0,score:0,picked:null,cy,subj,label:subj==='__defi'?'Défi du jour':subj==='__mix'?'Mélangé':subj};
  render();scrollTo(0,0);
 }
@@ -1125,6 +1131,7 @@ function maybeDefi(){const d=S.pendingDefi;if(!d||S.role!=='student'||!S.user||d
 function acceptDefi(){const d=S.pendingDefi;S.pendingDefi=null;save();closeSheet();if(!d)return;
  let qs=[];try{qs=withLevel(d.nv,d.se,()=>{const subs=subjectsFor(d.cy,d.fi);return (d.q||[]).map(r=>{const mix=d.s==='__mix'||d.s==='__defi';const s=mix?subs[r[0]]:d.s,i=mix?r[1]:r[0];const q=s&&(bankFor(d.cy,s)||[])[i];return q?mkQ([q[0],q[1],q[2],q[3],s,r]):null}).filter(Boolean)})}catch(e){qs=[]}
  if(!qs.length)return toast("Ce défi n'est plus disponible. Lance un quiz !",'x');
+ if(!(S.view&&S.view.name==='quiz'))pushView();
  S.view={name:'quiz',fn:VIEWS.quiz,hideNav:true,qs,i:0,score:0,picked:null,cy:d.cy,subj:d.s,label:d.l,defi:{n:d.n,sc:d.sc,t:d.t,nv:d.nv,se:d.se,fi:d.fi}};render();scrollTo(0,0)}
 VIEWS.quiz=v=>{
  if(v.i>=v.qs.length){
