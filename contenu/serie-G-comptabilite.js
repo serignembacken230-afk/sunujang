@@ -3,7 +3,7 @@
 (function(){const R=String.raw;
 const f=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 // écriture de journal : [compte débité, compte crédité, libellé, montant débit, montant crédit]
-const jr=(rows,date)=>`<div class="jr-wrap"><table class="jr">${date?`<caption>${date}</caption>`:''}<tr><th>Débit</th><th>Crédit</th><th>Libellé</th><th>Débit</th><th>Crédit</th></tr>${rows.map(r=>`<tr><td>${r[0]||''}</td><td>${r[1]||''}</td><td class="lib">${r[2]}</td><td class="n">${r[3]?f(r[3]):''}</td><td class="n">${r[4]?f(r[4]):''}</td></tr>`).join('')}</table></div>`;
+const jr=(rows,date)=>`<div class="jr-wrap"><table class="jr">${date?`<caption>${date}</caption>`:''}<tr><th colspan="2">Comptes</th><th>Libellé</th><th>Débit</th><th>Crédit</th></tr>${rows.map(r=>`<tr><td>${r[0]||''}</td><td>${r[1]||''}</td><td class="lib">${r[2]}</td><td class="n">${r[3]?f(r[3]):''}</td><td class="n">${r[4]?f(r[4]):''}</td></tr>`).join('')}</table></div>`;
 const D={chapters:{},lessons:{},bank:{}};
 function add(lv,chap,les,bank){const k=lv+'-G|Comptabilité';D.chapters[k]=chap;les.forEach((h,i)=>{D.lessons[k+'|'+i]={dur:Math.max(8,Math.round(h.replace(/<[^>]+>/g,'').length/170)),html:h}});D.bank[k]=bank}
 
@@ -136,7 +136,7 @@ R`<div class="obj"><b>Dans ce chapitre</b><ul><li>Distinguer charges et produits
 ]);
 
 /* ===================== 1ère G ===================== */
-add('1ère',['Achats et ventes de marchandises','La TVA','Réductions commerciales et financières','Les règlements et les effets de commerce','Les charges de personnel','L\'acquisition des immobilisations'],[
+add('1ère',['Achats et ventes de marchandises','La TVA','Réductions commerciales et financières','Les modes de règlement et les effets de commerce','L\'escompte et l\'encaissement des effets','Les charges de personnel','L\'acquisition des immobilisations'],[
 R`<div class="obj"><b>Dans ce chapitre</b><ul><li>Enregistrer un achat et une vente de marchandises</li><li>Distinguer opérations au comptant et à crédit</li><li>Enregistrer un retour de marchandises</li></ul></div>
 <h4>1. Les comptes utilisés</h4>
 <table><tr><th>Opération</th><th>Compte</th></tr><tr><td>Achat de marchandises</td><td>601 Achats de marchandises (débit)</td></tr><tr><td>Vente de marchandises</td><td>701 Ventes de marchandises (crédit)</td></tr><tr><td>Fournisseur (achat à crédit)</td><td>401 Fournisseurs (crédit)</td></tr><tr><td>Client (vente à crédit)</td><td>411 Clients (débit)</td></tr></table>
@@ -187,22 +187,86 @@ ${jr([['601','','Achats de marchandises',900000,''],['4452','','État, TVA récu
 <div class="warn">Les réductions accordées <b>après</b> la facture (sur facture d'avoir) s'enregistrent en 6019 (chez l'acheteur) et 7019 (chez le vendeur).</div>
 <div class="exo"><p>Brut 400 000 F, rabais 5 %, puis remise 10 %. Calculez le net commercial.</p>
 <details><summary>Voir la correction</summary><p>Après rabais : \(400\,000 \times 0{,}95 = 380\,000\) F. Après remise : \(380\,000 \times 0{,}9 = 342\,000\) F.</p></details></div>`,
-R`<div class="obj"><b>Dans ce chapitre</b><ul><li>Enregistrer les règlements</li><li>Comprendre la lettre de change et le billet à ordre</li><li>Enregistrer la création et l'encaissement d'un effet</li></ul></div>
-<h4>1. Les moyens de règlement</h4>
-<p>Espèces (571 Caisse), chèque ou virement (521 Banques), mobile money (compte de trésorerie dédié), et effets de commerce.</p>
-<div class="ex">Le client règle sa facture de 944 000 F par virement :
-${jr([['521','','Banques',944000,''],['','411','Clients','',944000]])}</div>
+R`<div class="obj"><b>Dans ce chapitre</b><ul><li>Connaître les modes de règlement</li><li>Définir la lettre de change et le billet à ordre</li><li>Enregistrer la création d'un effet chez le fournisseur et chez le client</li><li>Enregistrer l'endossement</li></ul></div>
+<h4>1. Les modes de règlement</h4>
+<div class="def">Un <b>mode de règlement</b> est un moyen qui permet d'encaisser une créance ou de payer une dette.</div>
+<p>On distingue deux grands modes :</p>
+<ul><li>le <b>règlement au comptant</b> : en espèces (571 Caisse), par chèque bancaire ou postal, par carte bancaire ou par monnaie électronique (521 Banques) ;</li><li>le <b>règlement à terme</b> par les <b>effets de commerce</b>.</li></ul>
 <h4>2. Les effets de commerce</h4>
-<div class="def">Un <b>effet de commerce</b> est un titre qui constate une créance payable à une date fixée (l'échéance). La <b>lettre de change</b> est établie par le créancier (le tireur) ; le <b>billet à ordre</b> est établi par le débiteur.</div>
-<h4>3. Les écritures</h4>
-<p>Chez le fournisseur (créancier), la créance client se transforme en effet à recevoir : <b>412 Clients, effets à recevoir</b>. Chez le client, la dette devient un effet à payer : <b>402 Fournisseurs, effets à payer</b>.</p>
-<div class="ex">Le fournisseur tire une lettre de change de 590 000 F sur son client, qui l'accepte.
-<p>Chez le fournisseur :</p>${jr([['412','','Clients, effets à recevoir',590000,''],['','411','Clients','',590000]])}
-<p>Chez le client :</p>${jr([['401','','Fournisseurs',590000,''],['','402','Fournisseurs, effets à payer','',590000]])}</div>
-<p>À l'échéance, l'effet est encaissé : chez le fournisseur, 521 au débit et 412 au crédit.</p>
-<div class="box">Le fournisseur peut aussi <b>escompter</b> l'effet à sa banque avant l'échéance : il reçoit l'argent plus tôt, moins des intérêts (agios).</div>
-<div class="exo"><p>À l'échéance, le client paie l'effet de 590 000 F. Écriture chez le client ?</p>
-<details><summary>Voir la correction</summary>${jr([['402','','Fournisseurs, effets à payer',590000,''],['','521','Banques','',590000]])}</details></div>`,
+<div class="def">Un <b>effet de commerce</b> est un titre négociable qui permet à son propriétaire de l'utiliser (le transmettre ou le négocier) avant l'<b>échéance</b>. C'est soit une <b>lettre de change</b> (LC, appelée aussi <b>traite</b>), soit un <b>billet à ordre</b> (BO).</div>
+<table><tr><th>Terme</th><th>Qui est-ce ?</th></tr>
+<tr><td><b>Tireur</b></td><td>Le fournisseur (le créancier), qui crée la lettre de change</td></tr>
+<tr><td><b>Tiré</b></td><td>Le client (le débiteur), qui doit payer</td></tr>
+<tr><td><b>Bénéficiaire</b></td><td>Celui qui recevra l'argent : le tireur lui-même ou une autre personne</td></tr>
+<tr><td><b>Valeur nominale</b> (VN)</td><td>Le montant inscrit sur l'effet</td></tr>
+<tr><td><b>Échéance</b></td><td>La date de paiement</td></tr></table>
+<div class="box"><b>Lettre de change (traite)</b> : document par lequel le <b>tireur</b> demande au <b>tiré</b> de payer une somme d'argent, à lui-même ou à un bénéficiaire, à une date donnée appelée échéance.<br><b>Billet à ordre</b> : document par lequel le <b>client</b> s'engage envers son fournisseur à payer une somme donnée à une date donnée. C'est le client qui l'établit.</div>
+<h4>3. La création d'un effet</h4>
+<p>La créance (ou la dette) ordinaire est transformée en effet : on « vide » le compte du client ou du fournisseur pour la <b>valeur nominale</b>.</p>
+<table><tr><th>Compte</th><th>Intitulé</th><th>Abréviation</th></tr>
+<tr><td>412</td><td>Clients, effets à recevoir</td><td>CEAR</td></tr>
+<tr><td>402</td><td>Fournisseurs, effets à payer</td><td>FEAP</td></tr>
+<tr><td>482</td><td>Fournisseurs d'investissements, effets à payer</td><td>—</td></tr></table>
+<p><b>Si l'entreprise est fournisseur</b> (elle tire une traite sur son client ou reçoit un billet à ordre) :</p>
+${jr([['412','','Clients, effets à recevoir','VN',''],['','411','Clients','','VN'],['','','Traite n° … acceptée','','']])}
+<p><b>Si l'entreprise est cliente</b> (elle accepte une traite ou souscrit un billet à ordre) :</p>
+${jr([['401','','Fournisseurs','VN',''],['','402','Fournisseurs, effets à payer','','VN'],['','','LC n° … acceptée','','']])}
+<p>Pour l'achat d'une immobilisation, on utilise <b>481</b> puis <b>482</b> à la place de 401 et 402.</p>
+<div class="warn"><b>Attention à la consignation.</b> Les emballages consignés (compte 4194 Clients, dettes pour emballages et matériels consignés) n'entrent pas dans l'effet de commerce : on retire le montant de la consignation du net à payer pour obtenir la valeur de l'effet.</div>
+<h4>4. Application : Jolof Jus</h4>
+<div class="ex"><p><b>01/12</b> : facture n° 5 du GIE Bokk Liggéey : 200 kg de citron à 750 F le kg, transport 25 000 F HT, TVA 18 %. Le même jour, le GIE tire sur Jolof Jus la LC n° 10, acceptée.</p>
+<p>Brut \(= 200 \times 750 = 150\,000\) F ; + transport 25 000 F → HT \(= 175\,000\) F ; TVA \(= 31\,500\) F ; NAP \(= 206\,500\) F.</p>
+${jr([['602','','Achats de matières premières',175000,''],['4452','','État, TVA récupérable',31500,''],['','401','Fournisseurs','',206500],['','','Facture n° 5 du GIE','','']],'01/12')}
+${jr([['401','','Fournisseurs',206500,''],['','402','Fournisseurs, effets à payer','',206500],['','','LC n° 10 acceptée','','']],'01/12')}
+<p><b>05/12</b> : facture n° 20 à Auchan : 50 bouteilles de jus à 2 000 F, remise 10 %, transport 5 000 F, TVA 18 %, consignation de 50 bouteilles à 118 F l'une.</p>
+<table><tr><td>Brut \(50 \times 2\,000\)</td><td class="n">100 000</td></tr><tr><td>− Remise 10 %</td><td class="n">10 000</td></tr><tr><td>Net commercial</td><td class="n">90 000</td></tr><tr><td>+ Port</td><td class="n">5 000</td></tr><tr><td>Net hors taxes</td><td class="n">95 000</td></tr><tr><td>+ TVA 18 %</td><td class="n">17 100</td></tr><tr><td>TTC</td><td class="n">112 100</td></tr><tr><td>+ Consignation \(50 \times 118\)</td><td class="n">5 900</td></tr><tr><th>Net à payer</th><th class="n">118 000</th></tr></table>
+${jr([['411','','Clients',118000,''],['','702','Ventes de produits finis','',90000],['','707','Produits accessoires (port)','',5000],['','4431','État, TVA facturée','',17100],['','4194','Clients, dettes pour emballages consignés','',5900],['','','Facture n° 20','','']],'05/12')}
+<p><b>15/12</b> : facture n° 25 de CFAO Auto : véhicule de livraison 4 000 000 F HT, TVA 18 %, règlement par BO n° 17 au 15/02.</p>
+${jr([['245','','Matériel de transport',4000000,''],['4451','','État, TVA récupérable sur immobilisations',720000,''],['','481','Fournisseurs d\'investissements','',4720000]],'15/12')}
+${jr([['481','','Fournisseurs d\'investissements',4720000,''],['','482','Fournisseurs d\'invest., effets à payer','',4720000],['','','BO n° 17','','']],'15/12')}
+<p><b>20/12</b> : on tire sur Auchan la traite n° 18, échéance 10/02. Valeur de l'effet : <b>112 100 F</b>, et non 118 000 F, car la consignation n'entre pas dans l'effet.</p>
+${jr([['412','','Clients, effets à recevoir',112100,''],['','411','Clients','',112100],['','','Traite n° 18','','']],'20/12')}</div>
+<div class="warn">Le client se débite au <b>411</b> (Clients), jamais au 401 : le 401 est réservé aux fournisseurs. C'est une erreur fréquente quand on recopie vite.</div>
+<h4>5. La circulation des effets : l'endossement</h4>
+<div class="def">Avant l'échéance, le porteur peut faire circuler l'effet de deux façons : l'<b>endossement</b> ou la <b>remise à l'escompte</b> (négociation). L'<b>endossement</b> consiste à transférer la propriété de l'effet à un autre bénéficiaire, par exemple pour payer son propre fournisseur. On le reconnaît aux expressions « endossement au profit de » ou « en faveur de ».</div>
+<p><b>Endossement direct</b> (on remet au fournisseur un effet qu'on détenait) :</p>
+${jr([['401','','Fournisseurs','VN',''],['','412','Clients, effets à recevoir','','VN'],['','','Endossement','','']])}
+<p><b>Endossement indirect</b> (l'entreprise tire une LC sur son client X au profit de son fournisseur Y) : l'effet ne passe pas par le 412.</p>
+${jr([['401','','Fournisseurs','VN',''],['','411','Clients','','VN'],['','','LC tirée sur X au profit de Y','','']])}
+<div class="exo"><p>Le 22/12, Jolof Jus endosse la traite n° 18 (112 100 F) au profit de son fournisseur. Passez l'écriture.</p>
+<details><summary>Voir la correction</summary>${jr([['401','','Fournisseurs',112100,''],['','412','Clients, effets à recevoir','',112100],['','','Endossement traite n° 18','','']])}</details></div>`,
+R`<div class="obj"><b>Dans ce chapitre</b><ul><li>Calculer les agios d'une remise à l'escompte</li><li>Calculer le net à percevoir</li><li>Passer les écritures de l'escompte et de l'encaissement</li></ul></div>
+<h4>1. La remise à l'escompte (négociation)</h4>
+<div class="def">La <b>remise à l'escompte</b> consiste à vendre l'effet à la banque avant l'échéance, lorsque l'entreprise a besoin de trésorerie. En échange, la banque prélève des montants appelés <b>agios</b>.</div>
+<p>Les agios comprennent :</p>
+<ul><li>l'<b>escompte</b> ;</li><li>la <b>commission d'endos</b>, proportionnelle au temps ;</li><li>la <b>commission indépendante</b>, proportionnelle à la valeur nominale ;</li><li>la <b>commission fixe</b>, un montant constant ;</li><li>la <b>taxe sur les activités financières</b> (TAF), au taux de <b>17 %</b>.</li></ul>
+<h4>2. Les formules</h4>
+<div class="box">\[\text{Escompte} = \frac{V \times t \times n}{36\,000}\]\[\text{Endos} = \frac{V \times t' \times n}{36\,000}\]\[\text{Commission indépendante} = \frac{V \times t''}{100}\]<p>\(V\) = valeur nominale ; \(t\), \(t'\), \(t''\) = taux en % ; \(n\) = nombre de jours.</p>\[\text{Agio HT} = \text{Escompte} + \text{commissions}\]\[\text{Agio TTC} = \text{Agio HT} \times 1{,}17\]\[\text{Net à percevoir} = V - \text{Agio TTC}\]</div>
+<div class="warn">La durée \(n\) se compte à partir de la date de remise à l'escompte jusqu'à l'échéance : on ne compte pas le jour de la remise, on compte le jour de l'échéance.</div>
+<h4>3. Application : Trans-Afrique</h4>
+<div class="ex"><p><b>18/03</b> : remise à l'escompte de la LC n° 40 au 17/05 à la banque BICIS, valeur nominale 1 200 000 F. <b>20/03</b> : avis de crédit de la banque. Conditions : escompte 5 %, endos 1,5 %, commission indépendante 0,25 %, commission fixe 3 000 F, TAF 17 %.</p>
+<p>Durée : du 18/03 au 17/05 \(= 13 + 30 + 17 = 60\) jours.</p>
+<p>Escompte :\[\frac{1\,200\,000 \times 5 \times 60}{36\,000} = 10\,000\ \text{F}\]Endos :\[\frac{1\,200\,000 \times 1{,}5 \times 60}{36\,000} = 3\,000\ \text{F}\]Commission indépendante :\[\frac{1\,200\,000 \times 0{,}25}{100} = 3\,000\ \text{F}\]Commission fixe : 3 000 F.</p>
+<table><tr><td>Agio HT \(= 10\,000 + 3\,000 + 3\,000 + 3\,000\)</td><td class="n">19 000</td></tr><tr><td>Agio TTC \(= 19\,000 \times 1{,}17\)</td><td class="n">22 230</td></tr><tr><th>Net à percevoir \(= 1\,200\,000 - 22\,230\)</th><th class="n">1 177 770</th></tr></table></div>
+<h4>4. Le journal de l'escompte</h4>
+<table><tr><th>Compte</th><th>Intitulé</th><th>Abréviation</th></tr>
+<tr><td>415</td><td>Clients, effets escomptés non échus</td><td>CEENE</td></tr>
+<tr><td>565</td><td>Escomptes de crédits ordinaires</td><td>ECO</td></tr>
+<tr><td>675</td><td>Escomptes des effets de commerce</td><td>EEC</td></tr></table>
+<p><b>Jour de la remise à l'escompte</b> :</p>
+${jr([['415','','Clients, effets escomptés non échus',1200000,''],['','412','Clients, effets à recevoir','',1200000],['','','Remise à l\'escompte LC n° 40','','']],'18/03')}
+<p><b>Jour de l'avis de crédit</b> :</p>
+${jr([['521','','Banques (net)',1177770,''],['675','','Escomptes des effets de commerce (agio TTC)',22230,''],['','565','Escomptes de crédits ordinaires','',1200000],['','','Avis de crédit BICIS','','']],'20/03')}
+<p><b>Quand la banque informe que le client a payé</b> (à l'échéance) : la dette envers la banque s'éteint.</p>
+${jr([['565','','Escomptes de crédits ordinaires',1200000,''],['','415','Clients, effets escomptés non échus','',1200000],['','','Extinction de la dette','','']],'17/05')}
+<h4>5. La remise à l'encaissement</h4>
+<p>À l'échéance, le fournisseur peut <b>encaisser directement</b> l'effet, ou le <b>remettre à l'encaissement</b> auprès d'une banque. Dans ce second cas, la banque prélève une commission appelée <b>frais bancaires</b>.</p>
+<p><b>Lors de la remise à l'encaissement</b> :</p>
+${jr([['512','','Effets à l\'encaissement','V',''],['','412','Clients, effets à recevoir','','V'],['','','Remise à l\'encaissement effet n° …','','']])}
+<p><b>Jour de l'avis de crédit</b> :</p>
+${jr([['521','','Banques','Net',''],['631','','Frais bancaires','Frais',''],['','512','Effets à l\'encaissement','','V']])}
+<div class="exo"><p>Le 05/04, une entreprise remet à l'escompte une LC de 600 000 F à échéance du 04/06. Escompte 6 %, endos 1,2 %, commission indépendante 0,5 %, commission fixe 2 000 F, TAF 17 %. Calculez le net à percevoir.</p>
+<details><summary>Voir la correction</summary><p>Durée : \(25 + 31 + 4 = 60\) jours.</p><p>Escompte \(= \dfrac{600\,000 \times 6 \times 60}{36\,000} = 6\,000\) F ; endos \(= \dfrac{600\,000 \times 1{,}2 \times 60}{36\,000} = 1\,200\) F ; indépendante \(= \dfrac{600\,000 \times 0{,}5}{100} = 3\,000\) F ; fixe \(= 2\,000\) F.</p><p>Agio HT \(= 12\,200\) F ; agio TTC \(= 12\,200 \times 1{,}17 = 14\,274\) F ; net \(= 600\,000 - 14\,274 = 585\,726\) F.</p></details></div>`,
 R`<div class="obj"><b>Dans ce chapitre</b><ul><li>Passer du salaire brut au salaire net</li><li>Enregistrer la paie</li><li>Enregistrer les charges sociales patronales</li></ul></div>
 <h4>1. Du brut au net</h4>
 <div class="box">Salaire brut \(-\) retenues salariales (cotisations sociales, impôt retenu à la source) \(=\) salaire net à payer.</div>
@@ -237,6 +301,8 @@ ${jr([['245','','Matériel de transport',15000000,''],['4451','','État, TVA ré
 ['Lors d\'une vente à crédit, le compte 411 est…',['crédité','débité','soldé','inchangé'],1,'La créance sur le client augmente : 411 au débit.'],
 ['La TVA due se calcule par :',['TVA récupérable − TVA collectée','TVA collectée − TVA récupérable','Ventes × 18 %','Achats × 18 %'],1,'On reverse à l\'État la TVA collectée diminuée de la TVA récupérable.'],
 ['L\'escompte obtenu par un acheteur est enregistré au compte…',['673','773','601','701'],1,'773 Escomptes obtenus est un produit financier.'],
+['Agio TTC = ?',['Agio HT × 1,17','Agio HT × 1,18','Escompte + TVA','VN − escompte'],0,'La TAF est de 17 %.'],
+['Le compte 412 s\'appelle…',['Clients, effets à recevoir','Fournisseurs, effets à payer','Escomptes de crédits ordinaires','Effets à l\'encaissement'],0,'CEAR.'],
 ['Le compte 481 est utilisé pour…',['les fournisseurs de marchandises','les fournisseurs d\'investissements','les clients','les salaires'],1,'481 Fournisseurs d\'investissements, pour l\'achat d\'immobilisations à crédit.'],
 ['Le salaire net à payer est enregistré au crédit du compte…',['661','422','431','521'],1,'422 Personnel, rémunérations dues.'],
 ['Une remise accordée sur la facture est…',['enregistrée en 673','une réduction commerciale non enregistrée','enregistrée en 773','une charge exceptionnelle'],1,'On comptabilise directement le net commercial.']
