@@ -86,6 +86,17 @@ main{flex:1;padding:6px 18px 110px;overflow-x:hidden}
 .btn.block{width:100%}
 .btn.ghost{background:var(--card);color:var(--baobab);border:1.5px solid var(--baobab)}
 .btn.mango{background:var(--mango);color:var(--ink)}
+.btn.wa{background:#25D366;color:#06281a}
+.defi-cta{background:var(--baobab);color:#fff;border:0}
+.defi-cta .btn.ghost.light{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.defi-badge{width:64px;height:64px;border-radius:50%;background:var(--mango);color:var(--ink);display:grid;place-items:center;margin:4px auto 10px}
+.duel{text-align:center;padding:18px 14px;border:0;color:#fff;background:var(--ink-2)}
+.duel.win{background:var(--ok)}.duel.tie{background:var(--ocean)}.duel.lose{background:var(--bissap)}
+.duel-t{font-family:var(--display);font-weight:700;font-size:1.2rem;margin-bottom:12px}
+.duel-row{display:flex;align-items:center;justify-content:center;gap:22px}
+.duel-n{font-size:.85rem;opacity:.9;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duel-s{font-family:var(--display);font-weight:700;font-size:1.9rem}
+.duel-vs{font-weight:700;opacity:.75}
 .btn.small{min-height:40px;padding:0 14px;font-size:.9rem}
 .btn.danger{background:var(--card);color:var(--bad);border:1.5px solid #E7B9B3}
 .btn svg{width:20px;height:20px}
@@ -146,6 +157,25 @@ textarea.input{padding:12px 14px;min-height:96px;resize:vertical}
 .lesson ul,.lesson ol{padding-left:22px}.lesson li::marker{color:var(--baobab);font-weight:800}
 .lesson .box,.lesson .ex{position:relative;border-radius:14px;padding:30px 16px 14px;margin-top:16px;line-height:1.75}
 .lesson .box{background:var(--mango-soft);border-left:5px solid var(--mango)}
+.lesson .fig{margin:14px 0 4px;text-align:center}.lesson .fig svg{width:100%;max-width:320px;height:auto;background:var(--paper);border-radius:14px;border:1px solid var(--line)}.lesson .fig figcaption{font-size:.88rem;color:var(--ink-2);margin-top:6px;line-height:1.5}
+.lesson .obj{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 6px;font-size:.95rem}
+.lesson .obj b{display:block;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.lesson .obj ul{margin:0;padding-left:20px}.lesson .obj li{margin-top:3px}
+.lesson .def,.lesson .meth,.lesson .warn,.lesson .exo{position:relative;border-radius:14px;padding:30px 16px 14px;margin-top:16px;line-height:1.75}
+.lesson .def{background:var(--baobab-soft);border-left:5px solid var(--baobab)}
+.lesson .meth{background:#F1EEFA;border-left:5px solid #5B4BB7}
+.lesson .warn{background:var(--bissap-soft);border-left:5px solid var(--bissap)}
+.lesson .exo{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--ink-2)}
+.lesson .def::before,.lesson .meth::before,.lesson .warn::before,.lesson .exo::before{position:absolute;top:9px;left:16px;font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.lesson .def::before{content:'Définition';color:var(--baobab)}.lesson .meth::before{content:'Méthode';color:#5B4BB7}
+.lesson .warn::before{content:'Attention';color:var(--bissap)}.lesson .exo::before{content:'Exercice corrigé';color:var(--ink-2)}
+.lesson .meth ol{padding-left:22px}.lesson .meth li::marker{color:#5B4BB7}
+.lesson details{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.lesson summary{cursor:pointer;font-weight:700;color:var(--baobab);list-style:none;display:flex;align-items:center;gap:6px;min-height:40px}
+.lesson summary::-webkit-details-marker{display:none}
+.lesson summary::before{content:'';width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin-right:4px}
+.lesson details[open] summary::before{transform:rotate(45deg)}
+.lesson details[open] summary{margin-bottom:4px}
 .lesson .ex{background:var(--ocean-soft);border-left:5px solid var(--ocean)}
 .lesson .box::before,.lesson .ex::before{position:absolute;top:9px;left:16px;font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
 .lesson .box::before{content:'À retenir';color:#9a5d00}.lesson .ex::before{content:'Exemple';color:var(--ocean)}
@@ -265,7 +295,7 @@ textarea.input{padding:12px 14px;min-height:96px;resize:vertical}
 <body>
 <div id="root"></div>
 <script src="contenu/cm2-maths.js"></script>
-<script src="contenu/cm2-francais.js"></script><script src="contenu/3e-maths.js"></script><script src="contenu/3e-francais.js"></script><script src="contenu/cm2-eveil.js"></script><script src="contenu/3e-sciences.js"></script><script src="contenu/3e-societe.js"></script><script src="contenu/tle-sciences.js"></script><script src="contenu/tle-maths-formules.js"></script><script src="contenu/tle-pc-formules.js"></script><script src="contenu/tle-lettres.js"></script><script src="contenu/elem-base.js"></script><script src="contenu/moyen-base.js"></script><script src="contenu/moyen-maths-formules.js"></script><script src="contenu/lycee-base.js"></script><script src="contenu/lycee-maths-formules.js"></script><script src="contenu/elem-eveil.js"></script><script src="contenu/moyen-autres.js"></script><script src="contenu/lycee-autres.js"></script><script src="contenu/lycee-serie-L.js"></script><script src="contenu/quiz-plus-1.js"></script><script src="contenu/quiz-plus-2.js"></script><script src="contenu/arabe.js"></script>
+<script src="contenu/cm2-francais.js"></script><script src="contenu/3e-maths.js"></script><script src="contenu/3e-francais.js"></script><script src="contenu/cm2-eveil.js"></script><script src="contenu/3e-sciences.js"></script><script src="contenu/3e-societe.js"></script><script src="contenu/tle-sciences.js"></script><script src="contenu/tle-maths-formules.js"></script><script src="contenu/tle-pc-formules.js"></script><script src="contenu/tle-lettres.js"></script><script src="contenu/elem-base.js"></script><script src="contenu/moyen-base.js"></script><script src="contenu/moyen-maths-formules.js"></script><script src="contenu/lycee-base.js"></script><script src="contenu/lycee-maths-formules.js"></script><script src="contenu/elem-eveil.js"></script><script src="contenu/moyen-autres.js"></script><script src="contenu/lycee-autres.js"></script><script src="contenu/lycee-serie-L.js"></script><script src="contenu/quiz-plus-1.js"></script><script src="contenu/quiz-plus-2.js"></script><script src="contenu/arabe.js"></script><script src="contenu/complet-tle-maths.js"></script><script src="contenu/complet-3e-maths.js"></script>
 <script>
 /* ============================================================
    Sunu Jàng 2.0 — app connectée (Supabase) + mode démo
@@ -850,7 +880,12 @@ function render(){
  setNet(); fitBull();mathify();
 }
 function lessonText(){const c=document.querySelector('.lesson').cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.innerText}
-function mathify(){if(!window.renderMathInElement)return;document.querySelectorAll('.lesson,.q,.opt,.explain').forEach(el=>{if(el.dataset.mx)return;el.dataset.mx=1;try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}})}
+function mathify(){if(!window.renderMathInElement)return;document.querySelectorAll('.lesson,.q,.opt,.explain').forEach(el=>{if(el.dataset.mx)return;el.dataset.mx=1;try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}});fitMath()}
+// formules trop larges pour l'écran : on réduit un peu la taille (jusqu'à 72 %), sinon défilement horizontal
+function fitMath(){document.querySelectorAll('.lesson .katex-display').forEach(d=>{d.style.fontSize='';const w=d.clientWidth;if(!w)return;const s=d.scrollWidth;if(s>w+1)d.style.fontSize=Math.max(.72,.96*w/s)+'em'})}
+addEventListener('resize',()=>{clearTimeout(fitMath.t);fitMath.t=setTimeout(fitMath,150)});document.addEventListener('toggle',()=>fitMath(),true);
+// sur téléphone, les formules alignées avec \qquad passent chacune sur sa ligne
+function splitDisplays(h){return String(h).replace(/\\\[([\s\S]*?)\\\]/g,(m,inner)=>/\\qquad/.test(inner)?inner.split(/\\qquad/).map(x=>x.trim()).filter(Boolean).map(x=>'\\['+x+'\\]').join(''):m)}
 addEventListener('load',()=>mathify());
 function fitBull(){document.querySelectorAll('.bull-wrap').forEach(w=>{const W=w.clientWidth;w.querySelectorAll('.bull-a4').forEach(b=>{b.style.zoom='';const z=Math.min(1,W/760);if(z<1)b.style.zoom=z})})}
 addEventListener('resize',()=>fitBull());
@@ -895,7 +930,7 @@ function viewLogin(){
  const tabs=r==='student'?'':`<div class="tabs2" role="group"><button class="${mode==='new'?'on':''}" onclick="keepForm();S.loginMode='new';render()">Nouveau compte</button><button class="${mode==='code'?'on':''}" onclick="keepForm();S.loginMode='code';render()">J'ai un code</button></div>`;
  if(r==='student'){
   const lv=S.student.niveau;
-  form=`<p class="muted">Gratuit, sans code. Tu peux commencer tout de suite.</p><label class="f" for="pn">Ton prénom</label><input class="input" id="pn" placeholder="Ex. Abdou" value="${fv('pn',S.student.prenom)}" autocomplete="given-name">
+  form=`${S.pendingDefi?`<div class="card defi-cta" style="margin-bottom:12px"><div class="row">${I('flame',26)}<div class="grow"><b>${esc(S.pendingDefi.n)} te lance un défi !</b><div style="opacity:.9;font-size:.9rem">Entre ton prénom pour le relever.</div></div></div></div>`:''}<p class="muted">Gratuit, sans code. Tu peux commencer tout de suite.</p><label class="f" for="pn">Ton prénom</label><input class="input" id="pn" placeholder="Ex. Abdou" value="${fv('pn',S.student.prenom)}" autocomplete="given-name">
   <label class="f">Ta classe</label>${['elem','moyen','lycee'].map(cy=>`<div class="cycle">${CYCLE_NAME[cy]}</div><div class="levels">${LEVELS.filter(l=>l.cycle===cy).map(l=>`<button class="${lv===l.id?'on':''}" onclick="keepForm();S.student.niveau='${l.id}';render()">${l.id}</button>`).join('')}</div>`).join('')}
   <label class="f">Ton école</label>${trackPick(S.student.fil,'S.student.fil')}
   <label class="f" for="cc">Code de ta classe <span class="muted">(facultatif)</span></label><input class="input" id="cc" placeholder="Ex. 3EB-7390" value="${fv('cc')}" autocapitalize="characters"><p class="muted" style="margin-top:6px">Avec ce code, tu verras tes devoirs et tes notes.</p>`;
@@ -928,7 +963,7 @@ async function doLogin(){
  const r=S.role,mode=r==='student'?'new':(S.loginMode||'new');const F=k=>((S._form||{})[k]||'').trim();
  const fresh=()=>{S.live=true;S.keys=[];S.kinfo=[];S._sync={};S.espace=null;S.data=emptyData(BLANK_SCHOOL())};
  const offline=()=>navigator.onLine===false&&(toast('Connexion internet nécessaire pour créer ou ouvrir un compte','x'),true);
- const done=(msg)=>{S._form={};S.tab='home';S.view=null;buildUser();save();render();if(msg)setTimeout(()=>toast(msg),60);if(S._invite&&r==='parent')setTimeout(()=>sheetAddKid('inscr'),300)};
+ const done=(msg)=>{S._form={};S.tab='home';S.view=null;buildUser();save();render();if(S.pendingDefi)setTimeout(maybeDefi,350);if(msg)setTimeout(()=>toast(msg),60);if(S._invite&&r==='parent')setTimeout(()=>sheetAddKid('inscr'),300)};
  wait(true);
  try{
  if(r==='student'){const p=F('pn');if(!p)return toast('Écris ton prénom pour continuer','x');const cc=F('cc').toUpperCase();
@@ -1047,7 +1082,7 @@ VIEWS.subject=v=>{
 };
 VIEWS.lesson=v=>{
  const k=chKey(v.cy,v.s)+'|'+v.i;const L=LESSONS[k];const title=(CHAPTERS[chKey(v.cy,v.s)]||[])[v.i];if(!title)return backbar(v.s,'')+`<div class="card"><p>Ce chapitre n'existe pas pour ta classe ou ta série.</p></div>`;
- const body=L?L.html:`<p>Le contenu complet de ce chapitre est en cours de rédaction par l'équipe pédagogique.</p><div class="box">En attendant, entraîne-toi avec le quiz de ${esc(v.s)} : il couvre les notions principales de ton niveau.</div>`;
+ const body=L?splitDisplays(L.html):`<p>Le contenu complet de ce chapitre est en cours de rédaction par l'équipe pédagogique.</p><div class="box">En attendant, entraîne-toi avec le quiz de ${esc(v.s)} : il couvre les notions principales de ton niveau.</div>`;
  return backbar(title.includes(' · ')?title.split(' · ')[1]:title,title.includes(' · ')?title.split(' · ')[0]:(isAr(v.s)?AR_SUBJ[v.s][1]:v.s==='Arabe'?'اللغة العربية':v.s))+`<div class="row" style="margin:4px 0 6px"><button class="speak" onclick="speak(lessonText())">${I('volume')}${isArL(v.s)?'<span lang="ar">استمع</span>':t('listen')}</button><span class="muted">${L?(isArL(v.s)?L.dur+' دقائق':L.dur+' min'):''}</span></div>
  <article class="card lesson${isArL(v.s)&&L?' ar arl':''}"${isArL(v.s)&&L?' lang="ar" dir="rtl"':''}>${body}</article><div class="spacer"></div>
  <div class="btns"><button class="btn" onclick="S.student.done['${k}']=1;S.student.points+=10;actDone();save();toast('${isArL(v.s)?'أحسنت! +10 نقاط':'Leçon terminée : +10 points'}');back()">${I('check',20)}${isArL(v.s)?'<span lang="ar">فهمتُ الدرس</span>':"J'ai compris"}</button><button class="btn ghost" onclick="startQuiz('${v.cy}','${esc(v.s)}',5)">${isArL(v.s)?'<span lang="ar">اختبر نفسك</span>':'Faire le quiz'}</button></div>`;
@@ -1059,21 +1094,48 @@ function stQuizHome(){
  <div class="sec-title">Par matière</div><div class="grid2">${subjectsFor(cy,S.student.fil).map(s=>`<button class="tile" onclick="startQuiz('${cy}','${esc(s)}',5)">${mono(s,38)}<div class="t">${subjLabel(s)}</div></button>`).join('')}</div>
  <div class="sec-title">Mes derniers résultats</div>${hist.length?`<div class="list">${hist.map(r=>`<div class="item">${mono(r.matiere==='Défi du jour'||r.matiere==='Mélangé'?'Mathématiques':r.matiere,38)}<div class="grow"><div class="t">${esc(r.matiere)}</div><div class="muted">${esc(r.date)}</div></div><span class="badge ${r.pct>=70?'ok':r.pct>=50?'warn':'bad'}">${r.score}/${r.total}</span></div>`).join('')}</div>`:`<div class="card empty">Aucun quiz pour l'instant. Lance ton premier quiz ci-dessus.</div>`}`;
 }
+function mkQ(q){const order=q[1].map((_,i)=>i).sort(()=>Math.random()-.5);return {q:q[0],c:order.map(i=>q[1][i]),a:order.indexOf(q[2]),e:q[3],s:q[4],r:q[5]}}
 function startQuiz(cy,subj,n){
  let pool;
- if(subj==='__defi'||subj==='__mix'){pool=subjectsFor(cy,S.student.fil).flatMap(s=>bankFor(cy,s).map(q=>[...q,s]))}else pool=bankFor(cy,subj).map(q=>[...q,subj]);
+ if(subj==='__defi'||subj==='__mix'){pool=subjectsFor(cy,S.student.fil).flatMap((s,si)=>(bankFor(cy,s)||[]).map((q,i)=>[q[0],q[1],q[2],q[3],s,[si,i]]))}else pool=(bankFor(cy,subj)||[]).map((q,i)=>[q[0],q[1],q[2],q[3],subj,[i]]);
  const uniq=[...new Map(pool.map(q=>[q[0],q])).values()];
- const qs=uniq.sort(()=>Math.random()-.5).slice(0,n).map(q=>{const order=q[1].map((_,i)=>i).sort(()=>Math.random()-.5);return {q:q[0],c:order.map(i=>q[1][i]),a:order.indexOf(q[2]),e:q[3],s:q[4]}});
- S.view={name:'quiz',fn:VIEWS.quiz,hideNav:true,qs,i:0,score:0,picked:null,label:subj==='__defi'?'Défi du jour':subj==='__mix'?'Mélangé':subj};
+ const qs=uniq.sort(()=>Math.random()-.5).slice(0,n).map(mkQ);
+ S.view={name:'quiz',fn:VIEWS.quiz,hideNav:true,qs,i:0,score:0,picked:null,cy,subj,label:subj==='__defi'?'Défi du jour':subj==='__mix'?'Mélangé':subj};
  render();scrollTo(0,0);
 }
+// ===== Défi entre amis : même quiz, envoyé par WhatsApp =====
+const SITE='https://sunujang.org';
+function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64d(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(s))))}
+function withLevel(nv,se,fn){const st=S.student,o=[st.niveau,st.serie];st.niveau=nv;st.serie=se;try{return fn()}finally{st.niveau=o[0];st.serie=o[1]}}
+function defiText(v){
+ const d=v.defi,lv=d?d.nv:S.student.niveau;
+ const o={n:(S.student.prenom||'Un ami').slice(0,24),sc:v.score,t:v.qs.length,l:v.label,nv:lv,se:d?d.se:(S.student.serie||''),fi:d?d.fi:(S.student.fil||'classique'),cy:v.cy,s:v.subj,q:v.qs.map(q=>q.r).filter(Boolean)};
+ if(!o.cy||!o.s||o.q.length!==v.qs.length)return null;
+ return `🔥 Défi Sunu Jàng !\nJ'ai eu ${v.score}/${v.qs.length} en ${v.label} (${lv}). Tu peux faire mieux ?\nMêmes questions pour toi, c'est gratuit 👉 ${SITE}/?d=${b64e(o)}`;
+}
+function shareDefi(how){const v=S.view;const txt=defiText(v);if(!txt)return toast('Ce quiz ne peut pas être partagé','x');
+ if(how==='wa'){const u='https://wa.me/?text='+encodeURIComponent(txt);const w=window.open(u,'_blank');if(!w)location.href=u;return}
+ if(navigator.share){navigator.share({text:txt}).catch(()=>{});return}
+ copyTxt(txt)}
+function maybeDefi(){const d=S.pendingDefi;if(!d||S.role!=='student'||!S.user||document.getElementById('scrim'))return;
+ sheet(`<div class="defi-badge">${I('flame',30)}</div><h3 style="text-align:center">${esc(d.n)} te lance un défi !</h3>
+ <p style="text-align:center">${esc(d.n)} a eu <b>${d.sc}/${d.t}</b> en ${esc(d.l)} <span class="muted">(${esc(d.nv)})</span>.<br>Tu as les mêmes questions. Tu peux faire mieux ?</p>
+ <div class="spacer"></div><button class="btn block" onclick="acceptDefi()">${I('flame',20)}Relever le défi</button><div class="spacer"></div><button class="btn ghost block" onclick="S.pendingDefi=null;save();closeSheet()">Plus tard</button>`)}
+function acceptDefi(){const d=S.pendingDefi;S.pendingDefi=null;save();closeSheet();if(!d)return;
+ let qs=[];try{qs=withLevel(d.nv,d.se,()=>{const subs=subjectsFor(d.cy,d.fi);return (d.q||[]).map(r=>{const mix=d.s==='__mix'||d.s==='__defi';const s=mix?subs[r[0]]:d.s,i=mix?r[1]:r[0];const q=s&&(bankFor(d.cy,s)||[])[i];return q?mkQ([q[0],q[1],q[2],q[3],s,r]):null}).filter(Boolean)})}catch(e){qs=[]}
+ if(!qs.length)return toast("Ce défi n'est plus disponible. Lance un quiz !",'x');
+ S.view={name:'quiz',fn:VIEWS.quiz,hideNav:true,qs,i:0,score:0,picked:null,cy:d.cy,subj:d.s,label:d.l,defi:{n:d.n,sc:d.sc,t:d.t,nv:d.nv,se:d.se,fi:d.fi}};render();scrollTo(0,0)}
 VIEWS.quiz=v=>{
  if(v.i>=v.qs.length){
   const pct=Math.round(v.score/v.qs.length*100);
   return `<header class="top"><div class="who"><div class="hello">Résultat</div><div class="sub">${esc(v.label)}</div></div><button class="iconbtn" aria-label="Fermer" onclick="back()">${I('x')}</button></header>
+  ${v.defi?(()=>{const me=v.score/v.qs.length,him=v.defi.sc/v.defi.t;const r=me>him?['win','Tu as battu '+esc(v.defi.n)+' !']:me===him?['tie','Égalité avec '+esc(v.defi.n)]:['lose',esc(v.defi.n)+' garde la tête… pour l\'instant'];
+   return `<div class="card duel ${r[0]}"><div class="duel-t">${r[1]}</div><div class="duel-row"><div><div class="duel-n">Toi</div><div class="duel-s">${v.score}/${v.qs.length}</div></div><div class="duel-vs">VS</div><div><div class="duel-n">${esc(v.defi.n)}</div><div class="duel-s">${v.defi.sc}/${v.defi.t}</div></div></div></div>`})():''}
   <div class="card" style="text-align:center;padding:28px 16px"><div class="score">${v.score}/${v.qs.length}</div><p style="font-size:1.15rem;margin-top:8px;font-weight:700">${pct>=80?'Excellent travail !':pct>=50?'Bien, continue comme ça.':'Courage, relis la leçon et réessaie.'}</p><p class="muted">+${v.score*10} points gagnés</p></div>
-  <div class="sec-title">Correction</div><div class="list">${v.qs.map(q=>`<div class="item"><div class="av" style="background:${q.ok?'var(--ok)':'var(--bad)'};color:#fff">${I(q.ok?'check':'x',18)}</div><div class="grow"><div class="t" dir="auto">${esc(q.q)}</div><div class="muted" dir="auto">Réponse : ${esc(q.c[q.a])}</div></div></div>`).join('')}</div>
-  <div class="spacer"></div><div class="btns"><button class="btn" onclick="back()">Terminer</button><button class="btn ghost" onclick="copyTxt('Sunu Jàng · '+'${esc(v.label)}'+' : j\\'ai eu ${v.score}/${v.qs.length} ! Essaie de me battre 💪')">Partager</button></div>`;
+  <div class="card defi-cta"><div class="row">${I('flame',28)}<div class="grow"><b>${v.defi?'Renvoie le défi à '+esc(v.defi.n)+' ou à un autre ami':'Défie un ami'}</b><div style="opacity:.9;font-size:.9rem">Il aura les mêmes questions. Qui fera le meilleur score ?</div></div></div><div class="spacer"></div>
+  <button class="btn block wa" onclick="shareDefi('wa')">${I('send',20)}Défier sur WhatsApp</button><div class="spacer" style="height:8px"></div><button class="btn block ghost light" onclick="shareDefi('other')">Partager autrement</button></div>
+  <div class="spacer"></div><div class="btns"><button class="btn" onclick="back()">Terminer</button><button class="btn ghost" onclick="startQuiz('${v.cy||stCycle()}','${esc(v.subj||'__mix')}',${v.qs.length})">Rejouer</button></div>`;
  }
  const q=v.qs[v.i];const p=v.picked;
  return `<header class="top"><button class="iconbtn" aria-label="Quitter le quiz" onclick="back()">${I('x')}</button><div class="qprog grow" role="progressbar" aria-valuenow="${v.i+1}" aria-valuemax="${v.qs.length}"><i style="width:${(v.i+(p!=null?1:0))/v.qs.length*100}%"></i></div><span class="badge">${v.i+1}/${v.qs.length}</span></header>
@@ -1100,7 +1162,8 @@ async function unlock(v){const c=String(v||'').trim().toUpperCase();if(!c)return
  S.student.premium=true;save();closeSheet();render();toast('Pack Examens activé')}
 function sheetBuy(){if(S.live)return sheet(`<h3>Obtenir le Pack Examens</h3><p class="muted">2 000 F CFA pour toute l'année scolaire. Écris-nous sur WhatsApp : on t'explique comment payer par Wave ou Orange Money et tu reçois ton code d'activation.</p><div class="spacer"></div><a class="btn block" href="https://wa.me/393896163650?text=${encodeURIComponent('Bonjour, je veux le Pack Examens Sunu Jàng ('+S.student.niveau+').')}" target="_blank" rel="noopener">${I('msg',20)}Écrire sur WhatsApp</a><div class="spacer"></div><button class="btn ghost block" onclick="sheetUnlock()">J'ai déjà un code</button>`);
  sheet(`<h3>Payer avec Wave ou Orange Money</h3><p class="muted">2 000 F CFA pour toute l'année scolaire.</p>
- <div class="list" style="margin-top:12px"><div class="item"><div class="mono" style="background:#1DC3F0">W</div><div class="grow"><div class="t">Wave</div><div class="muted">Envoie 2 000 F au 77 123 45 67</div></div></div><div class="item"><div class="mono" style="background:#FF7900">OM</div><div class="grow"><div class="t">Orange Money</div><div class="muted">Envoie 2 000 F au 78 123 45 67</div></div></div></div>
+ <div class="list" style="margin-top:12px"><div class="item"><div class="mono" style="background:#1DC3F0">W</div><div class="grow"><div class="t">Wave</div><div class="muted">Envoie 2 000 F au 77 123 45 67</div></div></div><div class="item"><div class="mono" style="background:#FF7900">OM</div><div class="grow"><div class="t">Orange Money</div><div class="muted">Envoie 2 000 F au 78 123 45 67</div></div></div><  <div class="sec-title">Correction</div><div class="list">${v.qs.map(q=>`<div class="item"><div class="av" style="background:${q.ok?'var(--ok)':'var(--bad)'};color:#fff">${I(q.ok?'check':'x',18)}</div><div class="grow"><div class="t" dir="auto">${esc(q.q)}</div><div class="muted" dir="auto">Réponse : ${esc(q.c[q.a])}</div></div></div>`).join('')}</div>
+/div>
  <label class="f" for="rf">Référence de la transaction</label><input class="input" id="rf" placeholder="Ex. WV-88213"><div class="spacer"></div><button class="btn block" onclick="if(!$('#rf').value.trim())return toast('Ajoute la référence du paiement','x');closeSheet();toast('Paiement envoyé pour vérification. Tu recevras ton code par SMS.')">Envoyer la référence</button>`)}
 VIEWS.exam=v=>{const E=EXAMS[v.x];return backbar(E.name+' '+v.y,E.full)+`<div class="list">${E.subjects.map(s=>`<button class="item" onclick="startQuiz('${v.x==='CFEE'?'elem':v.x==='BFEM'?'moyen':'lycee'}','${esc(s)}',6)">${mono(s)}<div class="grow"><div class="t">${esc(s)}</div><div class="muted">Sujet + corrigé détaillé · mode chrono</div></div>${I('chev',18)}</button>`).join('')}</div><p class="muted" style="margin-top:12px">Dans cette démo, chaque épreuve ouvre un quiz d'entraînement de la matière.</p>`};
 function stMe(){
@@ -1445,7 +1508,8 @@ const ROLES={
 (function(){const q=new URLSearchParams(location.search);const path=q.get('p')||location.pathname;
  const m=path.match(/^\/i\/([A-Za-z0-9-]{3,20})/);if(m){S._invite=m[1].toUpperCase();if(!S.user){S.role='parent';S.loginMode='new'}}
  else if(/^\/ecole/.test(path)&&!S.user){S.role='director';S.loginMode='new'}
- if(q.get('p')||m)history.replaceState(null,'','/')})();
+ const dd=q.get('d');if(dd){try{const o=b64d(dd);if(o&&o.q&&o.cy){S.pendingDefi=o;if(!S.user){S.role='student'}save()}}catch(e){}}
+ if(q.get('p')||m||dd)history.replaceState(null,'','/')})();
 restoreView();
 if(S.role&&S.user&&!ROLES[S.role].tabs.find(x=>x.id===S.tab))S.tab='home';
 addEventListener('online',()=>{render();refresh()});addEventListener('offline',()=>setNet());
@@ -1455,6 +1519,7 @@ if(S.live&&S.keys.length)setTimeout(refresh,300);
 if(S._invite&&S.user&&S.role==='parent')setTimeout(()=>sheetAddKid('inscr'),400);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 render();
+if(S.pendingDefi)setTimeout(maybeDefi,500);
 </script>
 </body>
 </html>
