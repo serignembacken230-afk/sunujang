@@ -1,0 +1,28 @@
+name: https-check
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/https-check.yml']
+permissions:
+  pages: write
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: DNS et certificats
+        run: |
+          for h in sunujang.org www.sunujang.org; do
+            echo "== $h"; dig +short $h A; dig +short $h CNAME
+            echo | openssl s_client -servername $h -connect $h:443 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName || echo "PAS DE CERTIFICAT"
+            curl -sI https://$h | head -3 || true
+          done
+      - name: Réglages GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=${{ github.repository }}
+          echo "== pages"; gh api repos/$R/pages || true
+          echo "== health"; gh api repos/$R/pages/health || true
+          echo "== enforce https"; gh api -X PUT repos/$R/pages -f cname=sunujang.org -F https_enforced=true || true
+          echo "== pages apres"; gh api repos/$R/pages || true
