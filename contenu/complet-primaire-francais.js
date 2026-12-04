@@ -1,0 +1,157 @@
+/* Sunu Jàng — Français du primaire (CI, CP, CE1, CE2, CM1) : leçons complètes, style simple. */
+(function(){
+const X=(q,a)=>`<div class="exo"><p>${q}</p><details><summary>Voir la correction</summary><p>${a}</p></details></div>`;
+const P=o=>(o.i?`<p>${o.i}</p>`:'')+(o.s||'')+`<div class="box">${o.r}</div>`+(o.e?`<div class="ex">${o.e}</div>`:'')+(o.w?`<div class="warn">${o.w}</div>`:'')+(o.x||[]).map(a=>X(a[0],a[1])).join('');
+const T=rows=>`<table class="table">${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const D={lessons:{}};
+const put=(k,arr)=>arr.forEach((h,i)=>{D.lessons[k+'|'+i]={dur:Math.max(5,Math.round(h.replace(/<[^>]+>/g,'').length/150)),html:h}});
+
+put('CI|Français',[
+P({i:'Les voyelles sont les lettres qui « chantent » : on peut les dire longtemps.',
+s:T([['a','e','i','o','u','y'],['A','E','I','O','U','Y']])+'<div class="ex"><b>a</b> comme <b>a</b>nanas 🍍 · <b>i</b> comme <b>î</b>le 🏝 · <b>o</b> comme <b>o</b>range 🍊 · <b>u</b> comme <b>u</b>sine</div>',
+r:'Il y a 6 voyelles : <b>a, e, i, o, u, y</b>. Chaque lettre a une petite (minuscule) et une grande (majuscule) forme.',
+x:[['Entoure les voyelles dans : <b>m a l i</b>','<b>a</b> et <b>i</b>.'],['Quelle voyelle entends-tu au début de « ordinateur » ?','<b>o</b>.']]}),
+P({i:'Les consonnes ne chantent pas seules : elles ont besoin d\'une voyelle.',
+s:T([['m','comme maman'],['l','comme lit'],['p','comme papa'],['t','comme tomate'],['r','comme riz'],['s','comme sac']]),
+r:'Je fais le bruit de la consonne : <b>mmm</b>, <b>lll</b>, <b>sss</b>. Le « p » et le « t » font un petit bruit court.',
+x:[['Quel son entends-tu au début de « lune » ?','<b>l</b>.'],['Trouve un mot qui commence par « m ».','Par exemple : <b>m</b>aman, <b>m</b>angue, <b>m</b>outon.']]}),
+P({i:'Une consonne + une voyelle forment une <b>syllabe</b>.',
+s:T([['m + a','<b>ma</b>'],['l + i','<b>li</b>'],['p + o','<b>po</b>'],['t + u','<b>tu</b>'],['r + a','<b>ra</b>']])+'<div class="ex">On frappe dans les mains pour chaque syllabe : <b>ma-man</b> (2), <b>to-ma-te</b> (3).</div>',
+r:'Pour lire une syllabe, je dis le son de la consonne puis je glisse vers la voyelle : mmm-<b>a</b> → <b>ma</b>.',
+x:[['Lis : la, le, li, lo, lu','<b>la, le, li, lo, lu</b>.'],['Combien de syllabes dans « banane » ?','<b>3</b> : ba-na-ne.']]}),
+P({i:'En mettant des syllabes ensemble, on lit des mots.',
+s:'<div class="ex">pa + pa = <b>papa</b> · ma + li = <b>Mali</b> · to + ma + te = <b>tomate</b> · lu + ne = <b>lune</b></div>',
+r:'Je lis syllabe par syllabe, puis je relis le mot d\'un coup. Je cherche le sens du mot : est-ce que je le connais ?',
+x:[['Lis et dessine : <b>moto</b>','mo-to : <b>une moto</b> 🏍.'],['Assemble : ri + re','<b>rire</b>.']]}),
+P({i:'Pour se présenter, on dit son nom, son âge et son école. Pour saluer, on dit bonjour.',
+s:'<div class="ex">— Bonjour ! Je m\'appelle <b>Awa</b>. J\'ai <b>6 ans</b>. Je suis au CI.<br>— Bonjour Awa ! Moi, c\'est <b>Modou</b>. Comment vas-tu ?<br>— Je vais bien, merci.</div>',
+r:'« Je m\'appelle… », « J\'ai … ans », « Bonjour », « Au revoir », « Merci ». On regarde la personne et on parle doucement.',
+x:[['Comment dis-tu ton nom ?','« Je m\'appelle … » (ton prénom).'],['Que dit-on quand on part ?','<b>Au revoir</b>.']]}),
+P({i:'Mon prénom s\'écrit avec une <b>majuscule</b> au début.',
+s:'<div class="ex">Awa · Modou · Fatou · Cheikh · Mariama</div>',
+r:'La première lettre d\'un prénom est une grande lettre : <b>A</b>wa, pas awa. J\'écris lentement, en suivant les lignes du cahier.',
+x:[['Écris correctement : fatou','<b>Fatou</b>.'],['Pourquoi « Modou » commence par une grande lettre ?','Parce que c\'est un <b>prénom</b>.']]})
+]);
+
+put('CP|Français',[
+P({i:'Chaque lettre fait un son. On apprend à les reconnaître et à les mélanger.',
+s:T([['b','ba be bi bo bu'],['d','da de di do du'],['f','fa fe fi fo fu'],['n','na ne ni no nu'],['v','va ve vi vo vu']]),
+r:'Je regarde la lettre, je dis son son, puis j\'ajoute la voyelle. Attention : <b>b</b> et <b>d</b> se ressemblent, la boucle n\'est pas du même côté.',
+x:[['Lis : bébé, dodo, vélo','<b>bé-bé, do-do, vé-lo</b>.'],['Quelle lettre au début de « fête » ?','<b>f</b>.']]}),
+P({i:'Certains sons s\'écrivent avec <b>deux lettres</b>.',
+s:T([['ou','comme <b>ou</b>rs, b<b>ou</b>che'],['on','comme m<b>on</b>tre, b<b>on</b>bon'],['an / en','comme <b>an</b>e, <b>en</b>fant'],['oi','comme r<b>oi</b>, b<b>oi</b>re'],['ch','comme <b>ch</b>at']]),
+r:'Deux lettres, <b>un seul son</b> : « o + u » se lit [ou], pas [o-u].',
+x:[['Lis : poule, maison, maman, voiture','<b>pou-le, mai-son, ma-man, voi-tu-re</b>.'],['Quel son entends-tu dans « bonbon » ?','<b>on</b> (deux fois).']]}),
+P({i:'Une phrase est une suite de mots qui veut dire quelque chose.',
+s:'<div class="ex">Le chat boit du lait. · Papa va au marché. · Mon ami joue au ballon.</div>',
+r:'Je lis mot après mot, je fais une petite pause au point. Je me demande : <b>qui</b> fait quoi ?',
+x:[['Lis : « Fatou mange une mangue. » Qui mange ?','<b>Fatou</b>.'],['Que mange Fatou ?','<b>Une mangue</b>.']]}),
+P({i:'Une phrase commence par une <b>majuscule</b> et se termine par un <b>point</b>.',
+s:'<div class="ex"><b>L</b>e soleil brille<b>.</b><br><b>L</b>es enfants chantent<b>.</b></div>',
+r:'Majuscule au début, point à la fin. Les prénoms et les noms de villes ont aussi une majuscule : <b>D</b>akar, <b>T</b>ouba.',
+x:[['Corrige : « le bus arrive »','« <b>L</b>e bus arrive<b>.</b> »'],['Pourquoi « Kaolack » a une majuscule ?','C\'est un nom de <b>ville</b>.']]}),
+P({i:'Le <b>nom</b> désigne une personne, un animal ou une chose. Il est souvent précédé d\'un <b>article</b>.',
+s:T([['le','un','masculin : le livre, un livre'],['la','une','féminin : la table, une table'],['les','des','pluriel : les livres, des tables']]),
+r:'Devant une voyelle, <b>le</b> et <b>la</b> deviennent <b>l\'</b> : l\'école, l\'arbre.',
+x:[['Mets le bon article : … chèvre (le / la)','<b>la</b> chèvre.'],['Le, la ou l\' : … oiseau','<b>l\'</b>oiseau.']]}),
+P({i:'Pour écrire une phrase, je pense d\'abord à ce que je veux dire.',
+s:'<div class="ex">Je regarde l\'image : un garçon court.<br>J\'écris : <b>Le garçon court vite.</b></div>',
+r:'1. Je dis ma phrase à voix haute. 2. Je l\'écris mot par mot, avec des espaces. 3. Je vérifie la majuscule et le point.',
+x:[['Remets dans l\'ordre : école / va / Awa / à / l\'','<b>Awa va à l\'école.</b>']]})
+]);
+
+put('CE1|Français',[
+P({i:'Une phrase a du sens, commence par une majuscule et finit par un point (. ? !).',
+s:'<div class="ex">Le bus part à huit heures<b>.</b> (affirmative)<br>Où vas-tu<b>?</b> (question)<br>Quelle belle journée<b>!</b> (exclamation)</div>',
+r:'Une suite de mots sans sens n\'est pas une phrase : « mange la mangue Awa » ✘ → « Awa mange la mangue. » ✔',
+x:[['Remets en ordre : chante / oiseau / L\' / arbre / l\' / dans','<b>L\'oiseau chante dans l\'arbre.</b>'],['Quel point mettre : « Comment t\'appelles-tu »','Un point d\'interrogation <b>?</b>']]}),
+P({i:'Le nom a un <b>genre</b> (masculin ou féminin) et un <b>nombre</b> (singulier ou pluriel).',
+s:T([['masculin','un garçon, le lion'],['féminin','une fille, la lionne'],['singulier','un cahier'],['pluriel','des cahier<b>s</b>']]),
+r:'Au pluriel, on ajoute souvent un <b>s</b> au nom : un livre → des livre<b>s</b>.',
+x:[['Écris au pluriel : une table','des table<b>s</b>.'],['Masculin ou féminin : la maison ?','<b>Féminin</b>.']]}),
+P({i:'Le <b>verbe</b> dit ce que fait le sujet. Le <b>sujet</b> dit qui fait l\'action.',
+s:'<div class="ex"><u>Moussa</u> <b>joue</b> au football.<br>Sujet : Moussa (qui joue ?) · Verbe : joue</div>',
+r:'Pour trouver le sujet, je pose la question « <b>Qui est-ce qui</b> » + verbe ? Le verbe change avec le temps (hier, aujourd\'hui, demain).',
+x:[['Trouve le verbe : « Les enfants chantent. »','<b>chantent</b>.'],['Trouve le sujet : « Maman prépare le repas. »','<b>Maman</b>.']]}),
+P({i:'Les verbes en <b>-er</b> (chanter, jouer, manger…) se conjuguent tous de la même façon au présent.',
+s:T([['je chant<b>e</b>','nous chant<b>ons</b>'],['tu chant<b>es</b>','vous chant<b>ez</b>'],['il / elle chant<b>e</b>','ils / elles chant<b>ent</b>']]),
+r:'Terminaisons : <b>-e, -es, -e, -ons, -ez, -ent</b>. Le « -ent » de « ils chantent » ne se prononce pas.',
+x:[['Conjugue : nous (jouer)','nous <b>jouons</b>.'],['Conjugue : tu (parler)','tu <b>parles</b>.']]}),
+P({i:'Certains sons se ressemblent et on les confond facilement.',
+s:T([['p / b','pain – bain'],['t / d','tant – dent'],['f / v','fer – vert'],['ch / j','chou – joue']]),
+r:'Je mets la main sur ma gorge : pour <b>b, d, v, j</b> elle vibre ; pour <b>p, t, f, ch</b> elle ne vibre pas.',
+x:[['Complète : un …ateau (b / p)','un <b>b</b>ateau.'],['Complète : une …oupe (s / ch)','une <b>s</b>oupe.']]}),
+P({i:'Lire une histoire, c\'est comprendre qui fait quoi, où et quand.',
+s:'<div class="ex">« Le matin, Ibou va au champ avec son père. Ils plantent du mil. Le soir, ils rentrent fatigués mais contents. »</div>',
+r:'Je cherche : <b>qui</b> (Ibou et son père), <b>où</b> (au champ), <b>quand</b> (le matin), <b>quoi</b> (ils plantent du mil).',
+x:[['Que plantent Ibou et son père ?','<b>Du mil</b>.'],['Comment sont-ils le soir ?','<b>Fatigués mais contents</b>.']]}),
+P({i:'Pour écrire un petit texte, je raconte dans l\'ordre ce qui se passe.',
+s:'<div class="ex">Mots pour l\'ordre : <b>d\'abord</b>, <b>ensuite</b>, <b>puis</b>, <b>enfin</b>.<br>D\'abord, je me lève. Ensuite, je me lave. Puis je prends le petit-déjeuner. Enfin, je vais à l\'école.</div>',
+r:'Chaque phrase : une majuscule et un point. Je relis à la fin pour corriger les fautes.',
+x:[['Écris 3 phrases sur ta journée de dimanche avec « d\'abord, ensuite, enfin ».','Exemple : <b>D\'abord</b>, je range ma chambre. <b>Ensuite</b>, je joue avec mes amis. <b>Enfin</b>, je fais mes devoirs.']]})
+]);
+
+put('CE2|Français',[
+P({i:'Il existe plusieurs types de phrases.',
+s:T([['Déclarative','donne une information','Il pleut.'],['Interrogative','pose une question','Viens-tu ?'],['Exclamative','exprime un sentiment','Comme c\'est beau !'],['Impérative','donne un ordre','Ferme la porte.']]),
+r:'Phrase <b>négative</b> : on encadre le verbe avec <b>ne … pas</b> : Il ne pleut pas.',
+x:[['Quel type : « Range ton cartable. »','<b>Impérative</b>.'],['Mets à la forme négative : « Je mange du poisson. »','Je <b>ne</b> mange <b>pas</b> de poisson.']]}),
+P({i:'Le <b>groupe nominal</b> (GN) est formé d\'un déterminant et d\'un nom, parfois d\'un adjectif.',
+s:'<div class="ex"><b>une</b> (déterminant) <b>grande</b> (adjectif) <b>maison</b> (nom)<br>le <b>petit</b> chat · des fleurs <b>rouges</b></div>',
+r:'L\'adjectif dit comment est le nom. Il s\'accorde avec le nom : un garçon <b>grand</b>, une fille <b>grande</b>, des enfants <b>grands</b>.',
+x:[['Trouve l\'adjectif : « un ciel bleu »','<b>bleu</b>.'],['Accorde : des robes (joli)','des robes <b>jolies</b>.']]}),
+P({i:'Le verbe change selon le moment : passé, présent ou futur.',
+s:T([['Présent','je joue'],['Futur','je jouer<b>ai</b>, tu jouer<b>as</b>, il jouer<b>a</b>, nous jouer<b>ons</b>, vous jouer<b>ez</b>, ils jouer<b>ont</b>'],['Passé composé','j\'<b>ai</b> joué, tu <b>as</b> joué, il <b>a</b> joué'],['avec être','je <b>suis</b> allé(e), elle <b>est</b> partie']]),
+r:'Passé composé = auxiliaire <b>avoir</b> ou <b>être</b> au présent + participe passé (joué, fini, pris…).',
+x:[['Conjugue au futur : nous (chanter)','nous <b>chanterons</b>.'],['Conjugue au passé composé : elle (manger)','elle <b>a mangé</b>.']]}),
+P({i:'Au pluriel, la plupart des noms prennent un <b>s</b>. Certains sont différents.',
+s:T([['-s','un livre → des livres'],['-x (eau, au, eu)','un gâteau → des gâteaux ; un jeu → des jeux'],['-al → -aux','un cheval → des chevaux'],['déjà s, x, z','une souris → des souris']]),
+r:'Exceptions à connaître : des bijoux, des cailloux, des choux, des genoux, des hiboux, des jouets… (mais des clous, des trous).',
+x:[['Pluriel de « un journal »','des <b>journaux</b>.'],['Pluriel de « un bateau »','des <b>bateaux</b>.']]}),
+P({i:'Ces petits mots se prononcent pareil mais ne s\'écrivent pas pareil.',
+s:T([['a / à','<b>a</b> = verbe avoir (on peut dire « avait ») · <b>à</b> = petit mot'],['et / est','<b>est</b> = verbe être (« était ») · <b>et</b> = « et puis »'],['son / sont','<b>sont</b> = verbe être (« étaient ») · <b>son</b> = « le sien »']]),
+r:'L\'astuce : je remplace par <b>avait / était / étaient</b>. Si ça marche, c\'est le verbe.',
+x:[['Il … un vélo (a / à)','Il <b>a</b> un vélo (il avait un vélo).'],['Mes amis … gentils (son / sont)','Mes amis <b>sont</b> gentils.'],['Le ciel … bleu (et / est)','Le ciel <b>est</b> bleu.']]}),
+P({i:'Les <b>synonymes</b> ont presque le même sens. Les <b>contraires</b> (antonymes) ont un sens opposé.',
+s:T([['Synonymes','content – heureux · maison – demeure · rapide – vite'],['Contraires','grand – petit · chaud – froid · ouvrir – fermer · possible – <b>im</b>possible']]),
+r:'On peut former un contraire avec <b>in-, im-, dé-, mal-</b> : faire → défaire, heureux → malheureux.',
+x:[['Donne un synonyme de « joli ».','<b>beau</b>.'],['Donne le contraire de « propre ».','<b>sale</b>.']]}),
+P({i:'Une histoire a un début, un milieu et une fin.',
+s:'<ol><li><b>Début</b> : qui ? où ? quand ?</li><li><b>Problème</b> : il se passe quelque chose.</li><li><b>Actions</b> : les personnages essaient de régler le problème.</li><li><b>Fin</b> : comment ça se termine.</li></ol>',
+r:'J\'utilise des mots pour enchaîner : <b>un jour, soudain, alors, finalement</b>. J\'écris au passé.',
+x:[['Écris le début d\'une histoire (2 phrases).','Exemple : <b>Un jour</b>, Aïda allait au puits avec sa sœur. <b>Soudain</b>, elle entendit un bruit dans les buissons.']]})
+]);
+
+put('CM1|Français',[
+P({i:'Une phrase simple a un <b>groupe sujet</b> et un <b>groupe verbal</b>.',
+s:'<div class="ex"><u>Les élèves de CM1</u> | <b>préparent une fête pour la fin de l\'année</b>.<br>Groupe sujet | Groupe verbal</div>',
+r:'On trouve le sujet avec « Qui est-ce qui ? ». Le groupe verbal contient le verbe et ses compléments.',
+x:[['Sépare les deux groupes : « Le vieux pêcheur répare son filet. »','<u>Le vieux pêcheur</u> | <b>répare son filet</b>.']]}),
+P({i:'Le verbe peut avoir des compléments.',
+s:T([['COD','répond à « quoi ? / qui ? » sans préposition','Ali lit <b>un livre</b>.'],['COI','répond à « à qui ? / de quoi ? »','Ali parle <b>à son ami</b>.'],['CC','dit où, quand, comment','Ali lit <b>le soir</b>, <b>dans sa chambre</b>.']]),
+r:'Le complément circonstanciel (CC) peut être déplacé ou supprimé ; le COD et le COI non.',
+x:[['Trouve le COD : « Fatou arrose les fleurs. »','<b>les fleurs</b>.'],['Quel type de complément : « à midi » ?','Un <b>CC de temps</b>.']]}),
+P({i:'L\'<b>imparfait</b> sert à décrire ou à dire une habitude. Le <b>passé simple</b> raconte une action courte dans un récit.',
+s:T([['Imparfait','je chant<b>ais</b>, tu chant<b>ais</b>, il chant<b>ait</b>, nous chant<b>ions</b>, vous chant<b>iez</b>, ils chant<b>aient</b>'],['Passé simple','je chant<b>ai</b>, tu chant<b>as</b>, il chant<b>a</b>, nous chant<b>âmes</b>, vous chant<b>âtes</b>, ils chant<b>èrent</b>']]),
+r:'« Il <b>faisait</b> nuit (décor) quand le lion <b>surgit</b> (action). »',
+x:[['Imparfait : nous (jouer)','nous <b>jouions</b>.'],['Passé simple : ils (arriver)','ils <b>arrivèrent</b>.']]}),
+P({i:'Dans le groupe nominal, le déterminant et l\'adjectif s\'accordent avec le nom.',
+s:'<div class="ex">un <b>beau</b> pagne → une <b>belle</b> robe → de <b>belles</b> robes<br>un élève <b>sérieux</b> → des élèves <b>sérieux</b> → une élève <b>sérieuse</b></div>',
+r:'Je cherche le nom, je regarde son genre et son nombre, puis j\'accorde tous les mots du GN.',
+x:[['Accorde : des chemises (blanc)','des chemises <b>blanches</b>.'],['Accorde : une voiture (neuf)','une voiture <b>neuve</b>.']]}),
+P({i:'Le dictionnaire range les mots dans l\'<b>ordre alphabétique</b>. Les mots d\'une même <b>famille</b> ont un radical commun.',
+s:'<div class="ex">Ordre : <b>b</b>alle, <b>c</b>arte, <b>ca</b>sse → on regarde la 2<sup>e</sup>, puis la 3<sup>e</sup> lettre.<br>Famille de « terre » : terrain, enterrer, terrasse, territoire.</div>',
+r:'Dans le dictionnaire, j\'apprends le sens, la nature (nom, verbe…) et l\'orthographe d\'un mot.',
+x:[['Range : pomme, poisson, port','<b>poisson, pomme, port</b>.'],['Trouve deux mots de la famille de « dent ».','<b>dentiste, dentifrice</b>.']]}),
+P({i:'Une lettre suit une présentation précise.',
+s:'<div class="ex">Touba, le 4 décembre 2026<br><br>Cher cousin Bamba,<br><br>Je t\'écris pour te donner de mes nouvelles…<br><br>À bientôt,<br>Ton cousin Modou</div>',
+r:'Lieu et date en haut à droite → formule d\'appel (Cher…, Madame…) → message en paragraphes → formule de politesse → signature.',
+x:[['Que met-on en haut à droite d\'une lettre ?','Le <b>lieu</b> et la <b>date</b>.']]}),
+P({i:'Résumer, c\'est dire l\'essentiel d\'un texte en peu de mots.',
+s:'<ol><li>Je lis le texte en entier.</li><li>Je trouve les idées principales (qui, quoi, où, quand).</li><li>Je supprime les détails et les exemples.</li><li>J\'écris avec mes propres mots, au présent.</li></ol>',
+r:'Un résumé est <b>beaucoup plus court</b> que le texte et ne donne pas mon avis.',
+x:[['Résume : « Ce matin, il a beaucoup plu à Kaolack. Les rues étaient inondées. Les élèves sont arrivés en retard et trempés. »','<b>Une forte pluie a inondé Kaolack et mis les élèves en retard.</b>']]})
+]);
+
+(window.SJ_CONTENT=window.SJ_CONTENT||[]).push(D);
+})();
