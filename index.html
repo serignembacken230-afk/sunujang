@@ -844,6 +844,9 @@ async function addKey(code){code=String(code||'').trim().toUpperCase();if(!code)
  return S.kinfo.find(k=>k.cle===code)||null}
 // Statistiques anonymes : un enregistrement par quiz terminé (classe, matière, score), sans nom ni code.
 function devId(){try{let d=localStorage.getItem('sj_dev');if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem('sj_dev',d)}return d}catch(e){return null}}
+function srcTag(){try{const q=new URLSearchParams(location.search);let t=q.get('a')?('amb-'+q.get('a')):(q.get('d')?'defi':(document.referrer&&!document.referrer.includes(location.host)?('ref-'+(new URL(document.referrer)).hostname):null));if(t&&!localStorage.getItem('sj_src'))localStorage.setItem('sj_src',t.slice(0,40));return localStorage.getItem('sj_src')}catch(e){return null}}
+let _visT=0;function logVisit(){try{if((S.role&&S.live===false)||!navigator.onLine)return;const now=Date.now();if(now-_visT<30*60*1000)return;_visT=now;const st=S.student||{};const inst=!!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone);api('sj_log_visite',{p_appareil:devId(),p_niveau:st.niveau||null,p_serie:st.niveau&&levelOf(st.niveau).cycle==='lycee'?({L:'L',G:'G'}[st.serie]||'S'):null,p_installe:inst,p_source:srcTag()}).catch(()=>{})}catch(e){}}
+addEventListener('load',()=>setTimeout(logVisit,1500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')logVisit()});
 function logQuiz(label,score,total){if(S.live===false||!S.student||!S.student.niveau)return;const k=(S.kinfo||[]).find(x=>x.classe)||{};S._qlog=(S._qlog||[]).concat([{p_niveau:S.student.niveau,p_serie:levelOf(S.student.niveau).cycle==='lycee'?({L:'L',G:'G'}[S.student.serie]||'S'):'',p_matiere:String(label||'').slice(0,40),p_score:score,p_total:total,p_espace:S.espace||null,p_classe:k.classe||null,p_appareil:devId()}]).slice(-200);flushQ()}
 let flushing=false;async function flushQ(){if(flushing||!navigator.onLine||!S._qlog||!S._qlog.length)return;flushing=true;try{while(S._qlog.length){await api('sj_log_quiz',S._qlog[0]);S._qlog.shift();save()}}catch(e){}flushing=false}
 async function refresh(){flushQ();if(!S.live||!S.keys.length||document.hidden)return;try{const before=JSON.stringify(S._sync);await pullNow();if(JSON.stringify(S._sync)!==before&&!$('#scrim')&&!document.activeElement.matches('input,textarea,select'))render();setNet()}catch(e){setNet()}}
@@ -981,7 +984,7 @@ async function doLogin(){
  wait(true);
  try{
  if(r==='student'){const p=F('pn');if(!p)return toast('Écris ton prénom pour continuer','x');const cc=F('cc').toUpperCase();
-  const lv=S.student.niveau,fl=S.student.fil;fresh();S.student=NEW_STUDENT();S.student.prenom=p;S.student.niveau=lv;S.student.fil=fl;S.user={prenom:p,sub:''};
+  const lv=S.student.niveau,fl=S.student.fil;fresh();S.student=NEW_STUDENT();S.student.prenom=p;S.student.niveau=lv;S.student.fil=fl;S.user={prenom:p,sub:''};_visT=0;setTimeout(logVisit,800);
   if(cc){if(offline())return;const k=await addKey(cc);if(!k||k.role!=='student'){S.keys=[];toast('Code de classe introuvable. Vérifie avec ton enseignant.','x');S.user=null;return}
    const c=S.data.classes.find(x=>x.id===k.classe);if(c){S.student.niveau=c.niveau;if(c.fil)S.student.fil=c.fil}}
   return done()}
