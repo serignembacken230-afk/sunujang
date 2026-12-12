@@ -78,6 +78,7 @@ main{flex:1;padding:6px 18px 110px;overflow-x:hidden}
 .item .t{font-weight:700}
 .item .chev{color:var(--ink-3);width:18px;height:18px;flex:none}
 .mono{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#fff;flex:none;font-size:1rem}
+a.btn{text-decoration:none}.camp{border:2px solid var(--mango)}.campLink{font-weight:700;background:var(--paper);border-radius:10px;padding:10px 12px;margin:0 0 10px;word-break:break-all}
 .badge{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--paper);color:var(--ink-2);white-space:nowrap}
 .badge.ok{background:#DDF2E5;color:var(--ok)}.badge.bad{background:#F8E0DD;color:var(--bad)}.badge.warn{background:var(--mango-soft);color:var(--warn)}.badge.lock{background:var(--bissap-soft);color:var(--bissap)}
 
@@ -1061,6 +1062,32 @@ function sheetNotifs(){
 // ============ ÉLÈVE ============
 function actDone(){dayTick();const st=S.student;st.today++;if(st.today===st.goal)st.streak++}
 function stCycle(){return levelOf(S.student.niveau).cycle}
+
+// ================= CAMPAGNE AMBASSADEURS (14-20 déc. 2026) =================
+const CAMP={debut:new Date('2026-12-14T00:00:00Z'),fin:new Date('2026-12-21T00:00:00Z'),prix:'15 000 F'};
+function campOn(){return Date.now()<CAMP.fin.getTime()}
+function campMe(){try{return JSON.parse(localStorage.getItem('sj_camp')||'null')}catch(e){return null}}
+function campLink(c){return 'https://sunujang.org/?a='+c}
+function campWa(c){return 'https://wa.me/?text='+encodeURIComponent("Révise gratuitement avec Sunu Jàng : leçons et quiz corrigés du CI à la Terminale. Ouvre ce lien, choisis ta classe et fais un quiz 👉 "+campLink(c))}
+function campCard(){if(!campOn())return '';const me=campMe();const avant=Date.now()<CAMP.debut.getTime();
+ return `<div class="card camp"><div class="row" style="align-items:flex-start"><div style="font-size:1.9rem;line-height:1">🏆</div><div class="grow"><b>Campagne : gagne ${CAMP.prix}</b><p class="muted" style="margin:2px 0 0">${avant?'Du lundi 14 au dimanche 20 décembre. Inscris-toi dès maintenant pour avoir ton lien.':'En cours jusqu\'au dimanche 20 décembre.'} Partage ton lien : celui qui fait venir le plus d'élèves gagne.</p></div></div><div class="spacer"></div>
+ ${me?`<div class="campLink">${esc(campLink(me.code).replace('https://',''))}</div><div class="btns"><a class="btn small" href="${campWa(me.code)}" target="_blank" rel="noopener">${I('msg',18)}Partager sur WhatsApp</a><button class="btn small ghost" onclick="openV('campagne')">Classement</button></div>`
+ :`<div class="btns"><button class="btn small mango" onclick="sheetCampagne()">Participer</button><button class="btn small ghost" onclick="openV('campagne')">Classement</button></div>`}</div>`}
+function campRegle(){return `<p class="muted" style="font-size:.88rem"><b>1 point</b> = 1 nouvel élève qui ouvre Sunu Jàng pour la première fois avec ton lien, choisit sa classe et fait au moins 1 quiz, entre le lundi 14 et le dimanche 20 décembre. Le gagnant est annoncé le dimanche 20. En cas de triche, Sunu Jàng peut retirer les points.</p>`}
+function sheetCampagne(){const me=campMe();if(me)return campDone(me);
+ sheet(`<h3>Participer à la campagne · ${CAMP.prix}</h3><label class="f" for="cpp">Ton prénom</label><input class="input" id="cpp" value="${esc((S.user&&S.user.prenom)||'')}" maxlength="30"><label class="f" for="cpt">Ton numéro WhatsApp</label><input class="input" id="cpt" type="tel" inputmode="tel" placeholder="Ex. 77 123 45 67"><p class="muted" style="margin-top:6px;font-size:.85rem">Il sert seulement à te contacter et à te payer si tu gagnes. Il n'est jamais affiché.</p>${campRegle()}<div class="spacer"></div><button class="btn block" id="cpgo" onclick="campInscrire()">Avoir mon lien</button>`)}
+async function campInscrire(){const p=$('#cpp').value.trim(),t=$('#cpt').value.trim();if(p.length<2)return toast('Écris ton prénom','x');if(t.replace(/\D/g,'').length<8)return toast('Écris ton numéro WhatsApp','x');if(!navigator.onLine)return toast('Pas de connexion internet','x');
+ const b=$('#cpgo');b.disabled=true;b.textContent='Un instant…';
+ try{const r=await api('sj_campagne_inscrire',{p_prenom:p,p_telephone:t,p_appareil:devId()});if(!r||!r.code)throw 0;try{localStorage.setItem('sj_camp',JSON.stringify(r))}catch(e){}campDone(r);render()}
+ catch(e){b.disabled=false;b.textContent='Avoir mon lien';toast('Erreur, réessaie dans un instant','x')}}
+function campDone(me){sheet(`<h3>${me.deja?'Tu es déjà inscrit':'C\'est bon, tu participes !'} 🎉</h3><p class="muted">Voici ton lien personnel. Chaque élève qui l'ouvre, choisit sa classe et fait un quiz te rapporte 1 point.</p><div class="campLink">${esc(campLink(me.code).replace('https://',''))}</div><div class="spacer"></div><a class="btn block" href="${campWa(me.code)}" target="_blank" rel="noopener">${I('msg',20)}Partager sur WhatsApp</a><div class="spacer"></div><button class="btn ghost block" onclick="campCopy('${esc(me.code)}')">Copier le lien</button><div class="spacer"></div><button class="btn ghost block" onclick="closeSheet();openV('campagne')">Voir le classement</button>`)}
+function campCopy(c){const l=campLink(c);(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast('Lien copié')).catch(()=>{prompt('Copie ton lien :',l)})}
+function viewCamp(v){const me=campMe();setTimeout(campLoad,0);
+ return backbar('Classement de la campagne','Du 14 au 20 décembre · '+CAMP.prix+' à gagner')+`<div class="card">${campRegle()}${me?'':`<button class="btn small mango" onclick="sheetCampagne()">Participer</button>`}</div><div class="spacer"></div><div id="campList" class="list"><div class="item"><div class="grow muted">Chargement du classement…</div></div></div>`}
+async function campLoad(){const el=$('#campList');if(!el)return;const me=campMe();
+ try{const rows=await api('sj_campagne_classement',{});const x=$('#campList');if(!x)return;
+  x.innerHTML=(rows&&rows.length)?rows.map((r,i)=>`<div class="item"${me&&me.code===r.code?' style="outline:2px solid var(--mango)"':''}><div class="av" style="${i===0&&r.points>0?'background:var(--mango);color:var(--ink)':''}">${i+1}</div><div class="grow"><div class="t">${esc(r.prenom)}${me&&me.code===r.code?' (toi)':''}</div></div><span class="badge">${r.points} pt${r.points>1?'s':''}</span></div>`).join(''):`<div class="item"><div class="grow muted">Personne n'est encore inscrit. Sois le premier !</div></div>`}
+ catch(e){const x=$('#campList');x&&(x.innerHTML=`<div class="item"><div class="grow muted">Impossible de charger le classement. Vérifie ta connexion.</div></div>`)}}
 function stHome(){
  const st=S.student,cy=stCycle(),lvl=levelOf(st.niveau);
  const dv=S.data.devoirs.filter(d=>d.classe===st.classe).sort((a,b)=>a.limite.localeCompare(b.limite));
@@ -1070,6 +1097,7 @@ function stHome(){
  return `<section class="hero">${WAX()}<div class="row" style="align-items:flex-start"><div class="grow"><h2>Objectif du jour : ${st.goal} activités</h2><p>${st.today>=st.goal?'Bravo, objectif atteint ! Continue sur ta lancée.':'Encore '+(st.goal-st.today)+' pour garder ta série.'}</p></div><div class="ring" style="--p:${pct}"><span>${st.today}/${st.goal}</span></div></div>
  <div class="stats"><div class="stat"><b>${st.streak} j</b><span>Série</span></div><div class="stat"><b>${st.points}</b><span>Points</span></div><div class="stat"><b>${Object.keys(st.done).length}</b><span>Leçons lues</span></div></div>
  <button class="btn" onclick="startQuiz('${cy}','__defi',3)">${I('flame',20)}Défi du jour · 3 questions</button></section>
+ ${campCard()}
  ${cs?`<div class="sec-title">Reprendre</div><button class="card row" style="width:100%;text-align:left" onclick="openV('lesson',{cy:'${cy}',s:'${cs}',i:${ci}})">${mono(cs)}<div class="grow"><div class="t" style="font-weight:700">${chTitle(CHAPTERS[chKey(cy,cs)][ci])}</div><div class="muted">${cs} · ${LESSONS[cont].dur} min de lecture</div><div class="bar"><i style="width:${st.done[cont]?100:35}%"></i></div></div>${I('chev',18)}</button>`:''}
  ${dv.length?`<div class="sec-title">Mes devoirs <small>${esc((S.data.classes.find(c=>c.id===st.classe)||{}).nom||'')}</small></div><div class="list">${dv.slice(0,3).map(d=>`<div class="item">${mono(d.matiere,40)}<div class="grow"><div class="t">${esc(d.titre)}</div><div class="muted">Pour le ${dLabel(d.limite)}</div></div></div>`).join('')}</div>`:
   `<div class="sec-title">Ma classe</div><div class="card"><b>Relie ton compte à ta classe</b> <span class="badge">facultatif</span><p class="muted">Seulement si ton enseignant utilise Sunu Jàng et t'a donné un code. Sinon, ignore : toutes les leçons et les quiz marchent sans code.</p><div class="spacer"></div><button class="btn small ghost" onclick="sheetJoin()">Entrer un code</button></div>`}
@@ -1097,12 +1125,13 @@ VIEWS.subject=v=>{
  return backbar(v.s,isAr(v.s)?AR_SUBJ[v.s][0]+' · '+AR_SUBJ[v.s][1]:S.student.niveau+' · '+CYCLE_NAME[cy])+`<div class="card row" style="background:var(--baobab);color:#fff;border:0">${mono(v.s)}<div class="grow"><b>Teste-toi en ${esc(v.s)}</b><div style="opacity:.85;font-size:.9rem">Quiz de 5 questions corrigées</div></div><button class="btn small mango" onclick="startQuiz('${cy}','${esc(v.s)}',5)">Go</button></div>
  <div class="sec-title">Chapitres</div><div class="list">${ch.map((c,i)=>{const k=chKey(cy,v.s)+'|'+i;const has=!!LESSONS[k];return `<button class="item" onclick="openV('lesson',{cy:'${cy}',s:'${esc(v.s)}',i:${i}})"><div class="av" style="${S.student.done[k]?'background:var(--ok);color:#fff':''}">${S.student.done[k]?I('check',18):i+1}</div><div class="grow"><div class="t">${chTitle(c)}</div><div class="muted">${has?LESSONS[k].dur+' min · leçon + exemples':'Résumé à venir'}</div></div>${I('chev',18)}</button>`}).join('')}</div>`;
 };
+VIEWS.campagne=viewCamp;
 VIEWS.lesson=v=>{
  const k=chKey(v.cy,v.s)+'|'+v.i;const L=LESSONS[k];const title=(CHAPTERS[chKey(v.cy,v.s)]||[])[v.i];if(!title)return backbar(v.s,'')+`<div class="card"><p>Ce chapitre n'existe pas pour ta classe ou ta série.</p></div>`;
  const body=L?splitDisplays(L.html):`<p>Le contenu complet de ce chapitre est en cours de rédaction par l'équipe pédagogique.</p><div class="box">En attendant, entraîne-toi avec le quiz de ${esc(v.s)} : il couvre les notions principales de ton niveau.</div>`;
  return backbar(title.includes(' · ')?title.split(' · ')[1]:title,title.includes(' · ')?title.split(' · ')[0]:(isAr(v.s)?AR_SUBJ[v.s][1]:v.s==='Arabe'?'اللغة العربية':v.s))+`<div class="row" style="margin:4px 0 6px"><button class="speak" onclick="speak(lessonText())">${I('volume')}${isArL(v.s)?'<span lang="ar">استمع</span>':t('listen')}</button><span class="muted">${L?(isArL(v.s)?L.dur+' دقائق':L.dur+' min'):''}</span></div>
- <article class="card lesson${isArL(v.s)&&L?' ar arl':''}"${isArL(v.s)&&L?' lang="ar" dir="rtl"':''}>${body}</article><div class="spacer"></div>
- <div class="btns"><button class="btn" onclick="S.student.done['${k}']=1;S.student.points+=10;actDone();save();toast('${isArL(v.s)?'أحسنت! +10 نقاط':'Leçon terminée : +10 points'}');back()">${I('check',20)}${isArL(v.s)?'<span lang="ar">فهمتُ الدرس</span>':"J'ai compris"}</button><button class="btn ghost" onclick="startQuiz('${v.cy}','${esc(v.s)}',5)">${isArL(v.s)?'<span lang="ar">اختبر نفسك</span>':'Faire le quiz'}</button></div>`;
+ <article class="card lesson${isArL(v.s)&&L?' ar arl':''}"${isArL(v.s)&&L?' lang="ar" dir="rtl"':''}>${body}</article><div class="spacer"></div>${isArL(v.s)?'':`<div class="card row" style="background:var(--baobab);color:#fff;border:0">${mono(v.s)}<div class="grow"><b>Teste-toi : quiz de 5 questions</b><div style="opacity:.85;font-size:.9rem">Vérifie que tu as compris · +points</div></div><button class="btn small mango" onclick="startQuiz('${v.cy}','${esc(v.s)}',5)">Go</button></div><div class="spacer"></div>`}
+ <div class="btns"><button class="btn" onclick="S.student.done['${k}']=1;S.student.points+=10;actDone();save();toast('${isArL(v.s)?'أحسنت! +10 نقاط':'Leçon terminée : +10 points'}');back()">${I('check',20)}${isArL(v.s)?'<span lang="ar">فهمتُ الدرس</span>':"J'ai compris"}</button>${isArL(v.s)?`<button class="btn ghost" onclick="startQuiz('${v.cy}','${esc(v.s)}',5)"><span lang="ar">اختبر نفسك</span></button>`:''}</div>`;
 };
 function stQuizHome(){
  const cy=stCycle();
