@@ -179,6 +179,16 @@ textarea.input{padding:12px 14px;min-height:96px;resize:vertical}
 .lesson summary::before{content:'';width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin-right:4px}
 .lesson details[open] summary::before{transform:rotate(45deg)}
 .lesson details[open] summary{margin-bottom:4px}
+.lc-bar{display:flex;gap:4px;margin:2px 0 10px;scroll-margin-top:70px}.lc-bar i{flex:1;height:5px;border-radius:9px;background:var(--line)}.lc-bar i.f{background:var(--baobab)}
+.lesson.cards{min-height:58vh;padding:22px 20px;font-size:1.08rem;display:flex;flex-direction:column;justify-content:center}
+.lesson.cards .lc{display:none;animation:lcIn .25s ease}.lesson.cards .lc.on{display:block}
+@keyframes lcIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.lesson.cards .lc>*:first-child{margin-top:0}
+.lesson.cards .lc-ess .ess{margin:0;padding:22px 20px;font-size:1.12rem}.lesson.cards .lc-ess .ess li{margin-top:14px}
+.lesson.cards h4{border:0;padding:0;font-size:1.3rem;margin:0 0 10px}
+.lesson.cards .box,.lesson.cards .warn,.lesson.cards .ex,.lesson.cards .def,.lesson.cards .meth,.lesson.cards .exo,.lesson.cards .info{border-left:0;border-radius:18px}
+.lc-nav{display:flex;gap:10px;margin-top:12px}.lc-nav .lc-prev{width:56px;flex:none;padding:0}.lc-nav .lc-next{flex:1}
+.lc-end ~ *{display:none!important}.lc-end{display:none;text-align:center;padding:30px 20px}.lc-end.on{display:block}.lc-end h3{font-size:1.5rem;margin:6px 0}
 .lesson .ess{background:linear-gradient(135deg,var(--baobab),#0d4d3a);color:#fff;border-radius:16px;padding:14px 16px 12px;margin:0 0 14px}
 .lesson .ess>b{display:block;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mango);margin-bottom:4px}
 .lesson .ess ul{list-style:none;padding:0;margin:0}.lesson .ess li{position:relative;padding-left:26px;margin-top:6px;line-height:1.5}
@@ -905,13 +915,30 @@ function render(){
  root.innerHTML=`<div class="app">${S.view?'':topbar()}<main id="main">${body}</main>${S.view&&S.view.hideNav?'':nav()}</div>`;
  setNet(); fitBull();mathify();
 }
-function lessonText(){const c=document.querySelector('.lesson').cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.innerText}
+function lessonText(){const c=(document.querySelector('.lesson .lc.on')||document.querySelector('.lesson')).cloneNode(true);c.querySelectorAll('.katex-mathml').forEach(x=>x.remove());return c.innerText}
 function mathify(){if(!window.renderMathInElement)return;document.querySelectorAll('.lesson,.q,.opt,.explain').forEach(el=>{if(el.dataset.mx)return;el.dataset.mx=1;try{renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}});fitMath()}
 // formules trop larges pour l'écran : on réduit un peu la taille (jusqu'à 72 %), sinon défilement horizontal
 function fitMath(){document.querySelectorAll('.lesson .katex-display').forEach(d=>{d.style.fontSize='';const w=d.clientWidth;if(!w)return;const s=d.scrollWidth;if(s>w+1)d.style.fontSize=Math.max(.72,.96*w/s)+'em'})}
 addEventListener('resize',()=>{clearTimeout(fitMath.t);fitMath.t=setTimeout(fitMath,150)});document.addEventListener('toggle',()=>fitMath(),true);
 // sur téléphone, les formules alignées avec \qquad passent chacune sur sa ligne
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qcm .qo');if(!b)return;const q=b.closest('.qcm');if(q.classList.contains('done'))return;const ok=b.dataset.ok==='1';q.querySelectorAll('.qo').forEach(x=>{if(x.dataset.ok==='1')x.classList.add('ok')});if(!ok)b.classList.add('ko');q.classList.add('done');const x=q.querySelector('.qx');if(x)x.innerHTML=(ok?'<b style="color:var(--baobab)">Bravo ! ✅</b> ':'<b style="color:var(--bissap)">Pas tout à fait.</b> ')+x.dataset.t;try{navigator.vibrate&&navigator.vibrate(ok?30:[40,40,40])}catch(_){}});
+// ---- Leçons en cartes (format v2) ----
+function toCards(html){const d=document.createElement('div');d.innerHTML=html;const cards=[];let cur=null,exo=null;
+ const cut=el=>el.matches('h4,.qcm,.box,.warn,.info,.meth');
+ [...d.children].forEach(el=>{
+  if(el.matches('.ess')){cards.push([el]);cur=null;exo=null;return}
+  if(el.matches('.exo')){if(!exo){exo=[];cards.push(exo);cur=null}exo.push(el);return}
+  exo=null;
+  if(!cur||cut(el)||cur.filter(z=>!z.matches('h4')).length>=2){cur=[];cards.push(cur)}
+  cur.push(el);if(el.matches('.qcm,.box,.warn,.info'))cur=null});
+ return cards.map((c,i)=>{const isEx=c[0].matches('.exo');return `<section class="lc${i===0?' on':''}${c[0].matches('.ess')?' lc-ess':''}">${isEx?'<h4>Entraîne-toi</h4>':''}${c.map(e=>e.outerHTML).join('')}</section>`}).join('')}
+function lcGo(d){const a=document.querySelector('.lesson.cards');if(!a)return;const cs=[...a.querySelectorAll('.lc')];let i=cs.findIndex(c=>c.classList.contains('on'));const n=Math.max(0,Math.min(cs.length,i+d));
+ if(n===cs.length){document.querySelector('.lc-end').classList.add('on');a.style.display='none';document.querySelector('.lc-nav').style.display='none';lcBar(cs.length,cs.length);return}
+ cs[i]&&cs[i].classList.remove('on');cs[n].classList.add('on');lcBar(n,cs.length);try{speechSynthesis.cancel()}catch(e){}
+ const top=document.querySelector('.lc-bar');top&&top.scrollIntoView({block:'start',behavior:'smooth'});try{window.renderMathInElement&&renderMathInElement(cs[n],{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})}catch(e){}}
+function lcBar(n,t){const b=document.querySelector('.lc-bar');if(!b)return;b.innerHTML=Array.from({length:t},(_,k)=>`<i class="${k<=n?'f':''}"></i>`).join('');const pv=document.querySelector('.lc-prev');pv&&(pv.style.visibility=n>0?'visible':'hidden');const nx=document.querySelector('.lc-next');nx&&(nx.innerHTML=n>=t-1?'Terminer ✓':'Suivant →')}
+let _lcX=null;document.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.lesson.cards'))_lcX=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',e=>{if(_lcX==null)return;const dx=e.changedTouches[0].clientX-_lcX;_lcX=null;if(Math.abs(dx)>70)lcGo(dx<0?1:-1)},{passive:true});
 function splitDisplays(h){return String(h).replace(/\\\[([\s\S]*?)\\\]/g,(m,inner)=>/\\qquad/.test(inner)?inner.split(/\\qquad/).map(x=>x.trim()).filter(Boolean).map(x=>'\\['+x+'\\]').join(''):m)}
 addEventListener('load',()=>mathify());
 function fitBull(){document.querySelectorAll('.bull-wrap').forEach(w=>{const W=w.clientWidth;w.querySelectorAll('.bull-a4').forEach(b=>{b.style.zoom='';const z=Math.min(1,W/760);if(z<1)b.style.zoom=z})})}
@@ -1171,7 +1198,8 @@ VIEWS.lesson=v=>{
  const k=chKey(v.cy,v.s)+'|'+v.i;const L=LESSONS[k];const title=(CHAPTERS[chKey(v.cy,v.s)]||[])[v.i];if(!title)return backbar(v.s,'')+`<div class="card"><p>Ce chapitre n'existe pas pour ta classe ou ta série.</p></div>`;
  const body=L?splitDisplays(L.html):`<p>Le contenu complet de ce chapitre est en cours de rédaction par l'équipe pédagogique.</p><div class="box">En attendant, entraîne-toi avec le quiz de ${esc(v.s)} : il couvre les notions principales de ton niveau.</div>`;
  return backbar(title.includes(' · ')?title.split(' · ')[1]:title,title.includes(' · ')?title.split(' · ')[0]:(isAr(v.s)?AR_SUBJ[v.s][1]:v.s==='Arabe'?'اللغة العربية':v.s))+`<div class="row" style="margin:4px 0 6px"><button class="speak" onclick="speak(lessonText())">${I('volume')}${isArL(v.s)?'<span lang="ar">استمع</span>':t('listen')}</button><span class="muted">${L?(isArL(v.s)?L.dur+' دقائق':L.dur+' min'):''}</span></div>
- <article class="card lesson${isArL(v.s)&&L?' ar arl':''}"${isArL(v.s)&&L?' lang="ar" dir="rtl"':''}>${body}</article><div class="spacer"></div>${isArL(v.s)?'':`<div class="card row" style="background:var(--baobab);color:#fff;border:0">${mono(v.s)}<div class="grow"><b>Teste-toi : quiz de 5 questions</b><div style="opacity:.85;font-size:.9rem">Vérifie que tu as compris · +points</div></div><button class="btn small mango" onclick="startQuiz('${v.cy}','${esc(v.s)}',5)">Go</button></div><div class="spacer"></div>`}
+ ${L&&/class="ess"/.test(L.html)?(()=>{const cards=toCards(body);const n=(cards.match(/class="lc/g)||[]).length;setTimeout(()=>lcBar(0,n),0);return `<div class="lc-bar"></div><article class="card lesson cards">${cards}</article><div class="lc-nav"><button class="btn ghost lc-prev" style="visibility:hidden" onclick="lcGo(-1)" aria-label="Précédent">←</button><button class="btn lc-next" onclick="lcGo(1)">Suivant →</button></div>
+ <div class="lc-end card"><div style="font-size:3rem">🎉</div><h3>Leçon terminée !</h3><p class="muted">Vérifie maintenant que tu as bien compris.</p><button class="btn block mango" onclick="startQuiz('${v.cy}','${esc(v.s)}',5)">🎯 Quiz de 5 questions</button><div class="spacer"></div><button class="btn block" onclick="S.student.done['${k}']=1;S.student.points+=10;actDone();save();toast('Leçon terminée : +10 points');back()">${I('check',20)}J'ai compris · +10 points</button><div class="spacer"></div><button class="btn ghost block" onclick="openV('lesson',{cy:'${v.cy}',s:'${esc(v.s)}',i:${v.i}})">Relire la leçon</button></div>`})()+'<!--cards-->':old.replace('${body}','${body}')}${isArL(v.s)?'':`<div class="card row" style="background:var(--baobab);color:#fff;border:0">${mono(v.s)}<div class="grow"><b>Teste-toi : quiz de 5 questions</b><div style="opacity:.85;font-size:.9rem">Vérifie que tu as compris · +points</div></div><button class="btn small mango" onclick="startQuiz('${v.cy}','${esc(v.s)}',5)">Go</button></div><div class="spacer"></div>`}
  <div class="btns"><button class="btn" onclick="S.student.done['${k}']=1;S.student.points+=10;actDone();save();toast('${isArL(v.s)?'أحسنت! +10 نقاط':'Leçon terminée : +10 points'}');back()">${I('check',20)}${isArL(v.s)?'<span lang="ar">فهمتُ الدرس</span>':"J'ai compris"}</button>${isArL(v.s)?`<button class="btn ghost" onclick="startQuiz('${v.cy}','${esc(v.s)}',5)"><span lang="ar">اختبر نفسك</span></button>`:''}</div>`;
 };
 function stQuizHome(){
