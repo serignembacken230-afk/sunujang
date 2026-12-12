@@ -78,7 +78,7 @@ main{flex:1;padding:6px 18px 110px;overflow-x:hidden}
 .item .t{font-weight:700}
 .item .chev{color:var(--ink-3);width:18px;height:18px;flex:none}
 .mono{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#fff;flex:none;font-size:1rem}
-a.btn{text-decoration:none}.camp{border:2px solid var(--mango)}.campLink{font-weight:700;background:var(--paper);border-radius:10px;padding:10px 12px;margin:0 0 10px;word-break:break-all}
+a.btn{text-decoration:none}.camp{border:2px solid var(--mango)}.inst{gap:12px;align-items:center;margin-top:12px}.campLink{font-weight:700;background:var(--paper);border-radius:10px;padding:10px 12px;margin:0 0 10px;word-break:break-all}
 .badge{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--paper);color:var(--ink-2);white-space:nowrap}
 .badge.ok{background:#DDF2E5;color:var(--ok)}.badge.bad{background:#F8E0DD;color:var(--bad)}.badge.warn{background:var(--mango-soft);color:var(--warn)}.badge.lock{background:var(--bissap-soft);color:var(--bissap)}
 
@@ -943,6 +943,27 @@ function nav(){
 }
 function backbar(title,sub=''){return `<header class="top"><button class="iconbtn" aria-label="Retour" onclick="back()">${I('back')}</button><div class="who"><div class="hello" style="font-size:1.15rem">${esc(title)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}</div></header>`}
 
+
+// ================= INSTALLATION DE L'APPLI =================
+const isStd=()=>{try{return !!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)}catch(e){return false}};
+const UA=navigator.userAgent||'';const isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const inApp=/FBAN|FBAV|Instagram|TikTok|musical_ly|Snapchat|Line\/|GSA\//.test(UA);
+let _bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();_bip=e});
+addEventListener('appinstalled',()=>{_bip=null;try{toast('Sunu Jàng est installée 🎉')}catch(e){}});
+// iPhone : l'appli installée garde le lien de campagne (?a=…)
+(function(){try{if(!isIOS||isStd())return;const src=localStorage.getItem('sj_src')||'';const a=src.startsWith('amb-')?src.slice(4):'';const b=location.origin+location.pathname.replace(/[^/]*$/,'');
+ const m={name:'Sunu Jàng',short_name:'Sunu Jàng',lang:'fr',start_url:b+(a?'?a='+encodeURIComponent(a):''),scope:b,display:'standalone',background_color:'#F4A62A',theme_color:'#0E5A47',icons:[{src:b+'icons/icon-192.png',sizes:'192x192',type:'image/png'},{src:b+'icons/icon-512.png',sizes:'512x512',type:'image/png'}]};
+ const l=document.querySelector('link[rel=manifest]');if(l)l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m))}catch(e){}})();
+function installCard(small){if(isStd())return '';return small?`<button class="btn block mango" style="margin-top:14px" onclick="doInstall()">📲 Installer l'appli sur mon téléphone</button>`
+ :`<div class="card row inst"><div style="font-size:1.8rem">📲</div><div class="grow"><b>Installe l'appli</b><div class="muted" style="font-size:.9rem">Gratuit, 20 secondes, sans Play Store. Elle s'ouvre comme une vraie appli.</div></div><button class="btn small mango" onclick="doInstall()">Installer</button></div>`}
+async function doInstall(){if(_bip){try{_bip.prompt();const r=await _bip.userChoice;if(r&&r.outcome==='accepted')toast('Installation en cours…');_bip=null}catch(e){sheetInstall()}return}sheetInstall()}
+const SHARE_IC=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" style="vertical-align:-5px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>`;
+function sheetInstall(){let body;
+ if(isIOS&&inApp)body=`<p class="muted">Tu es dans le navigateur de TikTok, Instagram ou Facebook. Il faut d'abord ouvrir la page dans <b>Safari</b>.</p><div class="lesson" style="padding:0"><div class="steps"><div><b class="h">Touche ⋯ (ou ↗) en haut ou en bas</b></div><div><b class="h">Choisis « Ouvrir dans Safari »</b>ou « Ouvrir dans le navigateur ».</div><div><b class="h">Dans Safari, touche encore « Installer l'appli »</b></div></div></div><button class="btn ghost block" onclick="campCopyUrl()">Copier le lien de la page</button>`;
+ else if(isIOS)body=`<p class="muted">Sur iPhone, ça se fait en 3 gestes dans <b>Safari</b> :</p><div class="lesson" style="padding:0"><div class="steps"><div><b class="h">Touche le bouton Partager ${SHARE_IC}</b>en bas de l'écran (ou en haut à droite sur iPad).</div><div><b class="h">Fais défiler et touche « Sur l'écran d'accueil »</b>(icône ➕ carrée).</div><div><b class="h">Touche « Ajouter » en haut à droite</b>L'icône Sunu Jàng apparaît avec tes autres applis. 🎉</div></div></div><p class="muted" style="font-size:.85rem">Tu n'es pas dans Safari ? Copie le lien et ouvre-le dans Safari.</p><button class="btn ghost block" onclick="campCopyUrl()">Copier le lien</button>`;
+ else body=`<div class="lesson" style="padding:0"><div class="steps"><div><b class="h">Touche le menu ⋮</b>en haut à droite de Chrome.</div><div><b class="h">Touche « Installer l'application »</b>ou « Ajouter à l'écran d'accueil ».</div><div><b class="h">Confirme avec « Installer »</b>L'icône Sunu Jàng apparaît sur ton téléphone. 🎉</div></div></div><p class="muted" style="font-size:.85rem">Dans TikTok, WhatsApp ou Facebook ? Ouvre d'abord la page dans Chrome (menu ⋮ → « Ouvrir dans Chrome »).</p>`;
+ sheet(`<h3>Installer Sunu Jàng</h3>${body}`)}
+function campCopyUrl(){const l=location.origin+location.pathname+location.search;(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast('Lien copié : colle-le dans Safari')).catch(()=>prompt('Copie ce lien :',l))}
 // ---------- accueil / connexion ----------
 function viewWelcome(){
  const roles=[['student','user'],['parent','users'],['teacher','clip'],['director','school']];
@@ -950,6 +971,7 @@ function viewWelcome(){
  <div class="brand"><div class="logo">${I('book',24)}</div>Sunu Jàng</div>
  <h1>${t('welcome')}</h1><p class="lead">${t('lead')}</p>
  <div class="roles">${roles.map(([r,ic])=>`<button class="role" onclick="pickRole('${r}')">${I(ic)}<div><b>${t(r)}</b><span>${t(r+'S')}</span></div></button>`).join('')}</div>
+ ${installCard(true)}
  <div class="langs" role="group" aria-label="Langue"><button class="${S.lang==='fr'?'on':''}" onclick="setLang('fr')">Français</button><button class="${S.lang==='wo'?'on':''}" onclick="setLang('wo')">Wolof</button></div>
  </div></div>`;
 }
@@ -1116,6 +1138,7 @@ function stHome(){
  <div class="stats"><div class="stat"><b>${st.streak} j</b><span>Série</span></div><div class="stat"><b>${st.points}</b><span>Points</span></div><div class="stat"><b>${Object.keys(st.done).length}</b><span>Leçons lues</span></div></div>
  <button class="btn" onclick="startQuiz('${cy}','__defi',3)">${I('flame',20)}Défi du jour · 3 questions</button></section>
  ${campCard()}
+ ${installCard()}
  ${cs?`<div class="sec-title">Reprendre</div><button class="card row" style="width:100%;text-align:left" onclick="openV('lesson',{cy:'${cy}',s:'${cs}',i:${ci}})">${mono(cs)}<div class="grow"><div class="t" style="font-weight:700">${chTitle(CHAPTERS[chKey(cy,cs)][ci])}</div><div class="muted">${cs} · ${LESSONS[cont].dur} min de lecture</div><div class="bar"><i style="width:${st.done[cont]?100:35}%"></i></div></div>${I('chev',18)}</button>`:''}
  ${dv.length?`<div class="sec-title">Mes devoirs <small>${esc((S.data.classes.find(c=>c.id===st.classe)||{}).nom||'')}</small></div><div class="list">${dv.slice(0,3).map(d=>`<div class="item">${mono(d.matiere,40)}<div class="grow"><div class="t">${esc(d.titre)}</div><div class="muted">Pour le ${dLabel(d.limite)}</div></div></div>`).join('')}</div>`:
   `<div class="sec-title">Ma classe</div><div class="card"><b>Relie ton compte à ta classe</b> <span class="badge">facultatif</span><p class="muted">Seulement si ton enseignant utilise Sunu Jàng et t'a donné un code. Sinon, ignore : toutes les leçons et les quiz marchent sans code.</p><div class="spacer"></div><button class="btn small ghost" onclick="sheetJoin()">Entrer un code</button></div>`}
@@ -1199,6 +1222,7 @@ VIEWS.quiz=v=>{
   ${v.defi?(()=>{const me=v.score/v.qs.length,him=v.defi.sc/v.defi.t;const r=me>him?['win','Tu as battu '+esc(v.defi.n)+' !']:me===him?['tie','Égalité avec '+esc(v.defi.n)]:['lose',esc(v.defi.n)+' garde la tête… pour l\'instant'];
    return `<div class="card duel ${r[0]}"><div class="duel-t">${r[1]}</div><div class="duel-row"><div><div class="duel-n">Toi</div><div class="duel-s">${v.score}/${v.qs.length}</div></div><div class="duel-vs">VS</div><div><div class="duel-n">${esc(v.defi.n)}</div><div class="duel-s">${v.defi.sc}/${v.defi.t}</div></div></div></div>`})():''}
   <div class="card" style="text-align:center;padding:28px 16px"><div class="score">${v.score}/${v.qs.length}</div><p style="font-size:1.15rem;margin-top:8px;font-weight:700">${pct>=80?'Excellent travail !':pct>=50?'Bien, continue comme ça.':'Courage, relis la leçon et réessaie.'}</p><p class="muted">+${v.score*10} points gagnés</p></div>
+  ${isStd()?'':`<div class="spacer"></div>${installCard()}`}
   <div class="card defi-cta"><div class="row">${I('flame',28)}<div class="grow"><b>${v.defi?'Renvoie le défi à '+esc(v.defi.n)+' ou à un autre ami':'Défie un ami'}</b><div style="opacity:.9;font-size:.9rem">Il aura les mêmes questions. Qui fera le meilleur score ?</div></div></div><div class="spacer"></div>
   <button class="btn block wa" onclick="shareDefi('wa')">${I('send',20)}Défier sur WhatsApp</button><div class="spacer" style="height:8px"></div><button class="btn block ghost light" onclick="shareDefi('other')">Partager autrement</button></div>
   <div class="spacer"></div><div class="btns"><button class="btn" onclick="back()">Terminer</button><button class="btn ghost" onclick="startQuiz('${v.cy||stCycle()}','${esc(v.subj||'__mix')}',${v.qs.length})">Rejouer</button></div>`;
