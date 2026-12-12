@@ -1064,7 +1064,7 @@ function actDone(){dayTick();const st=S.student;st.today++;if(st.today===st.goal
 function stCycle(){return levelOf(S.student.niveau).cycle}
 
 // ================= CAMPAGNE AMBASSADEURS (14-20 déc. 2026) =================
-const CAMP={debut:new Date('2026-12-14T00:00:00Z'),fin:new Date('2026-12-21T00:00:00Z'),prix:'15 000 F'};
+const CAMP={debut:new Date('2026-12-14T00:00:00Z'),fin:new Date('2026-12-21T00:00:00Z'),prix:'15\u00a0000\u00a0F'};
 function campOn(){return Date.now()<CAMP.fin.getTime()}
 function campMe(){try{return JSON.parse(localStorage.getItem('sj_camp')||'null')}catch(e){return null}}
 function campLink(c){return 'https://sunujang.org/?a='+c}
