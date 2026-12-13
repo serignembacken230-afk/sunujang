@@ -1,7 +1,7 @@
 {
   "name": "Sunu Jàng",
   "short_name": "Sunu Jàng",
-  "description": "Cours, quiz et suivi scolaire pour les élèves du Sénégal, du CI à la Terminale.",
+  "description": "Leçons, quiz corrigés et révisions pour les élèves du Sénégal, du CI à la Terminale (séries S, L, G) et la filière franco-arabe. Gratuit.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
@@ -9,8 +9,33 @@
   "background_color": "#F4A62A",
   "theme_color": "#0E5A47",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"}
-  ]
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "/",
+  "categories": [
+    "education"
+  ],
+  "orientation": "portrait"
 }

@@ -1106,7 +1106,7 @@ function sheetSettings(){
  <label class="f">Économie de données</label><div class="seg"><button class="${!S.saver?'on':''}" onclick="S.saver=false;save();sheetSettings()">Désactivée</button><button class="${S.saver?'on':''}" onclick="S.saver=true;save();sheetSettings()">Activée</button></div>
  <p class="muted" style="margin-top:6px">Activée : pas d'images lourdes, cours enregistrés pour être lus sans internet.</p>
  ${S.live&&S.keys.length?`<div class="spacer"></div><button class="btn ghost block" onclick="sheetCodes()">${I('key',20)}Mes codes de connexion</button>`:''}
- <div class="spacer"></div><div class="btns"><button class="btn ghost" onclick="logout()">${I('logout')}${S.live?'Se déconnecter':'Quitter la démo'}</button>${S.live?'':`<button class="btn danger" onclick="closeSheet();localStorage.removeItem('sunujang2');S=DEF();render()">Réinitialiser la démo</button>`}</div>`);
+ <div class="spacer"></div><div class="btns"><button class="btn ghost" onclick="logout()">${I('logout')}${S.live?'Se déconnecter':'Quitter la démo'}</button>${S.live?'':`<button class="btn danger" onclick="closeSheet();localStorage.removeItem('sunujang2');S=DEF();render()">Réinitialiser la démo</button>`}</div><p class="muted" style="text-align:center;margin-top:16px;font-size:.85rem"><a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></p>`);
 }
 const ROLE_LBL={director:'Direction (ne pas partager)',teacher:'Enseignant',parent:'Parent',student:'Élève (code de classe)',inscription:'Demande d\'inscription'};
 function sheetCodes(first){
@@ -1645,5 +1645,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 render();
 if(S.pendingDefi)setTimeout(maybeDefi,500);
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
