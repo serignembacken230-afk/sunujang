@@ -78,7 +78,12 @@ main{flex:1;padding:6px 18px 110px;overflow-x:hidden}
 .item .t{font-weight:700}
 .item .chev{color:var(--ink-3);width:18px;height:18px;flex:none}
 .mono{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-family:var(--display);font-weight:800;color:#fff;flex:none;font-size:1rem}
-a.btn{text-decoration:none}.camp{border:2px solid var(--mango)}.inst{gap:12px;align-items:center;margin-top:12px}.campLink{font-weight:700;background:var(--paper);border-radius:10px;padding:10px 12px;margin:0 0 10px;word-break:break-all}
+a.btn{text-decoration:none}.ann{display:flex;gap:12px;background:#FFF4D6;border:1.5px solid var(--mango)}.msgc{width:100%;gap:12px;align-items:center;margin-top:12px;border:0;font:inherit;color:inherit;cursor:pointer}
+.ptabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.ptabs button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;font:inherit;font-size:.85rem;display:flex;align-items:center;gap:6px;position:relative;color:inherit}.ptabs button.on{background:var(--baobab);color:#fff;border-color:var(--baobab)}.ptabs i{font-style:normal;background:var(--bissap);color:#fff;border-radius:9px;padding:0 6px;font-size:.75rem}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.pst{background:var(--card);border-radius:16px;padding:14px;border:1px solid var(--line)}.pst b{display:block;font-size:1.6rem;color:var(--baobab)}.pst span{font-size:.82rem;color:var(--muted)}
+.pbars{display:flex;align-items:flex-end;gap:4px;height:130px;margin-top:10px}.pbars>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.pbars i{display:block;width:100%;background:var(--mango);border-radius:5px 5px 0 0;min-height:2px}.pbars small{font-size:.65rem}.pbars em{font-style:normal;font-size:.62rem;color:var(--muted)}
+.prow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:.92rem}.prow:last-child{border-bottom:0}
+.camp{border:2px solid var(--mango)}.inst{gap:12px;align-items:center;margin-top:12px}.campLink{font-weight:700;background:var(--paper);border-radius:10px;padding:10px 12px;margin:0 0 10px;word-break:break-all}
 .badge{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--paper);color:var(--ink-2);white-space:nowrap}
 .badge.ok{background:#DDF2E5;color:var(--ok)}.badge.bad{background:#F8E0DD;color:var(--bad)}.badge.warn{background:var(--mango-soft);color:var(--warn)}.badge.lock{background:var(--bissap-soft);color:var(--bissap)}
 
@@ -914,6 +919,7 @@ function setRootClass(){document.documentElement.classList.toggle('contrast',!!S
 function render(){
  setRootClass();
  const root=$('#root');
+ if(PDG.on){root.innerHTML=viewPdg();return}
  if(!S.role){root.innerHTML=viewWelcome();return}
  if(!S.user){root.innerHTML=`<div class="app">${viewLogin()}</div>`;return}
  const r=ROLES[S.role];
@@ -1137,6 +1143,55 @@ function sheetNotifs(){
 function actDone(){dayTick();const st=S.student;st.today++;if(st.today===st.goal)st.streak++}
 function stCycle(){return levelOf(S.student.niveau).cycle}
 
+
+// ================= ANNONCE + MESSAGES AU PDG (élèves) =================
+let ANN=null,MSGS=null;
+async function annLoad(){try{ANN=await api('sj_annonce_get',{});if(S.role&&!S.view)render()}catch(e){}}
+function annCard(){return ANN&&ANN.texte?`<div class="card ann"><div style="font-size:1.4rem">📢</div><div class="grow"><b>Annonce</b><div>${esc(ANN.texte).replace(/\n/g,'<br>')}</div></div></div>`:''}
+async function msgLoad(){try{MSGS=await api('sj_msg_mes',{p_appareil:devId()})||[];if(S.role&&!S.view)render()}catch(e){}}
+const msgNew=()=>(MSGS||[]).filter(m=>m.reponse&&!m.reponse_vue).length;
+function msgCard(){const n=msgNew();return `<button class="card row msgc" onclick="openV('msgs')"><div style="font-size:1.5rem">💬</div><div class="grow" style="text-align:left"><b>${n?'Tu as une réponse !':'Une question, une idée ?'}</b><div class="muted" style="font-size:.9rem">${n?'Le PDG de Sunu Jàng t\'a répondu.':'Écris directement au PDG de Sunu Jàng.'}</div></div>${n?`<span class="badge" style="background:var(--bissap);color:#fff">${n}</span>`:I('chev',18)}</button>`}
+function viewMsgs(v){setTimeout(async()=>{try{await api('sj_msg_vu',{p_appareil:devId()});(MSGS||[]).forEach(m=>{if(m.reponse)m.reponse_vue=true})}catch(e){}},800);
+ const ms=(MSGS||[]).slice().reverse();
+ return backbar('Écrire au PDG','Serigne Mbacké Niang · Sunu Jàng')+`<div class="card"><p class="muted" style="margin:0 0 8px">Une question sur l'appli, une erreur dans une leçon, une idée ? Écris ici, le PDG te répond dans l'appli.</p><textarea id="msgT" class="input" rows="4" maxlength="1500" placeholder="Ton message…"></textarea><label class="f" for="msgC">Ton numéro WhatsApp (facultatif)</label><input id="msgC" class="input" type="tel" placeholder="Si tu veux une réponse sur WhatsApp"><div class="spacer"></div><button class="btn block" id="msgGo" onclick="msgSend()">Envoyer</button></div>
+ <div class="spacer"></div>${ms.length?`<h3 style="margin:6px 4px 10px">Mes messages</h3>`+ms.map(m=>`<div class="bubble me">${esc(m.texte)}<small>${new Date(m.at).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div>${m.reponse?`<div class="bubble them"><b>PDG Sunu Jàng :</b> ${esc(m.reponse)}<small>${new Date(m.repondu_at).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div>`:''}`).join(''):''}`}
+async function msgSend(){const t=$('#msgT').value.trim();if(t.length<2)return toast('Écris ton message','x');if(!navigator.onLine)return toast('Pas de connexion internet','x');const b=$('#msgGo');b.disabled=true;b.textContent='Envoi…';
+ try{const st=S.student||{};await api('sj_msg_envoyer',{p_appareil:devId(),p_prenom:(S.user&&S.user.prenom)||null,p_niveau:st.niveau||null,p_contact:$('#msgC').value.trim()||null,p_texte:t});toast('Message envoyé ✅');await msgLoad();S.view&&render()}
+ catch(e){b.disabled=false;b.textContent='Envoyer';toast(String(e.message||'Erreur'),'x')}}
+addEventListener('load',()=>setTimeout(()=>{annLoad();msgLoad()},1200));
+
+// ================= ESPACE PDG =================
+const PDG={on:false,tab:'stats',code:null,d:{}};
+function pdgCheck(){PDG.on=/^#pdg/.test(location.hash);if(PDG.on){try{PDG.code=sessionStorage.getItem('sj_pdg')}catch(e){}}}
+addEventListener('hashchange',()=>{pdgCheck();render()});
+async function pdgCall(fn,args={}){const r=await api(fn,{p_code:PDG.code,...args});if(r&&r.erreur){if(/incorrect|essais/.test(r.erreur)){PDG.code=null;try{sessionStorage.removeItem('sj_pdg')}catch(e){}}throw new Error(r.erreur)}return r}
+async function pdgLogin(){const c=$('#pdgC').value;if(!c)return;PDG.code=c;const b=$('#pdgGo');b.disabled=true;b.textContent='Vérification…';
+ try{PDG.d.stats=await pdgCall('sj_admin_stats');try{sessionStorage.setItem('sj_pdg',c)}catch(e){}render()}catch(e){PDG.code=null;b.disabled=false;b.textContent='Entrer';toast(e.message||'Erreur','x')}}
+function pdgOut(){PDG.code=null;PDG.d={};try{sessionStorage.removeItem('sj_pdg')}catch(e){}location.hash='';PDG.on=false;render()}
+const PDG_TABS=[['stats','📊','Chiffres'],['msgs','💬','Messages'],['camp','🏆','Campagne'],['amb','🔗','Ambassadeurs'],['eco','🏫','Écoles'],['ann','📢','Annonce']];
+function pdgTab(t){PDG.tab=t;render();pdgFetch()}
+async function pdgFetch(force){const t=PDG.tab;const map={stats:'sj_admin_stats',msgs:'sj_admin_messages',camp:'sj_admin_campagne',amb:'sj_admin_sources',eco:'sj_admin_ecoles',ann:'sj_admin_annonce_get'};
+ if(PDG.d[t]&&!force&&t!=='msgs')return;try{PDG.d[t]=await pdgCall(map[t]);if(t==='msgs'&&PDG.d.stats)PDG.d.stats.messages_non_lus=0;if(PDG.on&&PDG.tab===t)render()}catch(e){toast(e.message||'Erreur','x');render()}}
+const num=n=>Number(n||0).toLocaleString('fr-FR');
+function viewPdg(){
+ if(!PDG.code)return `<div class="app"><main id="main"><div class="card" style="margin-top:12vh;text-align:center"><div style="font-size:2.6rem">🔐</div><h2 style="margin:6px 0">Espace PDG</h2><p class="muted">Réservé au PDG de Sunu Jàng.</p><input id="pdgC" class="input" type="password" autocomplete="current-password" placeholder="Code PDG" onkeydown="if(event.key==='Enter')pdgLogin()"><div class="spacer"></div><button class="btn block" id="pdgGo" onclick="pdgLogin()">Entrer</button><div class="spacer"></div><button class="btn ghost block" onclick="location.hash='';">Retour à l'appli</button></div></main></div>`;
+ const d=PDG.d[PDG.tab];const load=`<div class="card muted">Chargement…</div>`;let b='';
+ if(PDG.tab==='stats'){if(!d){setTimeout(pdgFetch,0);b=load}else{const mx=Math.max(1,...(d.par_jour||[]).map(x=>x.v));
+  b=`<div class="pgrid">${[['Visiteurs aujourd\'hui',d.aujourdhui],['Visiteurs (7 j)',d.semaine],['Nouveaux (7 j)',d.nouveaux_semaine],['Appli installée',d.installes],['Quiz (7 j)',d.quiz_semaine],['Élèves actifs (7 j)',d.joueurs_semaine],['Téléphones au total',d.appareils],['Quiz au total',d.quiz_total],['Inscrits campagne',d.campagne_inscrits],['Espaces école',d.espaces]].map(([l,v])=>`<div class="pst"><b>${num(v)}</b><span>${l}</span></div>`).join('')}</div>
+  <div class="card"><b>Visiteurs par jour (14 jours)</b><div class="pbars">${(d.par_jour||[]).map(x=>`<div title="${x.j} : ${x.v} visiteurs, ${x.q} quiz"><i style="height:${Math.round(100*x.v/mx)}%"></i><small>${x.v}</small><em>${new Date(x.j).getDate()}</em></div>`).join('')}</div></div>
+  <div class="card"><b>Classes (30 j)</b>${(d.niveaux||[]).map(x=>`<div class="prow"><span>${esc(x.n)}</span><b>${x.c}</b></div>`).join('')||'<p class="muted">—</p>'}</div>
+  <div class="card"><b>Matières des quiz (30 j)</b>${(d.matieres||[]).map(x=>`<div class="prow"><span>${esc(x.m)}</span><b>${x.c}</b></div>`).join('')||'<p class="muted">—</p>'}</div>
+  <div class="card"><b>D'où viennent les visiteurs (30 j)</b>${(d.sources||[]).map(x=>`<div class="prow"><span>${esc(x.s)}</span><b>${x.c}</b></div>`).join('')||'<p class="muted">—</p>'}</div>`}}
+ if(PDG.tab==='msgs'){if(!d){setTimeout(pdgFetch,0);b=load}else b=d.length?d.map(m=>`<div class="card"><div class="row"><b class="grow">${esc(m.prenom||'Anonyme')}${m.niveau?' · '+esc(m.niveau):''}</b><small class="muted">${new Date(m.at).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div>${m.contact?`<div class="muted" style="font-size:.88rem">📱 <a href="https://wa.me/${esc(m.contact.replace(/\D/g,'').replace(/^(7\d{8})$/,'221$1'))}" target="_blank" rel="noopener">${esc(m.contact)}</a></div>`:''}<p style="white-space:pre-wrap;margin:8px 0">${esc(m.texte)}</p>${m.reponse?`<div class="bubble them" style="max-width:100%"><b>Ta réponse :</b> ${esc(m.reponse)}</div>`:`<textarea class="input" id="rep${m.id}" rows="2" placeholder="Répondre…"></textarea><div class="spacer"></div><button class="btn small" onclick="pdgRep(${m.id})">Envoyer la réponse</button>`}</div>`).join(''):`<div class="card muted">Aucun message pour l'instant.</div>`}
+ if(PDG.tab==='camp'){if(!d){setTimeout(pdgFetch,0);b=load}else b=`<div class="card muted" style="font-size:.9rem">« Arrivés » = nouveaux téléphones venus par le lien. « Points » = ceux qui comptent (classe choisie + 1 quiz, sans doublon). Beaucoup d'arrivés sur <b>1 seul réseau</b> = à vérifier.</div>`+(d.length?d.map((c,i)=>`<div class="card row"><div class="av">${i+1}</div><div class="grow"><b>${esc(c.prenom)}</b> <span class="muted">?a=${esc(c.code)}</span><div style="font-size:.88rem">📱 <a href="https://wa.me/${esc(c.telephone)}" target="_blank" rel="noopener">+${esc(c.telephone)}</a></div><div class="muted" style="font-size:.85rem">${c.arrives} arrivés · ${c.reseaux} réseau(x)${c.arrives>=5&&c.reseaux<=1?' · ⚠️ à vérifier':''}</div></div><span class="badge">${c.points} pt${c.points>1?'s':''}</span></div>`).join(''):`<div class="card muted">Aucun inscrit.</div>`)}
+ if(PDG.tab==='amb'){if(!d){setTimeout(pdgFetch,0);b=load}else b=`<div class="card muted" style="font-size:.9rem">Depuis le début : téléphones arrivés par chaque lien (?a=…), et combien ont fait au moins un quiz.</div>`+(d.length?d.map(x=>`<div class="card row"><div class="grow"><b>${esc(x.code)}</b></div><span class="muted" style="margin-right:8px">${x.actifs} actifs</span><span class="badge">${x.eleves}</span></div>`).join(''):`<div class="card muted">Aucun élève venu par un lien pour l'instant.</div>`)}
+ if(PDG.tab==='eco'){if(!d){setTimeout(pdgFetch,0);b=load}else b=d.length?d.map(x=>`<div class="card row"><div style="font-size:1.4rem">🏫</div><div class="grow"><b>${esc(x.code_public||'—')}</b><div class="muted" style="font-size:.85rem">${x.classes} classe(s) · ${x.eleves} élève(s)${x.exemple?' · ex. '+esc(x.exemple):''}</div><div class="muted" style="font-size:.8rem">Dernière activité : ${x.maj?new Date(x.maj).toLocaleDateString('fr-FR'):'—'}</div></div></div>`).join(''):`<div class="card muted">Aucun espace école.</div>`}
+ if(PDG.tab==='ann'){if(!d){setTimeout(pdgFetch,0);b=load}else b=`<div class="card"><p class="muted" style="margin-top:0">Ce texte s'affiche en haut de l'accueil de tous les utilisateurs.</p><textarea id="annT" class="input" rows="4" maxlength="300" placeholder="Ex. : Campagne : plus que 2 jours pour gagner 15 000 F !">${esc(d.texte||'')}</textarea><label class="row" style="gap:8px;margin:10px 0"><input type="checkbox" id="annA" ${d.actif?'checked':''}> Afficher l'annonce</label><button class="btn block" onclick="pdgAnn()">Enregistrer</button></div>`}
+ return `<div class="app"><header class="top"><div class="who"><div class="hello" style="font-size:1.2rem">Espace PDG</div><div class="sub">Sunu Jàng · ${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</div></div><button class="iconbtn" onclick="PDG.d={};pdgFetch(true)" aria-label="Actualiser">⟳</button><button class="iconbtn" onclick="pdgOut()" aria-label="Quitter">${I('logout')}</button></header>
+ <div class="ptabs">${PDG_TABS.map(([id,e,l])=>`<button class="${PDG.tab===id?'on':''}" onclick="pdgTab('${id}')"><span>${e}</span>${l}${id==='msgs'&&PDG.d.stats&&PDG.d.stats.messages_non_lus?`<i>${PDG.d.stats.messages_non_lus}</i>`:''}</button>`).join('')}</div><main id="main">${b}</main></div>`}
+async function pdgRep(id){const t=($('#rep'+id)||{}).value||'';if(t.trim().length<1)return;try{await pdgCall('sj_admin_repondre',{p_id:id,p_reponse:t});toast('Réponse envoyée');PDG.d.msgs=null;pdgFetch(true)}catch(e){toast(e.message,'x')}}
+async function pdgAnn(){try{await pdgCall('sj_admin_annonce',{p_texte:$('#annT').value,p_actif:$('#annA').checked});toast('Annonce enregistrée');PDG.d.ann=null;ANN=null;annLoad()}catch(e){toast(e.message,'x')}}
+pdgCheck();
 // ================= CAMPAGNE AMBASSADEURS (14-20 déc. 2026) =================
 const CAMP={debut:new Date('2026-12-14T00:00:00Z'),fin:new Date('2026-12-21T00:00:00Z'),prix:'15\u00a0000\u00a0F'};
 function campOn(){return Date.now()<CAMP.fin.getTime()}
@@ -1171,8 +1226,10 @@ function stHome(){
  return `<section class="hero">${WAX()}<div class="row" style="align-items:flex-start"><div class="grow"><h2>Objectif du jour : ${st.goal} activités</h2><p>${st.today>=st.goal?'Bravo, objectif atteint ! Continue sur ta lancée.':'Encore '+(st.goal-st.today)+' pour garder ta série.'}</p></div><div class="ring" style="--p:${pct}"><span>${st.today}/${st.goal}</span></div></div>
  <div class="stats"><div class="stat"><b>${st.streak} j</b><span>Série</span></div><div class="stat"><b>${st.points}</b><span>Points</span></div><div class="stat"><b>${Object.keys(st.done).length}</b><span>Leçons lues</span></div></div>
  <button class="btn" onclick="startQuiz('${cy}','__defi',3)">${I('flame',20)}Défi du jour · 3 questions</button></section>
+ ${annCard()}
  ${campCard()}
  ${installCard()}
+ ${msgCard()}
  ${cs?`<div class="sec-title">Reprendre</div><button class="card row" style="width:100%;text-align:left" onclick="openV('lesson',{cy:'${cy}',s:'${cs}',i:${ci}})">${mono(cs)}<div class="grow"><div class="t" style="font-weight:700">${chTitle(CHAPTERS[chKey(cy,cs)][ci])}</div><div class="muted">${cs} · ${LESSONS[cont].dur} min de lecture</div><div class="bar"><i style="width:${st.done[cont]?100:35}%"></i></div></div>${I('chev',18)}</button>`:''}
  ${dv.length?`<div class="sec-title">Mes devoirs <small>${esc((S.data.classes.find(c=>c.id===st.classe)||{}).nom||'')}</small></div><div class="list">${dv.slice(0,3).map(d=>`<div class="item">${mono(d.matiere,40)}<div class="grow"><div class="t">${esc(d.titre)}</div><div class="muted">Pour le ${dLabel(d.limite)}</div></div></div>`).join('')}</div>`:
   `<div class="sec-title">Ma classe</div><div class="card"><b>Relie ton compte à ta classe</b> <span class="badge">facultatif</span><p class="muted">Seulement si ton enseignant utilise Sunu Jàng et t'a donné un code. Sinon, ignore : toutes les leçons et les quiz marchent sans code.</p><div class="spacer"></div><button class="btn small ghost" onclick="sheetJoin()">Entrer un code</button></div>`}
@@ -1200,7 +1257,7 @@ VIEWS.subject=v=>{
  return backbar(v.s,isAr(v.s)?AR_SUBJ[v.s][0]+' · '+AR_SUBJ[v.s][1]:S.student.niveau+' · '+CYCLE_NAME[cy])+`<div class="card row" style="background:var(--baobab);color:#fff;border:0">${mono(v.s)}<div class="grow"><b>Teste-toi en ${esc(v.s)}</b><div style="opacity:.85;font-size:.9rem">Quiz de 5 questions corrigées</div></div><button class="btn small mango" onclick="startQuiz('${cy}','${esc(v.s)}',5)">Go</button></div>
  <div class="sec-title">Chapitres</div><div class="list">${ch.map((c,i)=>{const k=chKey(cy,v.s)+'|'+i;const has=!!LESSONS[k];return `<button class="item" onclick="openV('lesson',{cy:'${cy}',s:'${esc(v.s)}',i:${i}})"><div class="av" style="${S.student.done[k]?'background:var(--ok);color:#fff':''}">${S.student.done[k]?I('check',18):i+1}</div><div class="grow"><div class="t">${chTitle(c)}</div><div class="muted">${has?LESSONS[k].dur+' min · leçon + exemples':'Résumé à venir'}</div></div>${I('chev',18)}</button>`}).join('')}</div>`;
 };
-VIEWS.campagne=viewCamp;
+VIEWS.campagne=viewCamp;VIEWS.msgs=viewMsgs;
 VIEWS.lesson=v=>{
  const k=chKey(v.cy,v.s)+'|'+v.i;const L=LESSONS[k];const title=(CHAPTERS[chKey(v.cy,v.s)]||[])[v.i];if(!title)return backbar(v.s,'')+`<div class="card"><p>Ce chapitre n'existe pas pour ta classe ou ta série.</p></div>`;
  const body=L?splitDisplays(L.html):`<p>Le contenu complet de ce chapitre est en cours de rédaction par l'équipe pédagogique.</p><div class="box">En attendant, entraîne-toi avec le quiz de ${esc(v.s)} : il couvre les notions principales de ton niveau.</div>`;
