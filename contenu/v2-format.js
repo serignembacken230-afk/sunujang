@@ -3,7 +3,7 @@
 (function(){
 const ar=s=>String(s).replace(/"/g,'&quot;');
 const F={
- ess:a=>`<div class="ess"><b>L'essentiel en 30 secondes</b><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`,
+ ess:(a,lab)=>`<div class="ess"><b>${lab||"L'essentiel en 30 secondes"}</b><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`,
  p:t=>`<p>${t}</p>`,
  h:t=>`<h4>${t}</h4>`,
  st:a=>`<div class="steps">${a.map(([h,t])=>`<div><b class="h">${h}</b>${t||''}</div>`).join('')}</div>`,
