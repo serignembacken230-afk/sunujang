@@ -394,6 +394,10 @@ textarea.input{padding:12px 14px;min-height:96px;resize:vertical}
 #printFiche section{break-inside:avoid-page}#printFiche .ess,#printFiche .def,#printFiche .meth,#printFiche .warn,#printFiche .box,#printFiche .info{border:1px solid #bbb;border-radius:8px;padding:6px 10px;margin:6px 0}
 #printFiche .ess{background:#eef7f1}#printFiche .pf-head{font-size:9pt;color:#555;border-bottom:1px solid #ccc;padding-bottom:4px}#printFiche .pf-foot{margin-top:16px;font-size:8pt;color:#777;text-align:center}
 #printFiche .katex-mathml{display:none}#printFiche ol,#printFiche ul{padding-left:22px;margin:4px 0}}
+
+.qts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
+.qt{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:84px}
+.qt i{font-style:normal;font-size:1.4rem}.qt b{font-size:.95rem}.qt span{font-size:.8rem;color:var(--ink-3)}.qt em{font-style:normal;color:#fff;background:var(--bissap);border-radius:99px;padding:1px 8px;font-weight:700}
 </style>
 </head>
 <body>
@@ -1221,6 +1225,13 @@ const BADGES=[[3,'🥉','Bronze'],[7,'🥈','Argent'],[14,'🥇','Or'],[30,'🏆
 const REGIONS=['Dakar','Diourbel','Fatick','Kaffrine','Kaolack','Kédougou','Kolda','Louga','Matam','Saint-Louis','Sédhiou','Tambacounda','Thiès','Ziguinchor'];
 let ECR=null,_ecL=null;async function ecLoad(r){r=r||null;if(_ecL===r)return;_ecL=r;try{const d=await api('sj_ecoles_classement',{p_region:r});ECR={r,d:d||[]};_ecL=null;if((S.view&&S.view.name==='ecoles')||document.querySelector('.ec-home'))render()}catch(e){setTimeout(()=>{_ecL=null},30000)}}
 function ecMine(l){const st=S.student;if(!st.ecole)return -1;const n=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');return (l||[]).findIndex(x=>n(x.ecole)===n(st.ecole)&&x.region===st.region)}
+function quickTiles(){const st=S.student;const t=[];const n=msgNew();
+ if(S.live!==false){let ec='Inscris-la';if(st.ecole){if(!ECR||ECR.r!==st.region)ecLoad(st.region);const i=ECR&&ECR.r===st.region?ecMine(ECR.d):-1;ec=i>=0?(i+1)+(i?'e':'re')+' à '+st.region:'Pas encore classée'}
+  t.push(`<button class="qt ec-home" onclick="${st.ecole?`openV('ecoles',{r:'${esc(st.region)}'})`:'sheetEcole()'}"><i>🏫</i><b>Mon école</b><span>${esc(ec)}</span></button>`)}
+ if(installCard())t.push(`<button class="qt" onclick="doInstall()"><i>📲</i><b>Installer</b><span>l'appli</span></button>`);
+ if(pushCard())t.push(`<button class="qt" onclick="pushOn()"><i>🔔</i><b>Rappels</b><span>Activer</span></button>`);
+ t.push(`<button class="qt" onclick="openV('msgs')"><i>💬</i><b>Écrire au PDG</b><span>${n?'<em>'+n+' réponse'+(n>1?'s':'')+'</em>':'Une question ?'}</span></button>`);
+ return `<div class="qts">${t.join('')}</div>`}
 function ecoleCard(){const st=S.student;if(S.live===false)return '';if(!st.ecole)return `<button class="card row ec-home" style="width:100%;text-align:left" onclick="sheetEcole()"><div style="font-size:1.7rem">🏫</div><div class="grow"><b>Défi des écoles</b><div class="muted" style="font-size:.9rem">Fais gagner ton école dans ta région ! Indique ton école.</div></div>${I('chev',18)}</button>`;
  if(!ECR||ECR.r!==st.region)ecLoad(st.region);const i=ECR&&ECR.r===st.region?ecMine(ECR.d):-1;return `<button class="card row ec-home" style="width:100%;text-align:left" onclick="openV('ecoles',{r:'${esc(st.region)}'})"><div style="font-size:1.7rem">🏫</div><div class="grow"><b>${esc(st.ecole)}</b><div class="muted" style="font-size:.9rem">${i>=0?`<b style="color:var(--baobab)">${i+1}${i?'e':'re'}</b> école de ${esc(st.region)} cette semaine`:`Pas encore classée à ${esc(st.region)} : fais des quiz !`}</div></div>${I('chev',18)}</button>`}
 async function ecList(){const r=$('#ecR').value;const dl=$('#ecL');if(!r||!dl)return;try{const l=await api('sj_ecoles_liste',{p_region:r});dl.innerHTML=(l||[]).map(x=>`<option value="${esc(x)}">`).join('')}catch(e){}}
@@ -1234,6 +1245,7 @@ function viewEcoles(v){const st=S.student;const r=v.r||null;if(!ECR||ECR.r!==r){
 function actDone(){dayTick();const st=S.student;st.today++;if(st.today===st.goal){st.streak++;st.best=Math.max(st.best||0,st.streak);setTimeout(()=>streakWin(st.streak),900)}}
 function streakWin(n){const b=BADGES.find(x=>x[0]===n);sheet(`<div style="text-align:center"><div class="stk-big">${b?b[1]:'🔥'}</div><h3>${b?'Badge '+b[2]+' débloqué !':'Série : '+n+' jour'+(n>1?'s':'')+' !'}</h3><p class="muted">${b?n+' jours de suite sans lâcher. Bravo !':'Objectif du jour atteint. Reviens demain pour garder ta flamme 🔥'}</p>${stkBadges()}<div class="spacer"></div><button class="btn block" onclick="closeSheet()">Super !</button></div>`)}
 function stkBadges(){const st=S.student;const best=Math.max(st.best||0,st.streak||0);return `<div class="stk-bdg">${BADGES.map(([n,e,l])=>`<div class="${best>=n?'on':''}"><i>${e}</i><b>${n} j</b><span>${l}</span></div>`).join('')}</div>`}
+function sheetSerie(){const st=S.student;const n=st.streak||0;const nx=BADGES.find(b=>b[0]>Math.max(st.best||0,n));sheet(`<div style="text-align:center"><div class="stk-big">🔥</div><h3>${n?n+' jour'+(n>1?'s':'')+' de suite':'Lance ta série !'}</h3><p class="muted">Fais ${st.goal} activités par jour (leçons ou quiz) pour garder ta flamme.${nx?' Prochain badge à '+nx[0]+' jours '+nx[1]:''}</p>${stkBadges()}<div class="spacer"></div><button class="btn block" onclick="closeSheet()">OK</button></div>`)}
 function stkCard(){const st=S.student;const n=st.streak||0;const nx=BADGES.find(b=>b[0]>Math.max(st.best||0,n));return `<div class="card stk"><div class="row"><div class="stk-fl${n?'':' off'}">🔥</div><div class="grow"><b>${n?n+' jour'+(n>1?'s':'')+' de suite':'Lance ta série !'}</b><div class="muted" style="font-size:.88rem">${st.today>=st.goal?'Série gardée pour aujourd\'hui ✅':'Fais '+(st.goal-st.today)+' activité'+(st.goal-st.today>1?'s':'')+' aujourd\'hui pour '+(n?'la garder':'commencer')}${nx?' · prochain badge à '+nx[0]+' j '+nx[1]:''}</div></div></div>${stkBadges()}</div>`}
 function stCycle(){return levelOf(S.student.niveau).cycle}
 
@@ -1397,16 +1409,12 @@ function stHome(){
  const subs=subjectsFor(cy,st.fil);const cont=(st.fil==='fa'?'ar|Hadith|0':(Object.keys(LESSONS).find(k=>{const q=k.split('|');return (q[0]===st.niveau||q[0]===st.niveau+'-L')&&q[0]+'|'+q[1]===chKey(cy,q[1])&&!st.done[k]})||Object.keys(LESSONS).find(k=>k.startsWith(cy+'|'))))||'';const [,cs,ci]=cont.split('|');
  const mates=st.classe?S.data.eleves.filter(e=>e.classe===st.classe).sort((a,b)=>b.points-a.points).slice(0,3):[];
  return `<section class="hero">${WAX()}<div class="row" style="align-items:flex-start"><div class="grow"><h2>Objectif du jour : ${st.goal} activités</h2><p>${st.today>=st.goal?'Bravo, objectif atteint ! Continue sur ta lancée.':'Encore '+(st.goal-st.today)+' pour garder ta série.'}</p></div><div class="ring" style="--p:${pct}"><span>${st.today}/${st.goal}</span></div></div>
- <div class="stats"><div class="stat"><b>${st.streak} j</b><span>Série</span></div><div class="stat"><b>${st.points}</b><span>Points</span></div><div class="stat"><b>${Object.keys(st.done).length}</b><span>Leçons lues</span></div></div>
+ <div class="stats"><button class="stat" style="border:0;color:inherit;font:inherit;text-align:left;cursor:pointer" onclick="sheetSerie()"><b>🔥 ${st.streak} j</b><span>Série</span></button><div class="stat"><b>${st.points}</b><span>Points</span></div><div class="stat"><b>${Object.keys(st.done).length}</b><span>Leçons lues</span></div></div>
  <button class="btn" onclick="startQuiz('${cy}','__defi',3)">${I('flame',20)}Défi du jour · 3 questions</button></section>
- ${stkCard()}
- ${ecoleCard()}
  ${annCard()}
  ${invCard()}
  ${campCard()}
- ${installCard()}
- ${pushCard()}
- ${msgCard()}
+ ${quickTiles()}
  ${cs?`<div class="sec-title">Reprendre</div><button class="card row" style="width:100%;text-align:left" onclick="openV('lesson',{cy:'${cy}',s:'${cs}',i:${ci}})">${mono(cs)}<div class="grow"><div class="t" style="font-weight:700">${chTitle(CHAPTERS[chKey(cy,cs)][ci])}</div><div class="muted">${cs} · ${LESSONS[cont].dur} min de lecture</div><div class="bar"><i style="width:${st.done[cont]?100:35}%"></i></div></div>${I('chev',18)}</button>`:''}
  ${dv.length?`<div class="sec-title">Mes devoirs <small>${esc((S.data.classes.find(c=>c.id===st.classe)||{}).nom||'')}</small></div><div class="list">${dv.slice(0,3).map(d=>`<div class="item">${mono(d.matiere,40)}<div class="grow"><div class="t">${esc(d.titre)}</div><div class="muted">Pour le ${dLabel(d.limite)}</div></div></div>`).join('')}</div>`:
   `<div class="sec-title">Ma classe</div><div class="card"><b>Relie ton compte à ta classe</b> <span class="badge">facultatif</span><p class="muted">Seulement si ton enseignant utilise Sunu Jàng et t'a donné un code. Sinon, ignore : toutes les leçons et les quiz marchent sans code.</p><div class="spacer"></div><button class="btn small ghost" onclick="sheetJoin()">Entrer un code</button></div>`}
