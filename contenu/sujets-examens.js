@@ -2,7 +2,7 @@
    Sujets d'entraînement rédigés sur le modèle des épreuves officielles (ce ne sont pas des annales officielles). */
 (function(){
 const R=String.raw;
-const S={CFEE:{},BFEM:{},BAC:{}};
+const S={CFEE:{},BFEM:{},BAC:{},COMPO:{}};
 const add=(ex,mat,o)=>{(S[ex][mat]=S[ex][mat]||[]).push(o)};
 
 /* ============================ CFEE ============================ */
@@ -190,6 +190,49 @@ c:`<h4>I. Compréhension</h4><ol><li>Le quartier est comparé à <b>un grand vil
 <li>a) Procédé de mise en relief : le <b>déplacement en tête de phrase</b> du complément « Avec l'hivernage », détaché par une virgule. b) Autre procédé (présentatif) : <b>C'est avec l'hivernage que les nuits devenaient infernales.</b></li>
 <li>Analyse logique : 3 propositions. <b>« Dès les premières pluies, le quartier pouvait se transformer en un grand marécage »</b> : indépendante ; <b>« et les eaux pénétraient jusque dans les chambres »</b> : indépendante coordonnée (par « et ») ; <b>« des mares se formaient partout »</b> : indépendante juxtaposée.</li>
 <li>Passé simple : <b>Des crapauds bercèrent le sommeil des personnes.</b> Conditionnel présent : <b>Des crapauds berceraient le sommeil des personnes.</b></li></ol>`});
+
+top('BFEM','Français',{t:"BFEM 2025 · Texte suivi de questions (officiel, 2e groupe)",duree:"2 h",img:['sujets/bfem-2025-francais-2g.jpg'],e:'',
+c:`<h4>I. Compréhension</h4><ol><li>Portrait physique (deux éléments) : sa petite taille (« petite personne »), sa maigreur, son visage noir et creusé, son nez pointu, ses minces yeux luisants, ses cheveux touffus sans un fil blanc.</li><li>Son âge réel : <b>cinquante ans</b> (il en paraît à peine trente-huit).</li><li>À son arrivée à Paris, Saccard était <b>pauvre</b> : il avait les poches vides, il était affamé et portait un pantalon graisseux.</li></ol>
+<h4>II. Vocabulaire</h4><ol start="4"><li>Homonyme de « malle » : <b>mal</b> (ou <b>mâle</b>). Phrase : « J'ai <b>mal</b> à la tête. » / « Le coq est le <b>mâle</b> de la poule. »</li><li>« mordait » est employé au <b>sens figuré</b> : l'âge n'avait pas d'effet sur lui.</li><li>active ≠ <b>passive</b> (inactive, paresseuse) ; affamé ≠ <b>rassasié</b>.</li></ol>
+<h4>III. Grammaire</h4><ol start="7"><li><b>persistante</b> : adjectif qualificatif ; <b>son</b> : déterminant possessif ; <b>lorsque</b> : conjonction de subordination.</li>
+<li>Analyse logique : <b>« Il se rappelait son arrivée à Paris, le soir »</b> : proposition principale ; <b>« où il est tombé sur le pavé »</b> : proposition subordonnée relative, complément de l'antécédent « soir ».</li>
+<li>La phrase est à la forme <b>négative</b> (« ne… guère »).</li><li>« avait eu » : <b>plus-que-parfait</b> de l'<b>indicatif</b>.</li></ol>
+<h4>IV. Production écrite — conseils</h4><div class="meth"><b>Introduction</b> : présente la personne (nom, lien avec toi, ce qu'elle fait). <b>Développement</b> : portrait physique (2-3 traits) puis surtout portrait moral : ses ambitions, son travail, son courage, un exemple précis de réussite. <b>Conclusion</b> : pourquoi tu veux lui ressembler. Utilise des adjectifs variés, des comparaisons, et respecte les 15 lignes.</div>`});
+// remplace l'ancienne photo floue du BFEM 2025 (1er groupe) par une meilleure : même fichier
+/* ---------- COLLÈGE : devoirs et compositions (6e, 5e, 4e) ---------- */
+add('COMPO','Français',{t:"5e · Composition du 1er semestre (IEF Kanel, Matam)",duree:"2 h",officiel:true,img:['sujets/compo-5e-francais-kanel-p1.jpg','sujets/compo-5e-francais-kanel-p2.jpg'],e:'',
+c:`<h4>I. Compréhension</h4><ol><li>Titre possible : « Le conflit des générations » ou « Les temps ont changé ».</li><li>Le problème entre les générations : « nos enfants ne veulent plus nous suivre » ; « Ils refusent tout ce que nous leur donnons ».</li></ol>
+<h4>II. Vocabulaire</h4><ol start="3"><li><b>Fausses promesses</b> : promesses que l'on fait sans avoir l'intention de les tenir ; des mensonges. Synonyme de « travail » : <b>labeur</b> (le mot est dans le texte), besogne, ouvrage.</li><li>Antonyme de « froid » : <b>chaud</b>. Phrase : « Il fait très <b>chaud</b> à Matam en mai. »</li></ol>
+<h4>III. Grammaire</h4><ol start="5"><li><b>les temps</b> : groupe nominal, sujet de « ont changé ». <b>leur</b> (génie) : déterminant possessif, détermine « génie ». <b>leur</b> (donnons) : pronom personnel, COI de « donnons ». <b>malheureux</b> : adjectif qualificatif, attribut du sujet « ils ».</li>
+<li>Forme négative : <b>La vie, tôt ou tard, ne leur enseignera jamais la vérité.</b></li>
+<li>Voix passive : <b>Leur route sera découverte par eux.</b></li>
+<li>Infinitif : <b>combattre</b>.</li>
+<li>« On combattait de face » : présent : <b>on combat</b> ; futur simple : <b>on combattra</b> ; passé simple : <b>on combattit</b> ; passé composé : <b>on a combattu</b>.</li></ol>`});
+add('COMPO','Mathématiques',{t:"6e · Devoir de mathématiques (type composition)",duree:"1 h",e:`
+<h4>Exercice 1 — Géométrie (5 points)</h4><ol><li>Complète avec : parallèles, perpendiculaires, sécantes, alignés.<br>a) Deux droites … ont un seul point commun.<br>b) Trois points sont … s'ils sont sur une même droite.<br>c) Deux droites perpendiculaires à une même droite sont … entre elles.</li><li>Vrai ou faux : « Deux droites sécantes sont toujours perpendiculaires. »</li></ol>
+<h4>Exercice 2 — Nombres (5 points)</h4><ol><li>Complète avec multiple, diviseur ou divisible : 24 est un … de 8 ; 5 est un … de 35 ; 450 est … par 10.</li><li>Parmi 315 ; 248 ; 1 260 ; 77 ; 405, cite ceux qui sont divisibles par 2, par 3, par 5.</li></ol>
+<h4>Exercice 3 — Décimaux (4 points)</h4><ol><li>Range dans l'ordre croissant : 3,7 ; 3,07 ; 3,17 ; 3,701.</li><li>Calcule : 12,5 × 100 ; 47,3 ÷ 10 ; 8,25 + 1,9.</li></ol>
+<h4>Problème (6 points)</h4><p>Au marché de Kaolack, Fatou achète 2,5 kg de poisson à 1 800 F le kg et 3 kg d'oignons à 450 F le kg. Elle paie avec un billet de 10 000 F.</p><ol><li>Combien paie-t-elle le poisson ? les oignons ?</li><li>Quelle somme lui rend-on ?</li><li>Le vendeur fait une remise de 10 % sur le poisson. Combien Fatou économise-t-elle ?</li></ol>`,
+c:`<h4>Exercice 1</h4><ol><li>a) <b>sécantes</b> ; b) <b>alignés</b> ; c) <b>parallèles</b>.</li><li><b>Faux</b> : des droites sécantes peuvent se couper sans former d'angle droit.</li></ol>
+<h4>Exercice 2</h4><ol><li>24 est un <b>multiple</b> de 8 ; 5 est un <b>diviseur</b> de 35 ; 450 est <b>divisible</b> par 10.</li><li>Par 2 : 248 ; 1 260. Par 3 : 315 (3+1+5=9) ; 1 260 (9) ; 405 (9). Par 5 : 315 ; 1 260 ; 405.</li></ol>
+<h4>Exercice 3</h4><ol><li>3,07 &lt; 3,17 &lt; 3,7 &lt; 3,701.</li><li>12,5 × 100 = <b>1 250</b> ; 47,3 ÷ 10 = <b>4,73</b> ; 8,25 + 1,9 = <b>10,15</b>.</li></ol>
+<h4>Problème</h4><ol><li>Poisson : 2,5 × 1 800 = <b>4 500 F</b>. Oignons : 3 × 450 = <b>1 350 F</b>.</li><li>Total : 5 850 F ; monnaie : 10 000 − 5 850 = <b>4 150 F</b>.</li><li>10 % de 4 500 = <b>450 F</b> économisés.</li></ol>`});
+add('COMPO','Mathématiques',{t:"5e · Devoir de mathématiques (type composition)",duree:"1 h 30",e:R`
+<h4>Exercice 1 — Relatifs (4 points)</h4><p>Calcule : \(A=(-7)+(+12)\) ; \(B=(-5)-(+8)\) ; \(C=(-3)\times(+4)\) ; \(D=(-20)\div(-5)\).</p>
+<h4>Exercice 2 — Fractions (5 points)</h4><ol><li>Calcule et simplifie : \(\dfrac{3}{8}+\dfrac{5}{8}\) ; \(\dfrac{2}{3}+\dfrac{1}{6}\) ; \(\dfrac{4}{5}\times\dfrac{15}{8}\).</li><li>Les \(\dfrac{3}{5}\) des 40 élèves d'une classe sont des filles. Combien y a-t-il de garçons ?</li></ol>
+<h4>Exercice 3 — Géométrie (5 points)</h4><p>ABC est un triangle tel que \(\widehat{A}=48^\circ\) et \(\widehat{B}=67^\circ\).</p><ol><li>Calcule \(\widehat{C}\).</li><li>Quelle est la nature du triangle ABC ? Justifie.</li></ol>
+<h4>Exercice 4 — Équation (6 points)</h4><ol><li>Résous : \(x+15=42\) ; \(4x=36\) ; \(3x-7=14\).</li><li>Moussa a 3 fois l'âge de son petit frère. À eux deux, ils ont 48 ans. Trouve l'âge de chacun.</li></ol>`,
+c:R`<h4>Exercice 1</h4><p>\(A=+5\) ; \(B=-13\) ; \(C=-12\) ; \(D=+4\).</p>
+<h4>Exercice 2</h4><ol><li>\(\dfrac{8}{8}=1\) ; \(\dfrac{4}{6}+\dfrac{1}{6}=\dfrac{5}{6}\) ; \(\dfrac{60}{40}=\dfrac{3}{2}\).</li><li>Filles : \(40\times\dfrac35=24\) ; garçons : \(40-24=\mathbf{16}\).</li></ol>
+<h4>Exercice 3</h4><ol><li>\(\widehat C=180-(48+67)=\mathbf{65^\circ}\).</li><li>Les trois angles sont différents : ABC est un <b>triangle quelconque</b> (ni isocèle, ni rectangle, ni équilatéral). Tous ses angles sont aigus.</li></ol>
+<h4>Exercice 4</h4><ol><li>\(x=27\) ; \(x=9\) ; \(3x=21\Rightarrow x=7\).</li><li>Soit \(x\) l'âge du petit frère : \(x+3x=48\Rightarrow 4x=48\Rightarrow x=12\). Le petit frère a <b>12 ans</b>, Moussa <b>36 ans</b>.</li></ol>`});
+add('COMPO','Mathématiques',{t:"4e · Devoir de mathématiques (type composition)",duree:"2 h",e:R`
+<h4>Exercice 1 — Puissances et calcul littéral (6 points)</h4><ol><li>Écris sous forme d'une puissance : \(2^3\times2^4\) ; \(\dfrac{5^7}{5^3}\) ; \((10^2)^3\).</li><li>Développe et réduis : \(A=3(2x-5)-4(x-1)\) ; \(B=(x+2)(x-3)\).</li><li>Factorise : \(C=6x+9\) ; \(D=x^2-5x\).</li></ol>
+<h4>Exercice 2 — Pythagore (7 points)</h4><p>ABC est un triangle rectangle en A tel que AB = 9 cm et AC = 12 cm.</p><ol><li>Calcule BC.</li><li>Calcule \(\cos\widehat{ABC}\).</li><li>Le triangle DEF a pour côtés DE = 7 cm, EF = 24 cm, DF = 25 cm. Est-il rectangle ? Justifie.</li></ol>
+<h4>Exercice 3 — Problème (7 points)</h4><p>Une boutique de Thiès vend un téléphone à 85 000 F. Pendant les soldes, le prix baisse de 20 %.</p><ol><li>Calcule le prix soldé.</li><li>Awa a économisé 4 500 F par mois pendant 14 mois. Peut-elle acheter le téléphone soldé ? Combien lui reste-t-il ou lui manque-t-il ?</li></ol>`,
+c:R`<h4>Exercice 1</h4><ol><li>\(2^7\) ; \(5^4\) ; \(10^6\).</li><li>\(A=6x-15-4x+4=\mathbf{2x-11}\) ; \(B=x^2-3x+2x-6=\mathbf{x^2-x-6}\).</li><li>\(C=3(2x+3)\) ; \(D=x(x-5)\).</li></ol>
+<h4>Exercice 2</h4><ol><li>\(BC^2=9^2+12^2=81+144=225\), donc \(BC=\mathbf{15\ cm}\).</li><li>\(\cos\widehat{ABC}=\dfrac{AB}{BC}=\dfrac{9}{15}=\mathbf{0{,}6}\).</li><li>\(DF^2=625\) et \(DE^2+EF^2=49+576=625\) : égalité, donc d'après la réciproque de Pythagore, DEF est <b>rectangle en E</b>.</li></ol>
+<h4>Exercice 3</h4><ol><li>Remise : \(85\,000\times0{,}20=17\,000\) F ; prix soldé : <b>68 000 F</b>.</li><li>Économies : \(4\,500\times14=63\,000\) F &lt; 68 000 F : elle ne peut pas encore ; il lui <b>manque 5 000 F</b>.</li></ol>`});
 
 window.SJ_SUJETS=S;
 })();
