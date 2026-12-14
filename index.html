@@ -685,7 +685,8 @@ const EXAMS={
  CFEE:{name:'CFEE',full:'Certificat de fin d\'études élémentaires',subjects:['Français','Mathématiques','Sciences (IST)','Histoire','Géographie']},
  BFEM:{name:'BFEM',full:'Brevet de fin d\'études moyennes',subjects:['Français','Mathématiques','SVT','Sciences physiques','Histoire-Géo','Anglais']},
  BAC:{name:'BAC',full:'Baccalauréat (séries L, S, G)',subjects:['Philosophie','Mathématiques','SVT','Sciences physiques','Français','Histoire-Géo','Anglais']},
- COMPO:{name:'Collège',full:'Devoirs et compositions (6e, 5e, 4e)',subjects:['Mathématiques','Français','Anglais','Histoire-Géo','SVT']}};
+ COMPO:{name:'Collège',full:'Devoirs et compositions (6e, 5e, 4e)',subjects:['Mathématiques','Français','Anglais','Histoire-Géo','SVT']},
+ SERIES:{name:'Lycée',full:'Séries d\'exercices corrigés (2nde, 1ère)',subjects:['Sciences physiques','Mathématiques']}};
 
 // ---------- filière franco-arabe ----------
 // [nom FR, nom arabe, glyphe, couleur]
@@ -1524,12 +1525,12 @@ function answer(i){const v=S.view;v.picked=i;const q=v.qs[v.i];q.ok=i===q.a;if(q
 function nextQ(){const v=S.view;v.i++;v.picked=null;if(v.i>=v.qs.length){logQuiz(v.label,v.score,v.qs.length);S.student.points+=v.score*10;actDone();S.data.resultats.push({matiere:v.label,score:v.score,total:v.qs.length,pct:Math.round(v.score/v.qs.length*100),date:new Date().toLocaleDateString('fr-FR')});if(S.user.eleve){const e=S.data.eleves.find(x=>x.id===S.user.eleve);e&&(e.points+=v.score*10)}save()}render();scrollTo(0,0)}
 function stExams(){
  const lvl=levelOf(S.student.niveau);const prem=S.student.premium;
- const first=lvl.exam||(['6e','5e','4e'].includes(S.student.niveau)?'COMPO':null);const order=first?[first,...Object.keys(EXAMS).filter(x=>x!==first)]:Object.keys(EXAMS);
+ const first=lvl.exam||(['6e','5e','4e'].includes(S.student.niveau)?'COMPO':['2nde','1ère'].includes(S.student.niveau)?'SERIES':null);const order=first?[first,...Object.keys(EXAMS).filter(x=>x!==first)]:Object.keys(EXAMS);
  return `<div class="sec-title" style="margin-top:6px">Examens <small>Annales et sujets corrigés</small></div>
  ${payState()}${!prem?`<div class="card" style="background:var(--bissap);color:#fff;border:0"><div class="row"><div class="grow"><b style="font-family:var(--display);font-size:1.2rem">Pack Examens</b><p style="opacity:.9;font-size:.92rem;margin-top:4px">Sujets officiels et sujets types du CFEE, BFEM et Bac, devoirs du collège (6e–4e), tous corrigés, avec chrono.</p></div>${I('lock',30)}</div><div class="spacer"></div><div class="btns"><button class="btn mango small" onclick="sheetUnlock()">J'ai un code</button><button class="btn small" style="background:rgba(255,255,255,.15)" onclick="sheetBuy()">Acheter · 2 000 F</button></div></div>`:
   `<div class="card row" style="background:var(--baobab-soft);border-color:#BFDCCD">${I('check')}<div class="grow"><b>Pack Examens activé</b><div class="muted">Tous les sujets sont débloqués.</div></div></div>`}
  ${examCount(lvl.exam)}
- ${order.map(x=>{const E=EXAMS[x],SJ=(window.SJ_SUJETS||{})[x]||{};const mats=Object.keys(SJ);return `<div class="sec-title">${E.name} <small>${E.full}</small></div><div class="list">${mats.map(m=>SJ[m].map((sj,i)=>{const free=x!=='COMPO'&&m==='Mathématiques'&&i===0;const ok=prem||free;return `<button class="item" onclick="${ok?`openV('sujet',{x:'${x}',m:'${esc(m)}',i:${i}})`:`sheetBuy()`}">${mono(m)}<div class="grow"><div class="t">${sj.officiel?'📄 ':''}${esc(m)} · ${esc(sj.t)}</div><div class="muted">${esc(sj.duree)} · sujet + corrigé détaillé${free&&!prem?' · <b style="color:var(--baobab)">gratuit</b>':''}</div></div>${ok?I('chev',18):`<span class="badge lock">${I('lock',14)}</span>`}</button>`}).join('')).join('')}</div>`}).join('')}
+ ${order.map(x=>{const E=EXAMS[x],SJ=(window.SJ_SUJETS||{})[x]||{};const mats=Object.keys(SJ);return `<div class="sec-title">${E.name} <small>${E.full}</small></div><div class="list">${mats.map(m=>SJ[m].map((sj,i)=>{const free=!['COMPO','SERIES'].includes(x)&&m==='Mathématiques'&&i===0;const ok=prem||free;return `<button class="item" onclick="${ok?`openV('sujet',{x:'${x}',m:'${esc(m)}',i:${i}})`:`sheetBuy()`}">${mono(m)}<div class="grow"><div class="t">${sj.officiel?'📄 ':''}${esc(m)} · ${esc(sj.t)}</div><div class="muted">${esc(sj.duree)} · sujet + corrigé détaillé${free&&!prem?' · <b style="color:var(--baobab)">gratuit</b>':''}</div></div>${ok?I('chev',18):`<span class="badge lock">${I('lock',14)}</span>`}</button>`}).join('')).join('')}</div>`}).join('')}
  <p class="muted" style="font-size:.85rem;margin-top:12px">📄 = sujet officiel d'une session passée, avec notre corrigé. Les autres sont des sujets d'entraînement sur le modèle officiel. De nouveaux sujets sont ajoutés régulièrement.</p>`;
 }
 const EXAM_DATES={CFEE:['2027-06-16','CFEE'],BAC:['2027-06-29','Bac général'],BFEM:['2027-07-13','BFEM']};
