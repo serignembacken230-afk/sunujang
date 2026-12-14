@@ -359,6 +359,28 @@ textarea.input{padding:12px 14px;min-height:96px;resize:vertical}
 .tabs2{display:flex;gap:6px;margin:4px 0 14px}
 .tabs2 button{flex:1;min-height:44px;border-radius:12px;font-weight:700;border:1.5px solid var(--line);background:var(--card)}
 .tabs2 button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.sgn-hero{margin:-4px -4px 6px;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--baobab),#1d8a63);color:#fff;position:relative;overflow:hidden}
+.sgn-hero:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1)}
+.sgn-hero h2{margin:8px 0 2px;font-size:1.5rem;color:#fff}.sgn-hero p{margin:0;opacity:.9;font-size:.92rem}
+.sgn-badge{display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 10px;font-size:.78rem;font-weight:700}
+.sgn-step{display:flex;align-items:center;gap:10px;margin:20px 0 10px}.sgn-step label{font-weight:800;font-size:1.05rem;margin:0}
+.sgn-n{width:28px;height:28px;border-radius:50%;background:var(--baobab);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none}
+.sgn-ok{margin-left:auto;background:var(--baobab-soft);color:var(--baobab);font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:99px}
+.sgn-in{min-height:54px;font-size:1.05rem;border-radius:16px}
+.sgn-cy{border-radius:16px;padding:10px;margin-bottom:8px;background:var(--bg,#f6f6f3)}
+.sgn-elem{background:#FFF6E5}.sgn-moyen{background:#EAF2FF}.sgn-lycee{background:#EEF7F1}
+.sgn-cyh{font-size:.8rem;font-weight:800;color:var(--ink-2);margin:0 2px 8px;text-transform:uppercase;letter-spacing:.04em}
+.sgn-lv{display:flex;flex-wrap:wrap;gap:6px}
+.sgn-lv button{flex:1 0 calc(25% - 6px);min-height:44px;border-radius:12px;background:#fff;border:0;box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:800;font-size:1rem;transition:transform .12s}
+.sgn-lv button:active{transform:scale(.95)}
+.sgn-lv button.on{background:var(--baobab);color:#fff;box-shadow:0 4px 12px rgba(16,94,72,.35)}
+.track button{position:relative;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.track button.on:after{content:"✓";position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--baobab);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.trk-ic{display:block;font-style:normal;font-size:1.5rem;margin-bottom:4px}
+.sgn-cc{margin-top:16px;border:1.5px dashed var(--line);border-radius:14px;padding:10px 12px}
+.sgn-cc summary{cursor:pointer;font-weight:600;color:var(--ink-2);font-size:.92rem}
+.sgn-go{min-height:56px;font-size:1.1rem;border-radius:18px;background:linear-gradient(135deg,var(--baobab),#1d8a63);box-shadow:0 8px 20px rgba(16,94,72,.3)}
 </style>
 </head>
 <body>
@@ -1050,7 +1072,7 @@ function viewWelcome(){
 }
 function pickRole(r){S.role=r;S.user=null;save();render()}
 function setLang(l){S.lang=l;save();render()}
-function trackPick(get,set){return `<div class="track" role="group" aria-label="Filière"><button class="${get!=='fa'?'on':''}" onclick="${set}='classique';keepForm();render()"><b>Classique</b><span>Programme en français</span></button><button class="${get==='fa'?'on':''}" onclick="${set}='fa';keepForm();render()"><b>Franco-arabe <span lang="ar" class="ar">فرنسي-عربي</span></b><span>+ arabe, Coran, hadith, fiqh…</span></button></div>`}
+function trackPick(get,set){return `<div class="track" role="group" aria-label="Filière"><button class="${get!=='fa'?'on':''}" onclick="${set}='classique';keepForm();render()"><i class="trk-ic">📚</i><b>Classique</b><span>Programme en français</span></button><button class="${get==='fa'?'on':''}" onclick="${set}='fa';keepForm();render()"><i class="trk-ic">🕌</i><b>Franco-arabe <span lang="ar" class="ar">فرنسي-عربي</span></b><span>+ arabe, Coran, hadith, fiqh…</span></button></div>`}
 // garde les champs tapés quand on re-dessine l'écran
 function keepForm(){S._form=S._form||{};document.querySelectorAll('main input,main select').forEach(i=>{if(i.id)S._form[i.id]=i.value})}
 const fv=(id,d='')=>esc((S._form&&S._form[id])??d);
@@ -1061,10 +1083,11 @@ function viewLogin(){
  const tabs=r==='student'?'':`<div class="tabs2" role="group"><button class="${mode==='new'?'on':''}" onclick="keepForm();S.loginMode='new';render()">Nouveau compte</button><button class="${mode==='code'?'on':''}" onclick="keepForm();S.loginMode='code';render()">J'ai un code</button></div>`;
  if(r==='student'){
   const lv=S.student.niveau;
-  form=`${S.pendingDefi?`<div class="card defi-cta" style="margin-bottom:12px"><div class="row">${I('flame',26)}<div class="grow"><b>${esc(S.pendingDefi.n)} te lance un défi !</b><div style="opacity:.9;font-size:.9rem">Entre ton prénom pour le relever.</div></div></div></div>`:''}<p class="muted"><b>Gratuit, sans code.</b> Ton prénom et ta classe suffisent.</p><label class="f" for="pn">Ton prénom</label><input class="input" id="pn" placeholder="Ex. Abdou" value="${fv('pn',S.student.prenom)}" autocomplete="given-name">
-  <label class="f">Ta classe</label>${['elem','moyen','lycee'].map(cy=>`<div class="cycle">${CYCLE_NAME[cy]}</div><div class="levels">${LEVELS.filter(l=>l.cycle===cy).map(l=>`<button class="${lv===l.id?'on':''}" onclick="keepForm();S.student.niveau='${l.id}';render()">${l.id}</button>`).join('')}</div>`).join('')}
-  <label class="f">Ton école</label>${trackPick(S.student.fil,'S.student.fil')}
-  <details class="ccbox" ${fv('cc')?'open':''} style="margin-top:14px"><summary class="muted" style="cursor:pointer;font-weight:600">Ton prof t'a donné un code de classe ? <u>Clique ici</u></summary><p class="muted" style="margin:8px 0 6px">Pas de code ? <b>Aucun problème</b> : laisse vide et commence. Le code sert seulement si ton enseignant utilise Sunu Jàng (devoirs et notes).</p><input class="input" id="cc" placeholder="Ex. 3EB-7390" value="${fv('cc')}" autocapitalize="characters"></details>`;
+  form=`${S.pendingDefi?`<div class="card defi-cta" style="margin-bottom:12px"><div class="row">${I('flame',26)}<div class="grow"><b>${esc(S.pendingDefi.n)} te lance un défi !</b><div style="opacity:.9;font-size:.9rem">Entre ton prénom pour le relever.</div></div></div></div>`:''}<div class="sgn-hero"><div class="sgn-badge">✨ 100 % gratuit · sans code</div><h2>Bienvenue !</h2><p>Ton prénom et ta classe suffisent pour commencer.</p></div>
+  <div class="sgn-step"><span class="sgn-n">1</span><label for="pn">Ton prénom</label></div><input class="input sgn-in" id="pn" placeholder="Ex. Abdou" value="${fv('pn',S.student.prenom)}" autocomplete="given-name">
+  <div class="sgn-step"><span class="sgn-n">2</span><label>Ta classe</label>${lv?`<span class="sgn-ok">✓ ${lv}</span>`:''}</div>${['elem','moyen','lycee'].map(cy=>`<div class="sgn-cy sgn-${cy}"><div class="sgn-cyh">${{elem:'🎒',moyen:'📘',lycee:'🎓'}[cy]} ${CYCLE_NAME[cy]}</div><div class="sgn-lv">${LEVELS.filter(l=>l.cycle===cy).map(l=>`<button class="${lv===l.id?'on':''}" onclick="keepForm();S.student.niveau='${l.id}';render()">${l.id}</button>`).join('')}</div></div>`).join('')}
+  <div class="sgn-step"><span class="sgn-n">3</span><label>Ton école</label></div>${trackPick(S.student.fil,'S.student.fil')}
+  <details class="ccbox sgn-cc" ${fv('cc')?'open':''}><summary>🔑 Ton prof t'a donné un code de classe ? <u>Clique ici</u></summary><p class="muted" style="margin:8px 0 6px">Pas de code ? <b>Aucun problème</b> : laisse vide et commence. Le code sert seulement si ton enseignant utilise Sunu Jàng (devoirs et notes).</p><input class="input" id="cc" placeholder="Ex. 3EB-7390" value="${fv('cc')}" autocapitalize="characters"></details>`;
  } else if(mode==='code'){
   const lab={parent:['Code parent','Donné par l\'enseignant ou l\'école','PAR-XXXXXXXX'],teacher:['Code enseignant','Donné par la direction, ou affiché quand vous avez créé votre classe','PROF-XXXXXXXX'],director:['Code direction','Affiché à la création de l\'établissement (dans Réglages)','DIR-XXXXXXXXXX']}[r];
   form=`<label class="f" for="cd">${lab[0]}</label><input class="input" id="cd" placeholder="${lab[2]}" value="${fv('cd')}" autocapitalize="characters"><p class="muted" style="margin-top:6px">${lab[1]}.</p>`;
@@ -1080,7 +1103,7 @@ function viewLogin(){
   <label class="f" for="sfr">Mensualité (F CFA, facultatif)</label><input class="input" id="sfr" inputmode="numeric" placeholder="Ex. 10000" value="${fv('sfr')}"><label class="f" for="swv">Numéro Wave / Orange Money de l'école</label><input class="input" id="swv" inputmode="tel" placeholder="Pour recevoir les paiements" value="${fv('swv')}">`;
  }
  return `<header class="top"><button class="iconbtn" aria-label="Retour" onclick="S.role=null;S._form={};save();render()">${I('back')}</button><div class="who"><div class="sub">Sunu Jàng</div><div class="hello">${t(r)}</div></div></header>
- <main>${S._invite&&r==='parent'?`<div class="card" style="margin-bottom:12px;background:var(--baobab-soft);border-color:#BFDCCD"><b>Inscription à l'école ${esc(S._invite)}</b><div class="muted">Créez d'abord votre compte parent (gratuit), le formulaire d'inscription s'ouvrira ensuite.</div></div>`:''}${tabs}<div class="card">${form}<div class="spacer"></div><button class="btn block" onclick="keepForm();doLogin()">${mode==='new'&&r!=='student'?'Créer mon compte':t('start')}</button></div>
+ <main>${S._invite&&r==='parent'?`<div class="card" style="margin-bottom:12px;background:var(--baobab-soft);border-color:#BFDCCD"><b>Inscription à l'école ${esc(S._invite)}</b><div class="muted">Créez d'abord votre compte parent (gratuit), le formulaire d'inscription s'ouvrira ensuite.</div></div>`:''}${tabs}<div class="card">${form}<div class="spacer"></div><button class="btn block${r==='student'?' sgn-go':''}" onclick="keepForm();doLogin()">${mode==='new'&&r!=='student'?'Créer mon compte':t('start')+(r==='student'?' <span aria-hidden="true">→</span>':'')}</button></div>
  <div class="card" style="margin-top:12px;background:var(--mango-soft);border-color:#F3D9A6"><div class="row"><div class="grow"><b>Découvrir sans compte</b><div class="muted" style="color:var(--ink-2)">Entre dans l'app avec des données d'exemple.</div></div><button class="btn small mango" onclick="demoLogin()">Démo</button></div></div></main>`;
 }
 function emptyData(school){return {school,classes:[],eleves:[],notes:[],absences:[],paiements:[],mois:['Oct','Nov','Déc','Janv','Févr','Mars','Avr','Mai','Juin'],devoirs:[],comportement:[],messages:[],sondages:[],annonces:[],inscriptions:[],votes:[],resultats:[],codes:['JANG-2026']}}
