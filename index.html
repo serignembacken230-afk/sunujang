@@ -1215,8 +1215,8 @@ async function annLoad(){try{ANN=await api('sj_annonce_get',{});if(S.role&&!S.vi
 function annCard(){return ANN&&ANN.texte?`<div class="card ann"><div style="font-size:1.4rem">📢</div><div class="grow"><b>Annonce</b><div>${esc(ANN.texte).replace(/\n/g,'<br>')}</div></div></div>`:''}
 async function msgLoad(){try{const n0=MSGS?msgNew():-1;MSGS=await api('sj_msg_mes',{p_appareil:devId()})||[];if(S.role&&!S.view&&msgNew()!==n0)render()}catch(e){}}
 const msgNew=()=>(MSGS||[]).filter(m=>m.reponse&&!m.reponse_vue).length;
-const PDG_WA='https://wa.me/393896163650?text='+encodeURIComponent('Bonjour, je vous écris depuis Sunu Jàng : ');
-function waBtn(){return `<a class="btn block" style="background:#25D366;color:#fff;text-decoration:none" href="${PDG_WA}" target="_blank" rel="noopener">💬 Écrire au PDG sur WhatsApp</a>`}
+function PDG_WA(){const n=S.student&&S.student.niveau;return 'https://wa.me/393896163650?text='+encodeURIComponent('Bonjour, je vous écris depuis Sunu Jàng'+(n?' (je suis en '+n+')':'')+'. Ma question : ')}
+function waBtn(){return `<a class="btn block" style="background:#25D366;color:#fff;text-decoration:none" href="${PDG_WA()}" target="_blank" rel="noopener">💬 Écrire au PDG sur WhatsApp</a>`}
 function msgCard(){const n=msgNew();return `<button class="card row msgc" onclick="openV('msgs')"><div style="font-size:1.5rem">💬</div><div class="grow" style="text-align:left"><b>${n?'Tu as une réponse !':'Une question, une idée ?'}</b><div class="muted" style="font-size:.9rem">${n?'Le PDG de Sunu Jàng t\'a répondu.':'Écris directement au PDG de Sunu Jàng.'}</div></div>${n?`<span class="badge" style="background:var(--bissap);color:#fff">${n}</span>`:I('chev',18)}</button>`}
 function viewMsgs(v){setTimeout(async()=>{try{await api('sj_msg_vu',{p_appareil:devId()});(MSGS||[]).forEach(m=>{if(m.reponse)m.reponse_vue=true})}catch(e){}},800);
  const ms=(MSGS||[]).slice().reverse();
