@@ -50,7 +50,7 @@ const css=`
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 // vocabulaire : la campagne est ouverte à tous
-try{PDG_PLUS.forEach(x=>{if(x[0]==='alert')x[3]='Participants suspects, robots bloqués';if(x[0]==='amb'){x[2]='Liens de partage';x[3]='Élèves venus par chaque lien'}})}catch(e){}
+try{if(!PDG_PLUS.find(x=>x[0]==='bilan'))PDG_PLUS.unshift(['bilan','📊','Bilan de la campagne','Chiffres pour la vidéo des résultats']);PDG_PLUS.forEach(x=>{if(x[0]==='alert')x[3]='Participants suspects, robots bloqués';if(x[0]==='amb'){x[2]='Liens de partage';x[3]='Élèves venus par chaque lien'}})}catch(e){}
 
 const FIN=(typeof CAMP!=='undefined'&&CAMP.fin)||new Date('2026-12-21T00:00:00Z');
 const PRIX=[15000,5000,2500],TIR=1000,NT=3,MINPTS=3;
@@ -66,20 +66,21 @@ function campBlock(){
  const d=PDG.d.camp;if(!d)return '';const R=rang(d),l=left(),fini=!l;
  const pod=[R[1],R[0],R[2]];
  const elig=R.slice(3).filter(c=>c.points>=MINPTS);const tickets=elig.reduce((s,c)=>s+c.points,0);
- const draw=ls.get('sj_pdg_tirage');
+ if(PDG.d.bilan===undefined){PDG.d.bilan=null;pdgCall('sj_admin_bilan').then(r=>{PDG.d.bilan=r;render()}).catch(()=>{})}
+ const sv=PDG.d.bilan&&(PDG.d.bilan.saved||[]).find(x=>x.kind==='tirage');let draw=ls.get('sj_pdg_tirage');if(!draw&&sv)draw=sv.data;
  let h=`<div class="phero2 dark" style="display:block"><div class="ph" style="margin:0"><div><small>Campagne ouverte à tous</small><b style="font-size:1.4rem">${fini?'Campagne terminée 🎉':'Fin dimanche 20 à minuit'}</b><span>${d.length} inscrit(s) · ${R.length} avec des points</span></div><div class="pbig">🏆</div></div>${fini?'':`<div class="pcount" id="pcd">${cd(l)}</div>`}</div>`;
  h+=`<div class="pcard"><div class="ph"><b>Podium ${fini?'final':'provisoire'}</b><small>Points vérifiés</small></div><div class="ppod">${pod.map((c,i)=>{const r=[2,1,3][i];return `<div class="g${r}"><div style="font-size:1.5rem">${['🥈','🥇','🥉'][i]}</div><b>${c?esc(c.prenom):'—'}</b><small>${c?c.points+' pts':''}</small><div class="pz">${fmt(PRIX[r-1])}</div></div>`}).join('')}</div>
  ${fini&&R.length?`<div class="pbtns">${[R[0],R[1],R[2]].filter(Boolean).map((c,i)=>`<a class="pbtn ghost" style="text-align:center;text-decoration:none;font-size:.85rem" target="_blank" rel="noopener" href="${wa(c.telephone,`Bonjour ${c.prenom}, c'est le PDG de Sunu Jàng 🎉 Félicitations ! Tu termines ${['1er','2e','3e'][i]} de la campagne avec ${c.points} points et tu gagnes ${fmt(PRIX[i])}. Envoie-moi ton numéro Wave ou Orange Money pour recevoir ton prix. Merci d'avoir fait connaître Sunu Jàng !`)}">💬 ${esc(c.prenom.split(' ')[0])}</a>`).join('')}</div>`:''}</div>`;
  h+=`<div class="pcard"><div class="ph"><b>🎲 Tirage au sort</b><small>${NT} × ${fmt(TIR)}</small></div><p class="pnote" style="margin:0 0 8px">Parmi les participants hors podium qui ont au moins ${MINPTS} points. 1 point = 1 ticket. <b>${elig.length}</b> participant(s), <b>${tickets}</b> ticket(s).</p>`;
- if(draw&&draw.res&&draw.res.length){h+=`<div class="pdraw">${draw.res.map((c,i)=>`<div><span>🎟️</span><b>${esc(c.prenom)}</b><small>${c.points} pts</small><a class="plink" target="_blank" rel="noopener" href="${wa(c.telephone,`Bonjour ${c.prenom}, c'est le PDG de Sunu Jàng 🎉 Tu as été tiré au sort dans la campagne et tu gagnes ${fmt(TIR)} ! Envoie-moi ton numéro Wave ou Orange Money pour recevoir ton prix. Merci !`)}">💬</a></div>`).join('')}</div><p class="pnote" style="margin:8px 0 0">Tirage fait le ${new Date(draw.at).toLocaleString('fr-FR')}.</p><div class="pbtns"><button class="pbtn ghost" onclick="pdgTirageCopy()">📋 Copier l'annonce</button><button class="pbtn ghost" onclick="pdgTirageReset()">↺ Refaire</button></div>`}
+ if(draw&&draw.res&&draw.res.length){h+=`<div class="pdraw">${draw.res.map((c,i)=>`<div><span>🎟️</span><b>${esc(c.prenom)}</b><small>${c.points} pts</small><a class="plink" target="_blank" rel="noopener" href="${wa(c.telephone,`Bonjour ${c.prenom}, c'est le PDG de Sunu Jàng 🎉 Tu as été tiré au sort dans la campagne et tu gagnes ${fmt(TIR)} ! Envoie-moi ton numéro Wave ou Orange Money pour recevoir ton prix. Merci !`)}">💬</a></div>`).join('')}</div><p class="pnote" style="margin:8px 0 0">Tirage fait le ${new Date(draw.at).toLocaleString('fr-FR')}.</p><div class="pbtns"><button class="pbtn ghost" onclick="pdgTirageCopy()">📋 Copier l'annonce</button><button class="pbtn ghost" onclick="pdgTab('bilan')">📊 Bilan</button></div>`}
  else h+=`<button class="pbtn mango" ${fini&&elig.length?'':'disabled'} onclick="pdgTirer()">${fini?(elig.length?'🎲 Tirer les '+NT+' gagnants':'Personne d\'éligible'):'Disponible après dimanche minuit'}</button>`;
  h+=`</div>`;return h;
 }
 window.pdgTirer=function(){if(left())return toast('Le tirage se fait après dimanche minuit','x');const R=rang(PDG.d.camp);let pool=R.slice(3).filter(c=>c.points>=MINPTS);const res=[];const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
  while(res.length<NT&&pool.length){const tot=pool.reduce((s,c)=>s+c.points,0);let r=rnd(tot),k=0;while(r>=pool[k].points){r-=pool[k].points;k++}res.push(pool[k]);pool=pool.filter((_,j)=>j!==k)}
  if(!confirm('Lancer le tirage au sort maintenant ? Le résultat sera gardé sur ce téléphone.'))return;
- ls.set('sj_pdg_tirage',{at:Date.now(),res:res.map(c=>({prenom:c.prenom,points:c.points,telephone:c.telephone,code:c.code}))});render();toast('Tirage effectué 🎉')};
-window.pdgTirageReset=function(){if(confirm('Effacer ce tirage et le refaire ?')){localStorage.removeItem('sj_pdg_tirage');render()}};
+ const dr={at:Date.now(),res:res.map(c=>({prenom:c.prenom,points:c.points,telephone:c.telephone,code:c.code}))};ls.set('sj_pdg_tirage',dr);render();pdgCall('sj_admin_bilan_save',{p_kind:'tirage',p_data:dr}).then(()=>{toast('Tirage effectué et enregistré 🎉');PDG.d.bilan=undefined}).catch(()=>toast('Tirage fait, mais pas enregistré en ligne : vérifie la connexion','x'))};
+window.pdgTirageReset=function(){toast('Le tirage est enregistré : il ne peut plus être refait','x')};
 window.pdgTirageCopy=function(){const R=rang(PDG.d.camp),d=ls.get('sj_pdg_tirage');const t=`🏆 Résultats de la campagne Sunu Jàng\n\n🥇 ${R[0]?R[0].prenom+' — '+fmt(PRIX[0]):''}\n🥈 ${R[1]?R[1].prenom+' — '+fmt(PRIX[1]):''}\n🥉 ${R[2]?R[2].prenom+' — '+fmt(PRIX[2]):''}\n\n🎲 Tirage au sort (${fmt(TIR)} chacun) :\n${(d&&d.res||[]).map(c=>'• '+c.prenom).join('\n')}\n\nBravo à tous et merci d'avoir fait connaître Sunu Jàng ! 👉 sunujang.org`;
  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Annonce copiée')).catch(()=>prompt('Copie l\'annonce :',t))};
 
@@ -94,10 +95,24 @@ function dayBlock(){
  const goal=`<div class="pcard"><div class="pgoal"><div class="pring" style="--p:${p}"><i>${p}%</i></div><div class="grow"><b>Objectif du jour : battre le record</b><div class="pnote" style="margin:2px 0 0">${num(auj)} visiteur(s) aujourd'hui · record sur 14 jours : <b>${num(rec)}</b>${auj>=rec?' · 🎉 record battu !':` · encore ${num(rec-auj)}`}</div></div></div></div>`;
  return `<div class="pcard"><div class="ph"><b>☀️ Ta journée</b><small>${new Date().toLocaleDateString('fr-FR',{weekday:'long'})}</small></div><div class="pday">${items.map(([e,t,sub,on,ok])=>`<button class="${ok?'ok':''}" onclick="${on}"><span class="ic">${e}</span><div class="grow"><b>${t}</b><small>${sub}</small></div>›</button>`).join('')}</div></div>`+goal;
 }
+
+function bilanBlock(){
+ if(PDG.d.bilan===undefined){PDG.d.bilan=null;pdgCall('sj_admin_bilan').then(r=>{PDG.d.bilan=r;render()}).catch(e=>{PDG.d.bilan=false;render()})}
+ const B=PDG.d.bilan;if(!B)return `<div class="pcard muted">${B===false?'Impossible de charger le bilan.':'Chargement…'}</div>`;
+ const L=B.live||{};const k=[['👥','Visiteurs',L.visiteurs],['✨','Nouveaux élèves',L.nouveaux],['🔗','Venus par un lien',L.par_lien],['🎯','Quiz faits',L.quiz],['🧑‍🎓','Élèves qui ont joué',L.joueurs],['🏆','Inscrits à la campagne',L.inscrits],['⭐','Avec des points',L.avec_points],['📲','Appli installée',L.installes]];
+ const top=(L.classement||[]).slice(0,10);
+ return `<div class="phero2 dark" style="display:block"><small>Campagne · ${esc(L.periode||'')}</small><b style="font-size:1.4rem">Les chiffres pour la vidéo</b><span>Calculés en direct · ${num(L.visiteurs_total)} téléphones depuis le début</span></div>
+ <div class="pkpis">${k.map(([e,l,v])=>`<div class="pkpi"><div class="pk1"><span>${e}</span></div><b>${num(v)}</b><small>${l}</small></div>`).join('')}</div>
+ <div class="pcard"><div class="ph"><b>Visiteurs par jour</b><small>depuis le 12 décembre</small></div>${typeof pdgChart==='function'?pdgChart(L.par_jour||[]):''}</div>
+ <div class="pcard"><div class="ph"><b>Top 10</b><small>${num(L.points_total)} points au total</small></div>${top.map((c,i)=>`<div class="prank"><span class="pmed">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><b class="grow">${esc(c.prenom)}</b><span class="ppill">${c.points} pts</span></div>`).join('')}</div>
+ <div class="pcard"><div class="ph"><b>💾 Sauvegardes</b><small>${(B.saved||[]).length}</small></div><p class="pnote" style="margin:0 0 8px">Les chiffres sont enregistrés automatiquement lundi 21 décembre à 0 h 05 (bilan final). Tu peux aussi en garder une copie maintenant.</p>${(B.saved||[]).map(x=>`<div class="pact"><span>${{final:'🏁',tirage:'🎲',instantane:'📸'}[x.kind]||'•'}</span><div class="grow">${{final:'Bilan final',tirage:'Tirage au sort',instantane:'Instantané'}[x.kind]||x.kind}${x.kind!=='tirage'?' · '+num(x.data.visiteurs)+' visiteurs · '+num(x.data.avec_points)+' avec points':''}</div><small>${new Date(x.at).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div>`).join('')}<button class="pbtn" style="margin-top:10px" onclick="pdgBilanSave()">📸 Enregistrer les chiffres maintenant</button></div>`;
+}
+window.pdgBilanSave=function(){pdgCall('sj_admin_bilan_save',{p_kind:'instantane'}).then(()=>{toast('Chiffres enregistrés');PDG.d.bilan=undefined;render()}).catch(()=>toast('Erreur, réessaie','x'))};
 const _v=viewPdg;
 window.viewPdg=function(){let h=_v();if(!PDG.code)return h;
  h=h.replace(/ambassadeur\(s\) suspect\(s\)/g,'participant(s) suspect(s)').replace(/Un ambassadeur avec beaucoup de robots/g,'Un participant avec beaucoup de robots').replace(/Campagne ambassadeurs/g,'Campagne ouverte à tous');
  if(PDG.tab==='stats'&&PDG.d.stats){const i=h.indexOf('<main class="pmain">')+'<main class="pmain">'.length;h=h.slice(0,i)+dayBlock()+h.slice(i)}
  if(PDG.tab==='camp'&&PDG.d.camp){h=h.replace(/<div class="phero2 dark">[\s\S]*?<div class="pbig">🏆<\/div><\/div>/,campBlock());setTimeout(startTick,0)}
+ if(PDG.tab==='bilan'){h=h.replace(/<main class="pmain">[\s\S]*?<\/main>/,'<main class="pmain">'+bilanBlock()+'</main>').replace(/<b>(undefined)?<\/b><\/div><button class="pib" onclick="PDG\.d=\{\}/,'<b>Bilan de la campagne</b></div><button class="pib" onclick="PDG.d={}')}
  return h};
 })();
