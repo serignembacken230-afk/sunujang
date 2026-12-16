@@ -2,7 +2,7 @@
    Textes rédigés pour Sunu Jàng. */
 (function(){
 const D={override:true,chapters:{},lessons:{},bank:{}};const K='3e|Éducation civique';
-const O=t=>`<div class="obj"><b>Dans cette leçon</b><ul>${t.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+const O=t=>`<div class="ess"><b>Dans cette leçon</b><ul>${t.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 const X=(q,a)=>`<div class="exo"><p><b>À toi :</b> ${q}</p><details><summary>Voir la correction</summary><p>${a}</p></details></div>`;
 const T=(h,rows)=>`<table>${h?`<tr>${h.map(c=>`<th>${c}</th>`).join('')}</tr>`:''}${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 const DEF=t=>`<div class="def">${t}</div>`, BOX=t=>`<div class="box">${t}</div>`, UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
