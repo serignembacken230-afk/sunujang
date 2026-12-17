@@ -110,7 +110,7 @@ E('3e|Mathématiques',[
 [["y = ax + b ; a = (yB − yA)/(xB − xA).","Droites parallèles : même coefficient directeur."],["La droite y = 3x − 1 a pour coefficient directeur…",["3","−1","2"],0,"a = 3."]],
 [["Pyramide, cône : V = base × h ÷ 3 ; sphère : V = 4/3 π r³.","Section d'un cube par un plan parallèle : un carré."],["Volume d'un cône de base 12 cm² et de hauteur 5 cm :",["20 cm³","60 cm³","17 cm³"],0,"12 × 5 ÷ 3."]],
 [["Lire tout le sujet, commencer par ce qu'on sait faire.","Justifier chaque calcul ; soigner la figure."],["Au BFEM, on commence…",["par l'exercice qu'on maîtrise le mieux","toujours par le dernier"],0,"Pour prendre confiance et des points."]]
-],[["(x − 4)(x + 4) = ",["x² − 16","x² + 16","x² − 8x + 16","2x"],0,"a² − b²."],["√36 + √64 = ",["10","14","√100","100"],1,"6 + 8."],["f(x) = −2x + 1, f(3) = ",["−5","7","5","−7"],0,"−6 + 1."],["sin = ",["opposé/hypoténuse","adjacent/hypoténuse","opposé/adjacent","hyp/opposé"],0,"SOH."],["Milieu de A(2;0), B(4;6) :",["(3;3)","(6;6)","(2;3)","(3;6)"],0,"(3 ; 3)."]]);
+],[["(x − 4)(x + 4) = ",["x² − 16","x² + 16","x² − 8x + 16","2x"],0,"a² − b²."],["√36 + √64 = ",["10","14","√100","100"],1,"6 + 8."],["f(x) = −2x + 1, f(3) = ",["−5","7","5","−7"],0,"−6 + 1."],["Dans un triangle rectangle, le sinus d'un angle aigu = ",["opposé/hypoténuse","adjacent/hypoténuse","opposé/adjacent","hyp/opposé"],0,"SOH."],["Milieu de A(2;0), B(4;6) :",["(3;3)","(6;6)","(2;3)","(3;6)"],0,"(3 ; 3)."]]);
 
 E('3e|Français',[
 [["Relative (qui, que, dont, où), complétive (que), circonstancielle.","La subordonnée dépend de la principale."],["« Le livre que je lis » : la subordonnée est…",["relative","complétive","circonstancielle"],0,"Introduite par « que » relatif, elle complète « livre »."]],
