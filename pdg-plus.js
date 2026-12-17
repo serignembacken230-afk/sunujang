@@ -163,7 +163,7 @@ window.pdgPayClose=async function(id){const m=prompt('Refermer le Pack de cet é
 
 /* ===================== Inspecteur ===================== */
 function inspBlock(){
- if(PDG.d.insp===undefined){PDG.d.insp=null;pdgCall('sj_admin_inspecteur').then(r=>{PDG.d.insp=r||[];render()}).catch(()=>{PDG.d.insp=[];render()})}
+ if(PDG.d.insp===undefined){PDG.d.insp=null;pdgCall('sj_admin_inspecteur').then(r=>{PDG.d.insp=(r||[]).filter(x=>!/défi/i.test(x.matiere||''));render()}).catch(()=>{PDG.d.insp=[];render()})}
  const issues=[],per={};let tot=0,ok=0;const miss=[],fewQ=[],seen={};
  const strip=h=>(h||'').replace(/<[^>]+>/g,'');
  const VW=[];LEVELS.forEach(l=>{const cy=l.cycle;const lvx=[[l.id,'',SUBJECTS[cy]]];if(cy==='lycee')lvx.push([l.id+' L','-L',SUBJECTS.lycee],[l.id+' G','-G',SUBJECTS.lyceeG]);
@@ -175,7 +175,7 @@ function inspBlock(){
   const gen=!v.k.startsWith(v.lv);P.mat[(v.lab+' · '+v.su)]={le:(CHAPTERS[v.k]||[]).length,q:(BANK[v.k]||[]).length,gen};
   if(seen[v.k])return;seen[v.k]=1;const nb=(BANK[v.k]||[]).length;if(nb<10)fewQ.push([v.lab+' · '+v.su,nb]);
   (CHAPTERS[v.k]||[]).forEach((t,i)=>{const L=LESSONS[v.k+'|'+i];const h=L&&L.html||'';const n=strip(h).length;tot++;P.tot++;
-   const pb=[];if(!L||n<80){pb.push('vide');P.manq++}else{if(n<1200){pb.push('courte');P.court++}if(!/class="(exo|qcm)"/.test(h)&&!/<details/.test(h)){pb.push('sans exercice');P.sansEx++}}
+   const pb=[];if(!L||n<80){pb.push('vide');P.manq++}else{const mx=({elem:500,moyen:900,lycee:1200})[levelOf(v.lv).cycle]||1200;if(n<mx){pb.push('courte');P.court++}if(!/class="(exo|qcm)"/.test(h)&&!/<details/.test(h)){pb.push('sans exercice');P.sansEx++}}
    if(!pb.length){ok++;P.ok++}else issues.push({lv:gen?({elem:'Élémentaire (commun)',moyen:'Collège (commun)',lycee:'Lycée (commun)'}[v.k.split('|')[0]]||v.k.split('|')[0]):v.lab,subj:v.su,t,n,pb,score:(pb.includes('vide')?3:0)+(pb.includes('courte')?2:0)+(pb.includes('sans exercice')?1:0)})})});
  const sante=tot?Math.round(100*ok/tot):0;issues.sort((a,b)=>b.score-a.score||a.n-b.n);
  const Q=PDG.d.insp||[];const col=p=>p>=70?'#2BA37C':p>=50?'#F4A62A':'#D64545';
@@ -186,7 +186,7 @@ function inspBlock(){
  ${miss.length?`<div class="pcard"><div class="ph"><b>🚫 Matières sans leçons</b><small>${miss.length}</small></div><p class="muted" style="margin:0">${miss.map(esc).join(' · ')}</p></div>`:''}
  ${fewQ.length?`<div class="pcard"><div class="ph"><b>❓ Peu de questions de quiz</b><small>moins de 10</small></div><p class="muted" style="margin:0">${fewQ.slice(0,30).map(([k,n])=>esc(k)+' ('+n+')').join(' · ')}</p></div>`:''}
  <div class="pcard"><div class="ph"><b>📚 Par classe</b><small>% de leçons complètes</small></div>${lvs.map(id=>{const P=per[id];const p=Math.round(100*P.ok/P.tot);return `<details><summary class="pins" style="cursor:pointer"><div class="grow"><b>${esc(id)}</b><small>${P.tot} leçons · ${P.court} courtes · ${P.manq} vides · ${P.sansEx} sans exercice</small><div class="pbar"><i style="width:${p}%;background:${col(p)}"></i></div></div><span class="ppill">${p}%</span></summary>${Object.entries(P.mat).map(([m,v])=>`<div class="pins" style="padding-left:10px"><div class="grow">${esc(m)}${v.gen?' <small style="display:inline">(leçons communes au cycle)</small>':''}</div><small class="muted">${v.le?v.le+' leçons · '+v.q+' questions':'❌ aucune leçon'}</small></div>`).join('')}</details>`}).join('')}</div>
- <p class="pnote">L'Inspecteur regarde exactement ce que voit un élève de chaque classe et série. « Courte » = moins de 1 200 caractères. « Sans exercice » = pas d'exercice corrigé ni de mini-quiz dans la leçon. L'Inspecteur ne peut pas juger si une explication est juste : les erreurs signalées par les élèves arrivent dans Messages.</p>`}
+ <p class="pnote">L'Inspecteur regarde exactement ce que voit un élève de chaque classe et série. « Courte » = moins de 500 caractères en primaire, 900 au collège, 1 200 au lycée. « Sans exercice » = pas d'exercice corrigé ni de mini-quiz dans la leçon. L'Inspecteur ne peut pas juger si une explication est juste : les erreurs signalées par les élèves arrivent dans Messages.</p>`}
 const _v=viewPdg;
 window.viewPdg=function(){let h=_v();if(!PDG.code)return h;
  h=h.replace(/ambassadeur\(s\) suspect\(s\)/g,'participant(s) suspect(s)').replace(/Un ambassadeur avec beaucoup de robots/g,'Un participant avec beaucoup de robots').replace(/Campagne ambassadeurs/g,'Campagne ouverte à tous');
