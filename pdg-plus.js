@@ -163,7 +163,7 @@ window.pdgPayClose=async function(id){const m=prompt('Refermer le Pack de cet é
 
 /* ===================== Inspecteur ===================== */
 function inspBlock(){
- if(PDG.d.insp===undefined){PDG.d.insp=null;pdgCall('sj_admin_inspecteur').then(r=>{PDG.d.insp=(r||[]).filter(x=>!/défi/i.test(x.matiere||''));render()}).catch(()=>{PDG.d.insp=[];render()})}
+ if(PDG.d.insp===undefined){PDG.d.insp=null;pdgCall('sj_admin_inspecteur').then(r=>{PDG.d.insp=(r||[]).filter(x=>!/défi|revoir|mélang/i.test(x.matiere||''));render()}).catch(()=>{PDG.d.insp=[];render()})}
  const issues=[],per={};let tot=0,ok=0;const miss=[],fewQ=[],seen={};
  const strip=h=>(h||'').replace(/<[^>]+>/g,'');
  const VW=[];LEVELS.forEach(l=>{const cy=l.cycle;const lvx=[[l.id,'',SUBJECTS[cy]]];if(cy==='lycee')lvx.push([l.id+' L','-L',SUBJECTS.lycee],[l.id+' G','-G',SUBJECTS.lyceeG]);

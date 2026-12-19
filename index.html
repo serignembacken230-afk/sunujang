@@ -1254,7 +1254,7 @@ function quickTiles(){const st=S.student;const t=[];const n=msgNew();
   t.push(`<button class="qt ec-home" onclick="${st.ecole?`openV('ecoles',{r:'${esc(st.region)}'})`:'sheetEcole()'}"><i>🏫</i><b>Mon école</b><span>${esc(ec)}</span></button>`)}
  if(installCard())t.push(`<button class="qt" onclick="doInstall()"><i>📲</i><b>Installer</b><span>l'appli</span></button>`);
  if(pushCard())t.push(`<button class="qt" onclick="pushOn()"><i>🔔</i><b>Rappels</b><span>Activer</span></button>`);
- t.push(`<button class="qt" onclick="genieOpen()"><i>🏆</i><b>Génie en herbe</b><span>Jeu entre équipes</span></button>`);
+ t.push(`<button class="qt" onclick="genieOpen()"><i>🏆</i><b>Génie en herbe</b><span>Seul ou en équipes</span></button>`);
  t.push(`<a class="qt" style="text-decoration:none;color:inherit" href="${SJ_CHAINE}" target="_blank" rel="noopener"><i>📢</i><b>Chaîne WhatsApp</b><span>Suis les nouveautés</span></a>`);
  t.push(`<button class="qt" onclick="openV('msgs')"><i>💬</i><b>Écrire au PDG</b><span>${n?'<em>'+n+' réponse'+(n>1?'s':'')+'</em>':'Une question ?'}</span></button>`);
  return `<div class="qts">${t.join('')}</div>`}
@@ -1988,7 +1988,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 render();
 if(S.pendingDefi)setTimeout(maybeDefi,500);
 </script>
-<script src="pdg-plus.js"></script><script src="search.js"></script>
+<script src="pdg-plus.js"></script><script src="search.js"></script><script src="extras.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

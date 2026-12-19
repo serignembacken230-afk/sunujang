@@ -196,7 +196,7 @@ const LV={p:['p'],c:['p','c'],l:['c','l']};
 const LVN={p:'Primaire',c:'Collège',l:'Lycée'};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let G=null,CFG=Object.assign({teams:['Équipe A','Équipe B'],lv:'c',th:THEMES.slice(),n:20,t:30,mine:false},ls('sj_gh_cfg')||{});
+let G=null,CFG=Object.assign({solo:true,teams:['Équipe A','Équipe B'],lv:'c',th:THEMES.slice(),n:20,t:30,mine:false},ls('sj_gh_cfg')||{});
 let timer=null,actx=null;
 function beep(f,d){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}}
 function mine(){return (ls('sj_gh_mine')||'').split('\n').map(l=>l.split('|')).filter(a=>a.length>=2&&a[0].trim()&&a[1].trim()).map(a=>['Mes questions','c',a[0].trim(),a.slice(1).join('|').trim()])}
@@ -232,25 +232,36 @@ function css(){if(document.getElementById('ghcss'))return;const s=document.creat
 function close(){stopT();const r=document.getElementById('gh');if(r)r.remove();if(location.hash==='#genie')history.replaceState(null,'',location.pathname);document.body.style.overflow=''}
 function setup(){stopT();G=null;const r=root();const c=CFG;const nm=mine().length;
 r.innerHTML=`<div class="g-w"><div class="g-hd"><h1>🏆 Génie en herbe</h1><button class="g-ib" onclick="SJGH.close()" aria-label="Fermer">✕</button></div>
-<div class="g-how">Le présentateur lit la question à voix haute. L'équipe qui a la main répond : touchez <b>Juste</b> (+2 points) ou <b>Faux</b>. Si c'est faux, la question passe à l'autre équipe (rebond, +1 point). Les scores se calculent tout seuls.</div>
+<div class="g-cd"><h3>Comment jouer ?</h3><div class="g-seg"><button class="${c.solo?'g-on':''}" onclick="SJGH.set('solo',true)">🙋 Seul, contre la montre</button><button class="${!c.solo?'g-on':''}" onclick="SJGH.set('solo',false)">👥 En équipes, avec un présentateur</button></div></div>
+${c.solo?`<div class="g-how">Tu joues seul : lis la question et cherche la réponse dans ta tête avant la fin du chrono. Touche <b>Voir la réponse</b>, puis dis honnêtement si tu avais trouvé. À la fin, tu as ton score et ton record.</div>`:`<div class="g-how">Le présentateur lit la question à voix haute. L'équipe qui a la main répond : touchez <b>Juste</b> (+2 points) ou <b>Faux</b>. Si c'est faux, la question passe à l'autre équipe (rebond, +1 point). Les scores se calculent tout seuls.</div>
 <div class="g-cd"><h3>Les équipes</h3>${c.teams.map((t,i)=>`<input value="${esc(t)}" maxlength="24" oninput="SJGH.tn(${i},this.value)" aria-label="Nom de l'équipe ${i+1}">`).join('')}
-<div class="g-seg">${c.teams.length<4?`<button onclick="SJGH.addT()">+ Ajouter une équipe</button>`:''}${c.teams.length>2?`<button onclick="SJGH.delT()">− Retirer une équipe</button>`:''}</div></div>
+<div class="g-seg">${c.teams.length<4?`<button onclick="SJGH.addT()">+ Ajouter une équipe</button>`:''}${c.teams.length>2?`<button onclick="SJGH.delT()">− Retirer une équipe</button>`:''}</div></div>`}
 <div class="g-cd"><h3>Niveau</h3><div class="g-seg">${Object.keys(LVN).map(k=>`<button class="${c.lv===k?'g-on':''}" onclick="SJGH.set('lv','${k}')">${LVN[k]}</button>`).join('')}</div></div>
 <div class="g-cd"><h3>Thèmes</h3><div class="g-seg">${THEMES.map(t=>`<button class="${c.th.includes(t)?'g-on':''}" onclick="SJGH.th('${t}')">${t}</button>`).join('')}</div>
 <div style="margin-top:10px">${nm?`<label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" style="width:auto;margin:0" ${c.mine?'checked':''} onchange="SJGH.set('mine',this.checked)"> Ajouter mes ${nm} question${nm>1?'s':''}</label>`:''}<button class="g-lk" onclick="SJGH.mineEd()">✏️ Écrire mes propres questions</button></div></div>
 <div class="g-cd"><h3>Nombre de questions</h3><div class="g-seg">${[10,20,30,40].map(n=>`<button class="${c.n===n?'g-on':''}" onclick="SJGH.set('n',${n})">${n}</button>`).join('')}</div>
 <h3 style="margin-top:14px">Chrono par question</h3><div class="g-seg">${[[0,'Sans'],[15,'15 s'],[30,'30 s'],[60,'1 min']].map(([v,l])=>`<button class="${c.t===v?'g-on':''}" onclick="SJGH.set('t',${v})">${l}</button>`).join('')}</div></div>
 <button class="g-go" onclick="SJGH.start()">▶ Commencer la partie</button>
-<p style="text-align:center;opacity:.8;font-size:.85rem;margin-top:14px">Astuce : utilisez une tablette ou un téléphone branché à un vidéoprojecteur. Le bouton ⛶ met le jeu en plein écran.</p></div>`}
+${c.solo?'':`<p style="text-align:center;opacity:.8;font-size:.85rem;margin-top:14px">Astuce : utilisez une tablette ou un téléphone branché à un vidéoprojecteur. Le bouton ⛶ met le jeu en plein écran.</p>`}</div>`}
 function pool(){const lv=LV[CFG.lv];let p=QB.filter(q=>CFG.th.includes(q[0])&&lv.includes(q[1]));if(CFG.mine)p=p.concat(mine());return p}
 function start(){let p=pool();if(!p.length){alert('Choisissez au moins un thème.');return}
  const seen=ls('sj_gh_seen')||[];const key=q=>q[2];p=p.map(q=>[q,Math.random()+(seen.includes(key(q))?1:0)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
  const qs=p.slice(0,CFG.n);ls('sj_gh_seen',seen.concat(qs.map(key)).slice(-300));
- G={qs,i:0,sc:CFG.teams.map(()=>0),turn:0,phase:'main',show:false,hist:[],left:CFG.t};ls('sj_gh_cfg',CFG);try{document.documentElement.requestFullscreen&&!document.fullscreenElement&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}play()}
+ if(CFG.solo&&!CFG.t)CFG.t=20;G={qs,i:0,sc:CFG.solo?[0]:CFG.teams.map(()=>0),turn:0,phase:'main',show:false,hist:[],left:CFG.t};ls('sj_gh_cfg',CFG);if(CFG.solo)return play();try{document.documentElement.requestFullscreen&&!document.fullscreenElement&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}play()}
 function stopT(){if(timer){clearInterval(timer);timer=null}}
 function startT(){stopT();if(!CFG.t)return;G.left=CFG.t;timer=setInterval(()=>{G.left--;const b=document.querySelector('#gh .g-bar');if(b){b.querySelector('i').style.width=(G.left/CFG.t*100)+'%';b.classList.toggle('g-lo',G.left<=5);const s=document.getElementById('ghs');if(s)s.textContent=G.left+' s'}
- if(G.left<=5&&G.left>0)beep(660,.08);if(G.left<=0){stopT();beep(220,.6)}},1000)}
-function play(){const r=root();const q=G.qs[G.i];const T=CFG.teams;const cur=G.phase==='main'?G.turn:(G.turn+1)%T.length;
+ if(G.left<=5&&G.left>0)beep(660,.08);if(G.left<=0){stopT();beep(220,.6);if(CFG.solo&&G&&!G.show){G.show=true;G.late=true;play()}}},1000)}
+function playSolo(){const r=root();const q=G.qs[G.i];
+ r.innerHTML=`<div class="g-w"><div class="g-hd"><h1>🙋 Génie en herbe · solo</h1><button class="g-ib" onclick="SJGH.quit()" aria-label="Quitter">✕</button></div>
+ <div class="g-sc" style="grid-template-columns:1fr 1fr"><div class="g-tm g-on"><span>Ton score</span><b>${G.sc[0]}</b></div><div class="g-tm"><span>Question</span><b>${G.i+1}/${G.qs.length}</b></div></div>
+ <div class="g-qc"><div class="g-qm"><span>${esc(q[0])}</span><span></span><span id="ghs">${G.show?'':G.left+' s'}</span></div>
+ ${G.show?'':`<div class="g-bar"><i style="width:${G.left/CFG.t*100}%"></i></div>`}
+ <div class="g-qt">${esc(q[2])}</div>
+ ${G.show?`${G.late?'<div class="g-who g-rb">⏰ Temps écoulé !</div>':''}<div class="g-ans">✔ ${esc(q[3])}</div><div class="g-who">Avais-tu trouvé ?</div>
+ <div class="g-acts"><button class="g-ok" onclick="SJGH.mark(1)">✅ Oui, j'avais trouvé (+1)</button><button class="g-ko" onclick="SJGH.mark(0)">❌ Non</button></div>`
+ :`<div class="g-acts"><button class="g-sh" onclick="SJGH.reveal()">👁 Voir la réponse</button></div>`}</div></div>`;
+ if(!G.show&&!G._tOn){G._tOn=1;startT()}}
+function play(){if(CFG.solo)return playSolo();const r=root();const q=G.qs[G.i];const T=CFG.teams;const cur=G.phase==='main'?G.turn:(G.turn+1)%T.length;
  r.innerHTML=`<div class="g-w"><div class="g-hd"><h1>🏆 Génie en herbe</h1><button class="g-ib" onclick="SJGH.fs()" aria-label="Plein écran">⛶</button><button class="g-ib" onclick="SJGH.quit()" aria-label="Quitter">✕</button></div>
  <div class="g-sc" style="grid-template-columns:repeat(${T.length},1fr)">${T.map((t,i)=>`<div class="g-tm ${i===cur?'g-on':''}"><span>${esc(t)}</span><b>${G.sc[i]}</b></div>`).join('')}</div>
  <div class="g-qc"><div class="g-qm"><span>Question ${G.i+1} / ${G.qs.length}</span><span>${esc(q[0])}</span><span id="ghs">${CFG.t?G.left+' s':''}</span></div>
@@ -264,12 +275,18 @@ function play(){const r=root();const q=G.qs[G.i];const T=CFG.teams;const cur=G.p
  <div class="g-tools"><button class="g-ib" onclick="SJGH.undo()" ${G.hist.length?'':'disabled style="opacity:.4"'}>↩ Annuler</button><button class="g-ib" onclick="SJGH.skip()">⏭ Passer la question</button></div></div>`;
  if(G.phase==='main'||G.phase==='rebond'){if(!G._tOn){G._tOn=1;startT()}}}
 function snapshot(){return JSON.stringify({i:G.i,sc:G.sc,turn:G.turn,phase:G.phase})}
-function next(){G.i++;G.phase='main';G.show=false;G._tOn=0;G.turn=G.i%CFG.teams.length;if(G.i>=G.qs.length)return end();play()}
-function mark(ok){G.hist.push(snapshot());const T=CFG.teams.length;const cur=G.phase==='main'?G.turn:(G.turn+1)%T;stopT();
+function next(){G.i++;G.phase='main';G.show=false;G.late=false;G._tOn=0;G.turn=G.i%CFG.teams.length;if(G.i>=G.qs.length)return end();play()}
+function mark(ok){if(CFG.solo){stopT();if(ok){G.sc[0]++;beep(880,.15)}else beep(180,.3);return next()}G.hist.push(snapshot());const T=CFG.teams.length;const cur=G.phase==='main'?G.turn:(G.turn+1)%T;stopT();
  if(ok){G.sc[cur]+=G.phase==='main'?2:1;beep(880,.15);setTimeout(()=>beep(1175,.2),130);next()}
  else{beep(180,.3);if(G.phase==='main'&&T>1){G.phase='rebond';G._tOn=0;play()}else next()}}
 function undo(){const h=G.hist.pop();if(!h)return;stopT();Object.assign(G,JSON.parse(h));G.show=false;G._tOn=0;play()}
-function end(){stopT();const T=CFG.teams;const order=T.map((t,i)=>[t,G.sc[i]]).sort((a,b)=>b[1]-a[1]);const tie=order.length>1&&order[0][1]===order[1][1];
+function endSolo(){const n=G.qs.length,sc=G.sc[0],k='sj_gh_best_'+CFG.lv,best=ls(k)||0,rec=sc>best;if(rec)ls(k,sc);
+ beep(523,.15);setTimeout(()=>beep(659,.15),150);setTimeout(()=>beep(784,.3),300);
+ root().innerHTML=`<div class="g-w"><div class="g-hd"><h1>🙋 Génie en herbe · solo</h1><button class="g-ib" onclick="SJGH.close()" aria-label="Fermer">✕</button></div>
+ <div class="g-pod"><div class="g-cup">${sc/n>=.8?'🏆':sc/n>=.5?'👏':'💪'}</div><h2>${sc} / ${n}</h2><p style="opacity:.9">${rec?'🎉 Nouveau record !':'Ton record : '+best+' / '+n}</p><p style="opacity:.8">Niveau ${LVN[CFG.lv]}</p></div>
+ <div style="display:grid;gap:10px;margin-top:16px"><button class="g-go" onclick="SJGH.start()">🔁 Rejouer avec d'autres questions</button><button class="g-ib" style="height:52px" onclick="SJGH.setup()">⚙️ Changer les réglages</button>
+ <button class="g-ib" style="height:52px" onclick="SJGH.share()">📤 Défier un ami</button></div></div>`}
+function end(){stopT();if(CFG.solo)return endSolo();const T=CFG.teams;const order=T.map((t,i)=>[t,G.sc[i]]).sort((a,b)=>b[1]-a[1]);const tie=order.length>1&&order[0][1]===order[1][1];
  beep(523,.15);setTimeout(()=>beep(659,.15),150);setTimeout(()=>beep(784,.3),300);
  root().innerHTML=`<div class="g-w"><div class="g-hd"><h1>🏆 Génie en herbe</h1><button class="g-ib" onclick="SJGH.close()" aria-label="Fermer">✕</button></div>
  <div class="g-pod"><div class="g-cup">${tie?'🤝':'🏆'}</div><h2>${tie?'Égalité !':esc(order[0][0])+' gagne !'}</h2><p style="opacity:.85">${G.qs.length} questions · niveau ${LVN[CFG.lv]}</p></div>
@@ -277,7 +294,7 @@ function end(){stopT();const T=CFG.teams;const order=T.map((t,i)=>[t,G.sc[i]]).s
  <div style="display:grid;gap:10px;margin-top:16px"><button class="g-go" onclick="SJGH.start()">🔁 Rejouer avec d'autres questions</button><button class="g-ib" style="height:52px" onclick="SJGH.setup()">⚙️ Changer les réglages</button>
  <button class="g-ib" style="height:52px" onclick="SJGH.share()">📤 Partager le résultat</button></div>
  <p style="text-align:center;opacity:.75;font-size:.85rem;margin-top:16px">Génie en herbe · Sunu Jàng · sunujang.org</p></div>`}
-function share(){const T=CFG.teams;const txt='🏆 Génie en herbe sur Sunu Jàng\n'+T.map((t,i)=>`${t} : ${G.sc[i]} pts`).join('\n')+'\n\nJouez gratuitement dans votre école : https://sunujang.org/#genie';
+function share(){const T=CFG.teams;const txt=CFG.solo?`🙋 J'ai fait ${G.sc[0]}/${G.qs.length} au Génie en herbe de Sunu Jàng ! Tu fais mieux ? 👉 https://sunujang.org/#genie`:'🏆 Génie en herbe sur Sunu Jàng\n'+T.map((t,i)=>`${t} : ${G.sc[i]} pts`).join('\n')+'\n\nJouez gratuitement dans votre école : https://sunujang.org/#genie';
  if(navigator.share)navigator.share({text:txt}).catch(()=>{});else{try{navigator.clipboard.writeText(txt);alert('Résultat copié !')}catch(e){}}}
 function mineEd(){const r=root();r.innerHTML=`<div class="g-w"><div class="g-hd"><h1>✏️ Mes questions</h1><button class="g-ib" onclick="SJGH.setup()" aria-label="Retour">‹</button></div>
  <div class="g-cd"><p class="g-muted" style="margin-top:0">Une question par ligne, avec la réponse après une barre verticale « | ».<br>Exemple : <b>Qui a fondé notre école ? | M. Diop</b></p>
@@ -287,7 +304,7 @@ function mineEd(){const r=root();r.innerHTML=`<div class="g-w"><div class="g-hd"
 window.SJGH={open(){css();document.body.style.overflow='hidden';setup()},close,setup,start,
  tn(i,v){CFG.teams[i]=v.trim()||('Équipe '+'ABCD'[i])},addT(){CFG.teams.push('Équipe '+'ABCD'[CFG.teams.length]);setup()},delT(){CFG.teams.pop();setup()},
  set(k,v){CFG[k]=v;ls('sj_gh_cfg',CFG);setup()},th(t){CFG.th=CFG.th.includes(t)?CFG.th.filter(x=>x!==t):CFG.th.concat(t);setup()},
- reveal(){G.show=true;play()},mark,undo,skip(){G.hist.push(snapshot());stopT();next()},
+ reveal(){if(CFG.solo)stopT();G.show=true;play()},mark,undo,skip(){G.hist.push(snapshot());stopT();next()},
  fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}},
  quit(){if(confirm('Arrêter la partie ? Les scores seront perdus.'))setup()},share,mineEd,
  mineSave(){ls('sj_gh_mine',document.getElementById('ghm').value);CFG.mine=true;ls('sj_gh_cfg',CFG);setup()},count:QB.length};
