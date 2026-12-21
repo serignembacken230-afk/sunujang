@@ -10,7 +10,7 @@ st.textContent=`.pfdoc{background:#fff;color:#111;font:15px/1.5 system-ui,-apple
 .pfdoc ol,.pfdoc ul{padding-left:22px;margin:4px 0}.pfdoc *{color:inherit}.pfdoc b,.pfdoc strong{color:#111}
 .pfdoc .katex-display{overflow-x:auto;overflow-y:hidden}
 .pfdoc table{border-collapse:collapse;width:100%;margin:6px 0;font-size:.92em}.pfdoc th,.pfdoc td{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top}.pfdoc th{background:#eef7f1}
-.pfdoc .ex{border-left:3px solid #f4a62a;padding:4px 10px;margin:6px 0;background:#fffaf0}.pfdoc p{margin:4px 0}.pfdoc h4{font-size:1rem}.pfdoc img,.pfdoc svg{max-width:100%;height:auto}`;
+.pfdoc .ex{border-left:3px solid #f4a62a;padding:4px 10px;margin:6px 0;background:#fffaf0}.pfdoc p{margin:4px 0}.pfdoc h4{font-size:1rem}.pfdoc img{max-width:100%;height:auto}`;
 document.head.appendChild(st);
 
 /* fiche complète : tout le cours de chaque leçon (titres, définitions, règles, tableaux, exemples),
