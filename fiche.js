@@ -7,9 +7,18 @@ st.textContent=`.pfdoc{background:#fff;color:#111;font:15px/1.5 system-ui,-apple
 .pfdoc h1{font-size:1.35rem;margin:4px 0 10px;color:#0e5a43}.pfdoc h2{font-size:1.1rem;margin:16px 0 6px;color:#0e5a43;border-bottom:2px solid #0e5a43;padding-bottom:2px}
 .pfdoc h3,.pfdoc h4{color:#111;margin:10px 0 4px}.pfdoc .ess,.pfdoc .def,.pfdoc .meth,.pfdoc .warn,.pfdoc .box,.pfdoc .info{border:1px solid #bbb;border-radius:8px;padding:6px 10px;margin:6px 0;background:#fff;color:#111}
 .pfdoc .ess{background:#eef7f1}.pfdoc .pf-head{font-size:.78rem;color:#555;border-bottom:1px solid #ccc;padding-bottom:4px}.pfdoc .pf-foot{margin-top:16px;font-size:.72rem;color:#777;text-align:center}
-.pfdoc ol,.pfdoc ul{padding-left:22px;margin:4px 0}.pfdoc section{break-inside:avoid}.pfdoc *{color:inherit}.pfdoc b,.pfdoc strong{color:#111}
-.pfdoc .katex-display{overflow-x:auto;overflow-y:hidden}`;
+.pfdoc ol,.pfdoc ul{padding-left:22px;margin:4px 0}.pfdoc *{color:inherit}.pfdoc b,.pfdoc strong{color:#111}
+.pfdoc .katex-display{overflow-x:auto;overflow-y:hidden}
+.pfdoc table{border-collapse:collapse;width:100%;margin:6px 0;font-size:.92em}.pfdoc th,.pfdoc td{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top}.pfdoc th{background:#eef7f1}
+.pfdoc .ex{border-left:3px solid #f4a62a;padding:4px 10px;margin:6px 0;background:#fffaf0}.pfdoc p{margin:4px 0}.pfdoc h4{font-size:1rem}.pfdoc img,.pfdoc svg{max-width:100%;height:auto}`;
 document.head.appendChild(st);
+
+/* fiche complète : tout le cours de chaque leçon (titres, définitions, règles, tableaux, exemples),
+   sans les exercices interactifs ni les QCM */
+const KEEP='h3,h4,p,ul,ol,table,figure,.ess,.box,.def,.meth,.warn,.verse,.fig,.steps,.info,.ex';
+window.ficheHtml=function(k){const L=LESSONS[k];if(!L)return '';const d=document.createElement('div');d.innerHTML=L.html;
+ const out=[...d.children].filter(e=>e.matches(KEEP)&&!e.matches('.muted')).map(e=>{e.querySelectorAll('details,button,.qcm,.qx,audio,video,script').forEach(x=>x.remove());return e.outerHTML});
+ return out.join('')};
 
 const _fiche=window.fiche;
 function build(cy,s,i){const ch=CHAPTERS[chKey(cy,s)]||[];const idx=i==null?ch.map((_,j)=>j):[i];
@@ -34,7 +43,7 @@ function lib(){if(window.html2pdf)return Promise.resolve();if(libP)return libP;
 window.ficheDl=async function(){const v=S.view;if(!v||v.name!=='fiche')return;const b=document.getElementById('pfDl');if(b){b.disabled=true;b.textContent='⏳ Préparation du PDF…'}
  try{await lib();
   const wrap=document.createElement('div');wrap.style.cssText='position:fixed;left:-10000px;top:0';const box=document.createElement('div');box.className='pfdoc';box.style.cssText='width:720px;border-radius:0';box.innerHTML=v.html;wrap.appendChild(box);document.body.appendChild(wrap);math(box);
-  await window.html2pdf().set({margin:[10,10,12,10],filename:v.file,image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['section','.ess','.def','.meth','.box']}}).from(box).save();
+  await window.html2pdf().set({margin:[10,10,12,10],filename:v.file,image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.ess','.def','.meth','.box','.ex','.warn','tr','li','p','h4']}}).from(box).save();
   wrap.remove();toast('PDF téléchargé ✅ Regarde dans tes Téléchargements')
  }catch(e){toast(navigator.onLine===false?'Connecte-toi à internet une fois pour télécharger le PDF':'Le téléchargement n\'a pas marché. Essaie « Imprimer ».','x')}
  if(b){b.disabled=false;b.textContent='📥 Télécharger le PDF'}};
