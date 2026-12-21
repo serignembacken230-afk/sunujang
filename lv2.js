@@ -2,7 +2,7 @@
    lecture à voix haute des mots (espagnol, arabe…). */
 (function(){
 if(typeof S==='undefined')return;
-const LV2=[['Espagnol','🇪🇸 Espagnol'],['Arabe LV2','🌙 Arabe'],['Portugais','🇵🇹 Portugais (bientôt)'],['Italien','🇮🇹 Italien (bientôt)'],['Allemand','🇩🇪 Allemand (bientôt)']];
+const LV2=[['Espagnol','🇪🇸 Espagnol'],['Arabe LV2','🌙 Arabe'],['Portugais','🇵🇹 Portugais'],['Italien','🇮🇹 Italien'],['Allemand','🇩🇪 Allemand (bientôt)']];
 try{SUBJ['Espagnol']=['Es','#C8102E'];SUBJ['Arabe LV2']=['ع','#7A3E6B'];SUBJ['Portugais']=['Pt','#046A38'];SUBJ['Italien']=['It','#008C45'];SUBJ['Allemand']=['De','#444']}catch(e){}
 const st=()=>S.student||{};
 const ok=lv=>['4e','3e','2nde','1ère','Tle'].includes(lv);
@@ -23,7 +23,7 @@ window.profilSave=function(){const el=document.getElementById('mpL');const v=el?
 window.lv2Pick=function(){const s=st();sheet(`<h3>🌍 Ta deuxième langue</h3><p class="muted">Choisis la langue que tu étudies au collège ou au lycée. Elle s’ajoutera à tes matières.</p><div class="list" style="margin-top:10px">${LV2.map(([k,l])=>{const dispo=has(s.niveau,k)||has('4e',k);return `<button class="item" ${dispo?`onclick="lv2Set('${k}')"`:'disabled style="opacity:.55"'}><div class="grow"><div class="t">${l}</div>${dispo?'':'<div class="muted">En préparation</div>'}</div>${s.lv2===k?'✅':''}</button>`}).join('')}<button class="item" onclick="lv2Set('')"><div class="grow"><div class="t">Je n’ai pas de 2e langue</div></div></button></div>`)};
 window.lv2Set=function(k){S.student.lv2=k||null;S.student.lv2ask=1;save();closeSheet();render();if(k){const s=st();toast(has(s.niveau,k)?'2e langue ajoutée à tes matières ✅':'Enregistré ! Les leçons de ta classe arrivent bientôt.')}};
 function lv2Card(){const s=st();if(!s||s.fil==='fa'||!ok(s.niveau)||s.lv2||s.lv2ask)return '';
- return `<button class="card row" style="width:100%;text-align:left" onclick="lv2Pick()"><div style="font-size:1.7rem">🌍</div><div class="grow"><b>Nouveau : ta 2e langue</b><div class="muted" style="font-size:.88rem">Espagnol ou arabe : leçons, prononciation et quiz.</div></div>${I('chev',18)}</button>`}
+ return `<button class="card row" style="width:100%;text-align:left" onclick="lv2Pick()"><div style="font-size:1.7rem">🌍</div><div class="grow"><b>Nouveau : ta 2e langue</b><div class="muted" style="font-size:.88rem">Espagnol, arabe, portugais ou italien : leçons, prononciation et quiz.</div></div>${I('chev',18)}</button>`}
 try{ROLES.student.tabs.forEach(t=>{if(t.id==='home'){const f=t.fn;t.fn=function(){let h=f.apply(this,arguments);try{const c=lv2Card();if(c){const i=h.indexOf('<div class="sec-title">');h=i>=0?h.slice(0,i)+c+h.slice(i):h+c}}catch(e){}return h}}})}catch(e){}
 
 /* lecture à voix haute des mots marqués « say » */

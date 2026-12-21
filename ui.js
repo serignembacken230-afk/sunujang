@@ -56,7 +56,7 @@ function exams(h){const f=frag(h);const kids=[...f.children];let first=true;
  return out(f)}
 
 /* ------------------------------- Moi ------------------------------- */
-function me(h){const st=S.student||{};const L2={'Espagnol':'Espagnol','Arabe LV2':'Arabe'};
+function me(h){const st=S.student||{};const L2={'Espagnol':'Espagnol','Arabe LV2':'Arabe','Portugais':'Portugais','Italien':'Italien'};
  const it=(ic,t,sub,on)=>`<button class="item" onclick="${on}"><div class="ic">${ic}</div><div class="grow"><div class="t">${t}</div><div class="muted">${sub}</div></div>${I('chev',18)}</button>`;
  const rows=[it('🎓','Ma classe et ma série',esc(st.niveau||'')+(st.fil==='fa'?' · franco-arabe':''),'sheetProfil()')];
  if(st.fil!=='fa'&&['4e','3e','2nde','1ère','Tle'].includes(st.niveau)&&typeof lv2Pick==='function')rows.push(it('🌍','Ma 2e langue',st.lv2?L2[st.lv2]||st.lv2:'Choisir','lv2Pick()'));

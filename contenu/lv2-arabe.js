@@ -9,7 +9,7 @@ const X=(q,a)=>`<div class="exo"><p><b>À toi :</b> ${q}</p><details><summary>Vo
 const H=t=>`<h4>${t}</h4>`,P=t=>`<p>${t}</p>`,UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,BOX=t=>`<div class="box">${t}</div>`,W=t=>`<div class="warn">${t}</div>`;
 const say='<p class="muted" style="font-size:.85rem;margin-top:6px">🔊 Touche un mot en arabe pour l’entendre. L’arabe se lit de droite à gauche.</p>';
 const LV={};
-const L=(K,title,html,qs)=>{const e=LV[K]=LV[K]||{ch:[],ls:{},bk:[]};const i=e.ch.length;e.ch.push(title);e.ls[K+'|'+i]={dur:Math.max(6,Math.round(html.replace(/<[^>]+>/g,'').length/150)),html:html.replace('</ul></div>','</ul>'+say+'</div>')};e.bk.push(...qs.map(q=>[/[\u0600-\u06FF]/.test(q[0])?'\u200E'+q[0]:q[0],q[1],q[2],q[3]]))};
+const L=(K,title,html,qs)=>{const e=LV[K]=LV[K]||{ch:[],ls:{},bk:[]};const i=e.ch.length;e.ch.push(title);e.ls[K+'|'+i]={dur:Math.max(6,Math.round(html.replace(/<[^>]+>/g,'').length/150)),html:html.replace('</ul></div>','</ul>'+say+'</div>')};e.bk.push(...qs.map(q=>[q[0].replace(/[\u0600-\u06FF]+(?:[\s\u060C]+[\u0600-\u06FF]+)*/g,m=>'\u2067'+m+'\u2069'),q[1],q[2],q[3]]))};
 
 /* =============================== 4e =============================== */
 const K4='4e|Arabe LV2';
