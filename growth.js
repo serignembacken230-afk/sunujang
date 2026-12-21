@@ -101,6 +101,10 @@ VIEWS.ecoles=function(v){const h=_ve.apply(this,arguments);const st=S.student;if
 const _tb=window.topbar;
 window.topbar=function(){const h=_tb.apply(this,arguments);return S.user&&S.user.guest?h.replace(t('hello')+', </div>',t('hello')+' 👋</div>').replace('<div class="sub"></div>','<div class="sub">Invité · '+esc(S.student.niveau)+'</div>'):h};
 
+/* ---------- campagne terminée : la carte disparaît de l'accueil ---------- */
+const _cc=window.campCard;
+window.campCard=function(){try{return campOn()?_cc.apply(this,arguments):''}catch(e){return ''}};
+
 /* ---------- injection dans l'accueil et l'onglet Examens ---------- */
 function hm(f){return function(){let h=f.apply(this,arguments);try{
  h=h.replace(/Défi du jour · 3 questions/,S.student&&S.student.defiJour===DAY()?'Défi du jour fait ✅ · rejouer':'Défi du jour · '+NQ+' questions');
