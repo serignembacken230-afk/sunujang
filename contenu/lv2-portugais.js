@@ -8,7 +8,8 @@ const X=(q,a)=>`<div class="exo"><p><b>À toi :</b> ${q}</p><details><summary>Vo
 const H=t=>`<h4>${t}</h4>`,P=t=>`<p>${t}</p>`,UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,BOX=t=>`<div class="box">${t}</div>`,W=t=>`<div class="warn">${t}</div>`;
 const say='<p class="muted" style="font-size:.85rem;margin-top:6px">🔊 Touche un mot en portugais pour l’entendre.</p>';
 const LV={};
-const L=(K,title,html,qs)=>{const e=LV[K]=LV[K]||{ch:[],ls:{},bk:[]};const i=e.ch.length;e.ch.push(title);e.ls[K+'|'+i]={dur:Math.max(6,Math.round(html.replace(/<[^>]+>/g,'').length/160)),html:html.replace('</ul></div>','</ul>'+say+'</div>')};e.bk.push(...qs)};
+const GO={"Les verbes irréguliers au présent": ["Conjuguer ir, fazer, poder, querer", "Parler au futur proche : vou estudar", "Les verbes dizer, ver et dar"], "Exprimer ses goûts : gostar de": ["Dire ce que tu aimes : gosto de…", "Les contractions do / da", "Dire ce que tu n’aimes pas"], "Le passé (pretérito perfeito)": ["Raconter ce que tu as fait hier", "Les terminaisons -ei, -ou, -aram", "Les irréguliers : fui, fiz, tive"], "Le futur et les projets": ["Parler de tes projets", "Le futur proche : vou + verbe", "Le futur simple : falarei"], "L’obligation et les conseils": ["Dire ce que tu dois faire : tenho de", "Dire ce qu’il faut faire : é preciso", "Donner un ordre : Fala !"], "Comparer et décrire": ["Comparer : mais… do que", "Décrire une personne", "Parler de ta ville et des transports"]};
+const L=(K,title,html,qs)=>{const e=LV[K]=LV[K]||{ch:[],ls:{},bk:[]};const i=e.ch.length;e.ch.push(title);e.ls[K+'|'+i]={dur:Math.max(6,Math.round(html.replace(/<[^>]+>/g,'').length/160)),html:(window.LV2FMT?LV2FMT(html,title,'🇵🇹',GO[title]):html)};e.bk.push(...qs)};
 
 /* =============================== 4e =============================== */
 const K4='4e|Portugais';

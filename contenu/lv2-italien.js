@@ -8,7 +8,8 @@ const X=(q,a)=>`<div class="exo"><p><b>À toi :</b> ${q}</p><details><summary>Vo
 const H=t=>`<h4>${t}</h4>`,P=t=>`<p>${t}</p>`,UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,BOX=t=>`<div class="box">${t}</div>`,W=t=>`<div class="warn">${t}</div>`;
 const say='<p class="muted" style="font-size:.85rem;margin-top:6px">🔊 Touche un mot en italien pour l’entendre.</p>';
 const LV={};
-const L=(K,title,html,qs)=>{const e=LV[K]=LV[K]||{ch:[],ls:{},bk:[]};const i=e.ch.length;e.ch.push(title);e.ls[K+'|'+i]={dur:Math.max(6,Math.round(html.replace(/<[^>]+>/g,'').length/160)),html:html.replace('</ul></div>','</ul>'+say+'</div>')};e.bk.push(...qs)};
+const GO={"Les verbes irréguliers au présent": ["Conjuguer andare, fare, volere, potere", "Les verbes venire et dovere", "Faire des phrases : voglio studiare"], "Exprimer ses goûts : piacere": ["Dire ce que tu aimes : mi piace", "La différence piace / piacciono", "Dire ce que tu n’aimes pas"], "Le passé composé (passato prossimo)": ["Raconter ce que tu as fait", "Choisir avere ou essere", "Les participes irréguliers"], "Le futur et les projets": ["Parler de tes projets", "Le futur : parlerò", "Les irréguliers : sarò, avrò, andrò"], "L’obligation et les conseils": ["Dire ce que tu dois faire : devo", "Dire ce qu’il faut faire : bisogna", "Donner un ordre : Parla !"], "Comparer et décrire": ["Comparer : più… di", "Décrire une personne", "Parler de ta ville et des transports"]};
+const L=(K,title,html,qs)=>{const e=LV[K]=LV[K]||{ch:[],ls:{},bk:[]};const i=e.ch.length;e.ch.push(title);e.ls[K+'|'+i]={dur:Math.max(6,Math.round(html.replace(/<[^>]+>/g,'').length/160)),html:(window.LV2FMT?LV2FMT(html,title,'🇮🇹',GO[title]):html)};e.bk.push(...qs)};
 
 /* =============================== 4e =============================== */
 const K4='4e|Italien';
