@@ -1598,7 +1598,7 @@ function quizUpsell(pct){const st=S.student;if(!st||packOk(levelOf(st.niveau).cy
  return `<div class="card upsell"><div class="row"><div style="font-size:1.8rem">🏆</div><div class="grow"><b>${pct>=80?'Tu es prêt pour plus difficile !':'Va plus loin !'}</b><div class="muted" style="font-size:.9rem">${t}</div></div></div><div class="spacer"></div><button class="btn block mango" onclick="sheetBuy()">Voir le Pack Examens</button><p class="muted" style="text-align:center;margin:8px 0 0;font-size:.88rem">${promoOn()?`🎉 ${prixTxt()} · offre de lancement ${promoFin()}`:prixTxt()+' pour toute l\'année'}</p></div>`}
 function pushAsk(){if(!pushOk()||S.live===false||!S.student)return;const p=Notification.permission;let on=false,last=0;try{on=localStorage.getItem('sj_push')==='1';last=+localStorage.getItem('sj_pask')||0}catch(e){}
  if(p==='denied'||(p==='granted'&&on)||Date.now()-last<3*864e5)return;try{localStorage.setItem('sj_pask',Date.now())}catch(e){}
- const n=S.student.streak||0;sheet(`<div style="text-align:center"><div style="font-size:3.2rem">🔔</div><h3>Bravo pour ton quiz !</h3><p class="muted">Veux-tu un petit rappel chaque soir pour ${n?'garder ta série de '+n+' jour'+(n>1?'s':''):'faire ton défi du jour'} ? Un seul message par jour, pas de spam.</p><div class="spacer"></div><button class="btn block" onclick="closeSheet();pushOn()">Oui, active les rappels</button><div class="spacer"></div><button class="btn ghost block" onclick="closeSheet()">Plus tard</button></div>`)}
+ const n=S.student.streak||0;sheet(`<div style="text-align:center"><div style="font-size:3.2rem">🔔</div><h3>Bravo, continue comme ça !</h3><p class="muted">Veux-tu un petit rappel chaque soir pour ${n?'garder ta série de '+n+' jour'+(n>1?'s':''):'faire ton défi du jour'} ? Un seul message par jour, pas de spam.</p><div class="spacer"></div><button class="btn block" onclick="closeSheet();pushOn()">Oui, active les rappels</button><div class="spacer"></div><button class="btn ghost block" onclick="closeSheet()">Plus tard</button></div>`)}
 function stExams(){if(!PAYI)payInfo();
  const lvl=levelOf(S.student.niveau);const prem=packOk(lvl.cycle);
  const first=lvl.exam||(['6e','5e','4e'].includes(S.student.niveau)?'COMPO':['2nde','1ère'].includes(S.student.niveau)?'SERIES':null);const order=first?[first,...Object.keys(EXAMS).filter(x=>x!==first)]:Object.keys(EXAMS);
@@ -1991,7 +1991,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 render();
 if(S.pendingDefi)setTimeout(maybeDefi,500);
 </script>
-<script src="pdg-plus.js"></script><script src="search.js"></script><script src="extras.js"></script><script src="growth.js"></script><script src="fiche.js"></script><script src="lv2.js"></script><script src="credits.js"></script><script src="ui.js"></script><script src="lesson2.js"></script><script src="fetes.js"></script>
+<script src="pdg-plus.js"></script><script src="search.js"></script><script src="extras.js"></script><script src="growth.js"></script><script src="fiche.js"></script><script src="lv2.js"></script><script src="credits.js"></script><script src="ui.js"></script><script src="lesson2.js"></script><script src="fetes.js"></script><script src="pdg-fidelite.js"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

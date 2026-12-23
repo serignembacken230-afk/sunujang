@@ -13,3 +13,5 @@ function hm(f){return function(){let h=f.apply(this,arguments);try{if(on()){cons
 try{ROLES.student.tabs.forEach(t=>{if(t.id==='home')t.fn=hm(t.fn)})}catch(e){}
 try{render()}catch(e){}
 })();
+/* Rappels : proposés aussi après une leçon terminée ou le défi du jour (pushAsk ne redemande pas avant 3 jours). */
+(function(){const _a=window.actDone;if(typeof _a!=='function')return;window.actDone=function(){const r=_a.apply(this,arguments);try{if(S.role==='student')setTimeout(()=>{try{if(!document.getElementById('scrim'))pushAsk()}catch(e){}},1800)}catch(e){}return r}})();
