@@ -195,3 +195,6 @@ function homeA(f){return function(){let h=f.apply(this,arguments);try{if(!S.stud
 try{ROLES.student.tabs.forEach(t=>{if(t.id==='home')t.fn=homeA(t.fn);if(t.id==='me')t.fn=myMe})}catch(e){}
 try{render()}catch(e){}
 })();
+/* Explications trop courtes dans les quiz : on rappelle la bonne réponse avant le calcul. */
+(function(){try{for(const k in BANK)(BANK[k]||[]).forEach(q=>{if(!Array.isArray(q)||!Array.isArray(q[1]))return;const a=String(q[1][q[2]]||''),e=String(q[3]||'').trim();
+ const L=x=>x.toLowerCase().replace(/[.\s]+$/,'');if(e.length<45&&a&&!L(e).includes(L(a))){q[3]='Bonne réponse : '+a+'. '+(e?'Explication : '+e:'')}})}catch(e){}})();
