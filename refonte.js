@@ -27,6 +27,10 @@ const IC={
  phone:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
  trophy:'<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4M7 5H4a3 3 0 0 0 3 4"/>',
  chev:'<path d="m9 18 6-6-6-6"/>',
+ wa:'<path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 10c0 3 2 5 5 5l1.5-1.5-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z"/>',
+ tiktok:'<path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c1 3 3 4 6 4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ data:'<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
  back:'<path d="m15 18-6-6 6-6"/>'
 };
 const css=`
@@ -44,6 +48,8 @@ const css=`
 .ra-grid .i{width:46px;height:46px;margin:0 auto 6px;border-radius:15px;display:flex;align-items:center;justify-content:center}
 .ra-grid b{font-size:12.5px;font-weight:600;display:block;line-height:1.2}
 .contrast .ra-grid button{border-color:#000}
+.ra-fol{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ra-fol a,.ra-fol button{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 12px;font:inherit;font-size:.85rem;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer}
+.rx .opt{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}.rx .opt .hd{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:10px}.rx .opt .hd .i{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center}.rx .fs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rx .fs button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 0;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}.rx .fs button.on{background:#0E5A47;border-color:#0E5A47;color:#fff}.rx .tg2{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.rx .tg2 .sw{width:50px;height:30px;border-radius:99px;background:#D5DAD6;position:relative;flex:none;transition:.2s}.rx .tg2 .sw:after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.rx .tg2.on .sw{background:#0E5A47}.rx .tg2.on .sw:after{left:23px}.rx .tg2 small{display:block;color:var(--muted);font-size:.82rem;font-weight:500}
 /* entrée */
 .rw{min-height:100vh;background:#0E5A47;color:#fff;font-family:var(--display,inherit)}
 .rw .in{max-width:460px;margin:0 auto;padding:22px 20px 34px;position:relative}
@@ -142,9 +148,17 @@ window.viewLogin=function(){
  </main>`};
 window.rsChk=function(){const b=document.getElementById('rsGo'),v=(document.getElementById('pn')||{}).value||'';if(b)b.disabled=!(S.student.niveau&&v.trim().length>=2)};
 
-/* ---------- Réglages sans wolof ---------- */
-const _ss=window.sheetSettings;
-if(typeof _ss==='function')window.sheetSettings=function(){const r=_ss.apply(this,arguments);try{const sh=document.querySelector('.sheet');if(sh){const l=[...sh.querySelectorAll('label.f')].find(x=>x.textContent.trim()==='Langue');if(l){const sg=l.nextElementSibling;if(sg)sg.remove();l.remove()}const h=sh.querySelector('h3');if(h)h.textContent='Affichage'}}catch(e){}return r};
+/* ---------- Affichage ---------- */
+window.sheetSettings=function(){const fs=S.fs||1;
+ sheet(`<div class="rx"><h3 style="margin-bottom:2px">Affichage</h3><p class="muted" style="margin-top:0">Rends l'appli plus facile à lire.</p>
+ <div class="opt"><div class="hd"><div class="i" style="background:#E3F2EB">${SV(IC.text,'#0E5A47',20)}</div>Taille du texte</div><div class="fs">${[[0.9,'A−',14],[1,'A',17],[1.15,'A+',20],[1.3,'A++',23]].map(([v,l,px])=>`<button class="${Math.abs(fs-v)<.01?'on':''}" style="font-size:${px}px" onclick="S.fs=${v};save();render();sheetSettings()">${l}</button>`).join('')}</div></div>
+ <div class="opt"><button class="tg2 ${S.contrast?'on':''}" onclick="S.contrast=!S.contrast;save();render();sheetSettings()"><div class="i" style="width:36px;height:36px;border-radius:11px;background:#FFF1D9;display:flex;align-items:center;justify-content:center;flex:none">${SV(IC.sun,'#B26B00',20)}</div><span style="flex:1"><b>Mode plein soleil</b><small>Couleurs plus fortes, lisible dehors</small></span><span class="sw"></span></button></div>
+ <div class="opt"><button class="tg2 ${S.saver?'on':''}" onclick="S.saver=!S.saver;save();sheetSettings()"><div class="i" style="width:36px;height:36px;border-radius:11px;background:#E5EEFB;display:flex;align-items:center;justify-content:center;flex:none">${SV(IC.data,'#2457A6',20)}</div><span style="flex:1"><b>Économie de données</b><small>Moins d'internet, leçons lisibles hors connexion</small></span><span class="sw"></span></button></div>
+ <button class="btn block" onclick="closeSheet()">Terminé</button>
+ <p class="muted" style="text-align:center;margin-top:14px;font-size:.82rem">Écrire au PDG, chaîne WhatsApp, tutos : onglet <b>Moi</b>.</p></div>`)};
+window.rmPdg=function(){sheet(`<div style="text-align:center"><div style="width:64px;height:64px;border-radius:20px;background:#DCF8E6;margin:0 auto 10px;display:flex;align-items:center;justify-content:center">${SV(IC.chat,'#128C4A',30)}</div><h3>Écrire au PDG</h3><p class="muted">Une question, un problème, une idée ? Choisis comment nous écrire.</p>
+ <button class="btn block" style="background:#25D366;color:#fff" onclick="closeSheet();${typeof waAsk==='function'?'waAsk()':"open('https://wa.me/393896163650','_blank')"}">${SV(IC.wa,'#fff',20)} Sur WhatsApp</button><div class="spacer"></div>
+ <button class="btn ghost block" onclick="closeSheet();openV('msgs')">${SV(IC.chat,'#0E5A47',20)} Dans l'appli</button></div>`)};
 
 /* ---------- Quitter (élève) ---------- */
 window.rmQuit=function(){if(S.live)return logout();
@@ -162,12 +176,14 @@ function myMe(){const st=S.student||{};const hist=S.data.resultats||[];const avg
  if(typeof pushOn==='function')rows.push(row('bell','#FDEBE6','#B8322A','Rappels du soir','Pour ne pas oublier de réviser','pushOn()'));
  if(typeof sheetSettings==='function')rows.push(row('text','#F1F3F1','#3E4A44','Taille du texte et affichage','Agrandir le texte, plein soleil','sheetSettings()'));
  rows.push(row('share','#E6F4F7','#146A7A','Inviter un ami','Partager Sunu Jàng sur WhatsApp','rmShare()'));
+ const fol=[row('trophy','#FFF1D9','#B26B00','Génie en herbe','Jeu de culture générale, seul ou en équipes','genieOpen()'),row('wa','#DCF8E6','#128C4A','Chaîne WhatsApp Sunu Jàng','Les nouveautés en premier',"open('"+(typeof SJ_CHAINE!=='undefined'?SJ_CHAINE:'')+"','_blank')"),row('tiktok','#F1F3F1','#15201B','Tutos vidéo','Comment utiliser l\'appli (TikTok)',"open('https://www.tiktok.com/@sunujang.org','_blank')")];
  const badges=[['flame','Série de 3 jours',st.streak>=3],['trophy','100 points',st.points>=100],['quiz','Quiz parfait',hist.some(h=>h.pct===100)],['book','5 leçons lues',Object.keys(st.done||{}).length>=5]];
  return `<div class="rm">
  <div class="pf"><div class="av">${esc(initials(st.prenom||'É'))}</div><div style="min-width:0"><b>${esc(st.prenom||'Élève')}</b><div class="m">${esc(st.niveau||'')}${st.ecole?' · '+esc(st.ecole):''}</div></div>${st.classe?'':`<button onclick="sheetProfil()">Modifier</button>`}</div>
- <div class="act"><button class="a1" onclick="openV('msgs')">${SV(IC.chat,'#fff',26)}Écrire au PDG<small>Une question, un problème ?</small></button><button class="a2" onclick="rmQuit()">${SV(IC.door,'#B42318',26)}${S.live?'Se déconnecter':'Quitter'}<small>Changer de compte</small></button></div>
+ <div class="act"><button class="a1" onclick="rmPdg()">${SV(IC.wa,'#fff',26)}Écrire au PDG<small>WhatsApp ou message</small></button><button class="a2" onclick="rmQuit()">${SV(IC.door,'#B42318',26)}${S.live?'Se déconnecter':'Quitter'}<small>Changer de compte</small></button></div>
  <div class="kp"><div><b>${st.points||0}</b><span>points</span></div><div><b>${st.streak||0} j</b><span>série</span></div><div><b>${avg==null?'—':avg+' %'}</b><span>réussite</span></div></div>
  <div class="h">Mes réglages</div><div class="ls">${rows.join('')}</div>
+ <div class="h">Jouer et nous suivre</div><div class="ls">${fol.join('')}</div>
  <div class="h">Mes badges</div><div class="grid2">${badges.map(([ic,l,ok])=>`<div class="tile" style="${ok?'':'opacity:.5'}"><div class="mono" style="background:${ok?'var(--mango)':'var(--line)'};color:var(--ink)">${SV(IC[ic],'#15201B',20)}</div><div class="t">${l}</div><span class="muted">${ok?'Obtenu ✓':'À débloquer'}</span></div>`).join('')}</div>
  <p class="ft"><a href="confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></p></div>`}
 
@@ -182,7 +198,8 @@ function topA(){const st=S.student,cy=stCycle();const pct=Math.min(100,Math.roun
  <div class="ra-st"><div><b>${st.streak} j</b>série</div><div><b>${st.points}</b>points</div>${dj!=null?`<div><b>J-${dj}</b>${ex}</div>`:`<div><b>${Object.keys(st.done).length}</b>leçons</div>`}</div></div></section>
  <button class="ra-defi" onclick="startQuiz('${cy}','__defi',5)"><div class="i">${SV(IC.flame,'#15201B',22)}</div><div style="flex:1"><div style="font-weight:700;font-size:14px">Défi du jour${defiDone?' ✓':''}</div><div style="font-size:12px;color:#5B4A1E">${defiDone?'Fait : '+esc(st.defiScore||'')+' · rejoue pour t\'entraîner':'5 questions · le même défi pour toute ta classe'}</div></div><span class="go">${defiDone?'Rejouer':'Jouer'}</span></button>
  <div class="ra-h">Que veux-tu faire ?</div>
- <div class="ra-grid">${tile('book','#E3F2EB','#0E5A47','Leçons',"S.tab='courses';S.view=null;render();scrollTo(0,0)")}${tile('quiz','#E5EEFB','#2457A6','Quiz',"S.tab='quiz';S.view=null;render();scrollTo(0,0)")}${tile('duel','#FDEBE6','#B8322A','Duel',"typeof nvDuel==='function'&&nvDuel()")}${tile('clock','#EDE7F8','#5B3FA0','Examen blanc',"typeof nvBlanc==='function'&&nvBlanc()")}${tile('cards','#FFF1D9','#B26B00','Cartes mémoire',"typeof nvCartes==='function'&&nvCartes()")}${tile('file','#E3F2EB','#0E5A47',exL,"S.tab='exams';S.view=null;render();scrollTo(0,0)")}</div>`}
+ <div class="ra-grid">${tile('book','#E3F2EB','#0E5A47','Leçons',"S.tab='courses';S.view=null;render();scrollTo(0,0)")}${tile('quiz','#E5EEFB','#2457A6','Quiz',"S.tab='quiz';S.view=null;render();scrollTo(0,0)")}${tile('duel','#FDEBE6','#B8322A','Duel',"typeof nvDuel==='function'&&nvDuel()")}${tile('clock','#EDE7F8','#5B3FA0','Examen blanc',"typeof nvBlanc==='function'&&nvBlanc()")}${tile('cards','#FFF1D9','#B26B00','Cartes mémoire',"typeof nvCartes==='function'&&nvCartes()")}${tile('file','#E3F2EB','#0E5A47',exL,"S.tab='exams';S.view=null;render();scrollTo(0,0)")}${tile('trophy','#FFF1D9','#B26B00','Génie en herbe',"genieOpen()")}${tile('school','#E6F4F7','#146A7A','Mon école',S.live!==false&&st.ecole?`openV('ecoles',{r:'${esc(st.region||'')}'})`:"typeof sheetEcole==='function'&&sheetEcole()")}${tile('wa','#DCF8E6','#128C4A','Écrire au PDG',"rmPdg()")}</div>
+ <div class="ra-fol"><a href="${typeof SJ_CHAINE!=='undefined'?SJ_CHAINE:'#'}" target="_blank" rel="noopener">${SV(IC.wa,'#128C4A',18)}Chaîne WhatsApp</a><a href="https://www.tiktok.com/@sunujang.org" target="_blank" rel="noopener">${SV(IC.tiktok,'#15201B',18)}Tutos vidéo</a>${typeof installCard==='function'&&installCard()?`<button onclick="doInstall()">${SV(IC.phone,'#0E5A47',18)}Installer</button>`:''}</div>`}
 function homeA(f){return function(){let h=f.apply(this,arguments);try{if(!S.student||!S.student.niveau)return h;
   const t=document.createElement('template');t.innerHTML=h;const c=t.content;
   c.querySelectorAll('section.hero').forEach(e=>e.remove());
